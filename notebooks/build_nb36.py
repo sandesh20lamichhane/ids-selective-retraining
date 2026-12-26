@@ -27,6 +27,14 @@ several datasets).
 **Output:** `phd_thesis/paper2_retraining/data/` (one parquet sample per eligible dataset) and
 `phd_thesis/paper2_retraining/results/36/36_dataset_registry.csv`.
 
+**Deviation log**
+- *Run 1 (2026-12-26 17:03 UTC).* The feature filter matched column names by substring, so it also dropped byte and
+  packet counts whose names contain `src`, `dst` or `type` (TON_IoT, CTU-13), and it did not encode categorical
+  columns, which the rule above counts ("after encoding"). CICIDS2017 and CSE-CIC-IDS2018 were not found because
+  the project stores them as day files read by `src.data.loaders`. CTU-13 families were scenarios; the same botnet
+  appears in several scenarios. All four are implementation errors, fixed before any model was trained; the
+  eligibility rule itself is unchanged. Run 2 re-assesses every dataset with the fixed code.
+
 **Manual downloads.** Where a source needs a login or a form, the notebook prints where to get the file and the Drive
 folder to put it in; re-run the notebook afterwards. Everything already present is skipped.
 ''')
@@ -40,11 +48,20 @@ try:
     drive.mount('/content/drive', force_remount=False)
 except Exception:
     pass
-THESIS_ROOT = Path('/content/drive/MyDrive/phd_thesis')
-P2 = THESIS_ROOT / 'paper2_retraining'
-RAW_DRIVE = P2 / 'data' / 'raw'          # manual downloads go here, one folder per dataset
-CLEAN = P2 / 'data' / 'clean'            # cleaned samples written here
+# ---- Drive paths: the only place to change them. Works before and after the Drive reorganization. ----
+MYDRIVE = Path('/content/drive/MyDrive')
+if (MYDRIVE / 'PhD_IDS_research' / 'shared').exists():          # new layout
+    THESIS_ROOT = MYDRIVE / 'PhD_IDS_research' / 'shared'
+    P2 = THESIS_ROOT.parent / 'paper2_selective_retraining'
+    RAW_DRIVE, CLEAN = THESIS_ROOT / 'data' / 'raw', THESIS_ROOT / 'data' / 'clean'
+else:                                                             # old layout
+    THESIS_ROOT = MYDRIVE / 'phd_thesis'
+    P2 = THESIS_ROOT / 'paper2_retraining'
+    RAW_DRIVE, CLEAN = P2 / 'data' / 'raw', P2 / 'data' / 'clean'
 OUT = P2 / 'results' / '36'
+if str(THESIS_ROOT) not in sys.path:
+    sys.path.insert(0, str(THESIS_ROOT))                          # for src.data.loaders
+print('layout:', THESIS_ROOT)
 SCRATCH = Path('/content/p2_downloads') if Path('/content').exists() else Path('/tmp/p2_downloads')
 for d in (RAW_DRIVE, CLEAN, OUT, SCRATCH):
     d.mkdir(parents=True, exist_ok=True)
@@ -142,12 +159,45 @@ def load_unsw():
     return load_drive_existing(['UNSW_NB15_*set.parquet'], ['attack_cat', 'attack_category'], ['stime'])
 
 def load_cicids2017():
-    return load_drive_existing(['*cicids2017*.parquet', '*CICIDS2017*.parquet', '*cic_ids_2017*.parquet'],
-                               ['family', 'attack_family', 'label', 'Label'], ['timestamp', 'Timestamp'])
+    from src.data.loaders import load_cicids2017 as _load, CICIDS2017_DAY_ORDER
+    parts = []
+    for i, day in enumerate(CICIDS2017_DAY_ORDER):
+        try:
+            X, y, meta = _load(day=day)
+        except FileNotFoundError:
+            continue
+        X = X.copy(); X['_family'] = meta['attack_category'].astype(str).str.strip().str.lower().values
+        X['_order'] = i * 10_000_000 + np.arange(len(X))
+        parts.append(X)
+    if not parts:
+        return None
+    df = pd.concat(parts, ignore_index=True)
+    df['_family'] = df['_family'].where(~df['_family'].isin(NORMAL), 'benign')
+    return df, '_family', '_order', 'project copy (corrected CICIDS2017), day order Mon-Fri'
 
-def load_cse2018():
-    return load_drive_existing(['*cse*2018*.parquet', '*CSE*2018*.parquet'],
-                               ['family', 'attack_family', 'label', 'Label'], ['timestamp', 'Timestamp'])
+def load_cse2018(per_day_cap=150_000):
+    from src.data.loaders import load_cse_cic_ids2018 as _load, CSE2018_DAY_ORDER
+    fmap = pd.read_csv(THESIS_ROOT / 'reports/tables/24_family_map.csv')
+    c2f = dict(zip(fmap['attack_category'], fmap['family']))
+    rng = np.random.default_rng(SEED); parts = []
+    for i, day in enumerate(CSE2018_DAY_ORDER):
+        try:
+            X, y, meta = _load(day=day)
+        except FileNotFoundError:
+            continue
+        fam = np.where(y.values == 1, meta['attack_category'].astype(str).map(c2f).fillna('unmapped').str.lower().values, 'benign')
+        keep = []
+        for f in pd.unique(fam):            # cap every family per day, keep all small ones
+            idx = np.flatnonzero(fam == f)
+            keep.append(idx if len(idx) <= per_day_cap else rng.choice(idx, per_day_cap, replace=False))
+        keep = np.sort(np.concatenate(keep))
+        Xd = X.iloc[keep].copy(); Xd['_family'] = fam[keep]
+        Xd['_order'] = i * 10_000_000 + keep
+        parts.append(Xd); del X, y, meta
+    if not parts:
+        return None
+    df = pd.concat(parts, ignore_index=True)
+    return df, '_family', '_order', f'project copy (improved CSE-CIC-IDS2018), day order, <= {per_day_cap:,} rows per family per day'
 
 def load_hikari():
     z = fetch('https://zenodo.org/records/5199540/files/ALLFLOWMETER_HIKARI2021.csv.zip?download=1',
@@ -173,6 +223,9 @@ def load_cidds001():
             df[f'flag_{ch}'] = df[flags].astype(str).str[i].ne('.').astype(int)
     return df, '_family', pick(df, ['Date first seen']), 'hs-coburg.de, cite Ring et al.; OpenStack part'
 
+CTU_BOTNET = {1: 'neris', 2: 'neris', 3: 'rbot', 4: 'rbot', 5: 'virut', 6: 'menti', 7: 'sogou',
+              8: 'murlo', 9: 'neris', 10: 'rbot', 11: 'rbot', 12: 'nsis.ay', 13: 'virut'}
+
 def load_ctu13():
     z = fetch('https://mcfp.felk.cvut.cz/publicDatasets/CTU-13-Dataset/CTU-13-Dataset.tar.bz2', SCRATCH / 'ctu13.tar.bz2')
     if z is None:
@@ -183,24 +236,41 @@ def load_ctu13():
         x = pd.read_csv(f, low_memory=False)
         lab = x['Label'].astype(str)
         x = x[~lab.str.contains('Background')]                 # background flows are unlabelled
-        bot = re.search(r'/(\d+)/', str(f))
-        x['_family'] = np.where(x['Label'].str.contains('Botnet'), 'scenario_' + (bot.group(1) if bot else f.stem), 'benign')
+        sc = re.search(r'/(\d+)/', str(f))
+        botnet = CTU_BOTNET.get(int(sc.group(1)), 'unknown') if sc else 'unknown'
+        x['_family'] = np.where(x['Label'].str.contains('Botnet'), botnet, np.where(x['Label'].str.contains('Normal'), 'benign', 'other'))
+        x = x[x['_family'] != 'other']
         parts.append(x)
     df = pd.concat(parts, ignore_index=True)
-    return df, '_family', pick(df, ['StartTime']), 'CTU Prague; background flows dropped; family = botnet scenario'
+    return df, '_family', pick(df, ['StartTime']), 'CTU Prague; background flows dropped; family = botnet (scenario mapping from the CTU-13 page)'
 
 def load_cic_iot2023(n_files=4):
-    base = 'http://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/Dataset/CSV/MERGED_CSV/'
-    links = list_links(base, r'\.csv$')[:n_files]
-    files = [f for f in (fetch(u, SCRATCH / Path(u).name) for u in links) if f]
-    files = files or manual_files('cic_iot_2023')
+    files = manual_files('cic_iot_2023')
+    if not files:
+        for base in ('http://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/Dataset/CSV/MERGED_CSV/',
+                     'http://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/CSV/MERGED_CSV/',
+                     'http://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/Dataset/CSV/'):
+            links = list_links(base, r'\.csv$')
+            print(f'  {base}: {len(links)} csv links')
+            if links:
+                files = [f for f in (fetch(u, SCRATCH / Path(u).name) for u in links[:n_files]) if f]
+                break
+    if not files:
+        try:   # community mirror on Hugging Face; same CSVs as the UNB release (check row counts)
+            from huggingface_hub import list_repo_files, hf_hub_download
+            names = [n for n in list_repo_files('bencorn/CIC-IoT-2023', repo_type='dataset') if n.endswith('.csv')]
+            print(f'  Hugging Face mirror: {len(names)} csv files')
+            files = [Path(hf_hub_download('bencorn/CIC-IoT-2023', n, repo_type='dataset', local_dir=SCRATCH / 'ciciot'))
+                     for n in names[:n_files]]
+        except Exception as e:
+            print('  mirror failed:', e)
     if not files:
         return None
     df = read_any(files)
     lc = pick(df, ['label'])
     fam = lambda v: 'benign' if 'benign' in v else re.split(r'[-_]', v)[0]   # DDoS-ICMP_Flood -> ddos
     df['_family'] = fam_from(df[lc], fam)
-    return df, '_family', None, 'CIC (UNB); first merged CSV files; families = 7 categories'
+    return df, '_family', None, f'CIC (UNB); {len(files)} CSV files; families = attack categories'
 
 def load_ton_iot():
     files = manual_files('ton_iot')
@@ -247,7 +317,35 @@ print(len(CANDIDATES), 'candidates;', len({c[1] for c in CANDIDATES}), 'labs')
 ''')
 
 code(r'''
-ID_LIKE = re.compile(r'(^id$|ip|addr|port|^sport$|^dport$|src|dst|time|stamp|^ts$|^te$|date|flow ?id|label|attack|type|category|class|^_family$)', re.I)
+# Identifier, address, port, time and label columns are excluded by name token; counts such as
+# src_bytes or dst_pkts are kept. Text columns with 2-32 values are one-hot encoded.
+ID_TOKENS = {'ip', 'ipv4', 'ipv6', 'addr', 'address', 'srcaddr', 'dstaddr', 'port', 'sport', 'dport', 'pt',
+             'originh', 'originp', 'responh', 'responp', 'uid', 'id', 'flowid', 'timestamp', 'ts', 'te', 'stime',
+             'ltime', 'starttime', 'date', 'seen', 'mac', 'srcip', 'dstip', 'dsport'}
+COUNT_TOKENS = {'bytes', 'byts', 'pkts', 'packets', 'len', 'length'}
+LABEL_NAMES = {'label', 'attack_cat', 'attack_category', 'attack_type', 'attack', 'type', 'category', 'subcategory',
+               'class', 'attacktype', 'attackid', 'attackdescription', 'traffic_category', '_family', 'family',
+               '_order', 'attempted', 'source_file', 'detect_threat', 'attack_label', 'attack type', 'label_n'}
+
+def feature_matrix(df, label_col):
+    keep_num, cat = [], []
+    for c in df.columns:
+        name = str(c).strip().lower()
+        if c == label_col or name in LABEL_NAMES:
+            continue
+        toks = set(re.split(r'[^a-z0-9]+', name)) | {re.sub(r'[^a-z0-9]', '', name)}
+        if toks & ID_TOKENS and not toks & COUNT_TOKENS:
+            continue
+        col = pd.to_numeric(df[c], errors='coerce')
+        if col.notna().mean() > 0.99:
+            keep_num.append(c)
+        elif 2 <= df[c].nunique(dropna=True) <= 32:
+            cat.append(c)
+    X = df[keep_num].apply(pd.to_numeric, errors='coerce').fillna(0.0)
+    if cat:
+        X = pd.concat([X, pd.get_dummies(df[cat].astype(str), prefix=cat, dtype='float32')], axis=1)
+    X = X.loc[:, X.nunique() > 1]
+    return X, keep_num, cat
 
 def assess(name, lab, loader, source):
     row = dict(dataset=name, lab=lab, source=source, status='missing')
@@ -265,10 +363,8 @@ def assess(name, lab, loader, source):
     if fc is None:
         row.update(status='no label column', columns=', '.join(map(str, df.columns[:60]))); return row, None
     fam = fam_from(df[fc]) if fc != '_family' else df[fc].astype(str)
-    feats = [c for c in df.columns if not ID_LIKE.search(str(c))]
-    X = df[feats].apply(pd.to_numeric, errors='coerce')
-    X = X.loc[:, X.notna().mean() > 0.99]
-    X = X.loc[:, X.nunique() > 1]
+    X, num_cols, cat_cols = feature_matrix(df, fc)
+    row.update(numeric_columns=len(num_cols), encoded_columns=', '.join(map(str, cat_cols)))
     counts = fam.value_counts()
     n_benign = int(counts.get('benign', 0))
     big = counts.drop('benign', errors='ignore')
@@ -296,6 +392,9 @@ def assess(name, lab, loader, source):
     row['clean_rows'] = len(clean)
     return row, clean
 
+reg_file = OUT / '36_dataset_registry.csv'
+if reg_file.exists() and not (OUT / '36_dataset_registry_run1.csv').exists():
+    reg_file.rename(OUT / '36_dataset_registry_run1.csv')       # keep run 1 as it was
 registry = []
 for name, lab, loader, source in CANDIDATES:
     print(f'\n=== {name} ({lab})')
