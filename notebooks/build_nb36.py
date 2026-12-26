@@ -1,0 +1,332 @@
+"""Builds notebooks/36_dataset_check.ipynb (Paper 2, notebook 36)."""
+import json, sys
+cells = []
+md = lambda s: cells.append(dict(cell_type='markdown', metadata={}, source=s.strip('\n')))
+code = lambda s: cells.append(dict(cell_type='code', metadata={}, execution_count=None, outputs=[], source=s.strip('\n')))
+
+md(r'''
+# Notebook 36: dataset availability and eligibility check (Paper 2)
+
+The power simulation (`design/power_sim_36*.py`) needs **at least 8 independent datasets** with 6-8 streams each.
+This notebook decides which candidate datasets qualify. It trains no model and tests no hypothesis.
+
+For every candidate it (1) downloads the data itself where the source allows a direct download, otherwise looks for a
+file you placed in Drive, (2) maps rows to *benign* or an *attack family*, (3) applies the eligibility rule below, which
+was fixed before any data was inspected, and (4) saves a cleaned sample to Drive for notebooks 37-39.
+
+**Eligibility rule (fixed in advance)**
+- at least 50,000 benign rows;
+- at least 3 attack families with at least 1,000 rows each (one family seen in warm-up, two or more novel);
+- at least 8 numeric features after encoding (identifiers, addresses, ports and timestamps excluded);
+- a readable label column, and a licence or terms that allow academic use.
+
+Time order, the producing lab and the licence are recorded, not used to exclude. The primary analysis treats each
+dataset as one unit; a sensitivity analysis treats each **lab** as one unit (UNSW Canberra and CIC each contribute
+several datasets).
+
+**Output:** `phd_thesis/paper2_retraining/data/` (one parquet sample per eligible dataset) and
+`phd_thesis/paper2_retraining/results/36/36_dataset_registry.csv`.
+
+**Manual downloads.** Where a source needs a login or a form, the notebook prints where to get the file and the Drive
+folder to put it in; re-run the notebook afterwards. Everything already present is skipped.
+''')
+
+code(r'''
+import os, re, io, sys, json, time, zipfile, tarfile, hashlib, glob
+from pathlib import Path
+import numpy as np, pandas as pd, requests
+try:
+    from google.colab import drive
+    drive.mount('/content/drive', force_remount=False)
+except Exception:
+    pass
+THESIS_ROOT = Path('/content/drive/MyDrive/phd_thesis')
+P2 = THESIS_ROOT / 'paper2_retraining'
+RAW_DRIVE = P2 / 'data' / 'raw'          # manual downloads go here, one folder per dataset
+CLEAN = P2 / 'data' / 'clean'            # cleaned samples written here
+OUT = P2 / 'results' / '36'
+SCRATCH = Path('/content/p2_downloads') if Path('/content').exists() else Path('/tmp/p2_downloads')
+for d in (RAW_DRIVE, CLEAN, OUT, SCRATCH):
+    d.mkdir(parents=True, exist_ok=True)
+
+MIN_BENIGN, MIN_FAMILIES, MIN_FAMILY_ROWS, MIN_FEATURES = 50_000, 3, 1_000, 8
+MAX_ROWS = 1_500_000        # cap per cleaned sample (stratified by family, all families kept)
+SEED = 36
+print('Drive folders ready:', P2)
+''')
+
+code(r'''
+def fetch(url, dest, min_bytes=1_000):
+    """Stream a URL to dest (skips if present). Returns dest or None on failure."""
+    dest = Path(dest)
+    if dest.exists() and dest.stat().st_size > min_bytes:
+        return dest
+    try:
+        with requests.get(url, stream=True, timeout=60, headers={'User-Agent': 'research-download'}) as r:
+            r.raise_for_status()
+            tmp = dest.with_suffix(dest.suffix + '.part')
+            with open(tmp, 'wb') as f:
+                for chunk in r.iter_content(1 << 20):
+                    f.write(chunk)
+            tmp.rename(dest)
+        print(f'  downloaded {dest.name} ({dest.stat().st_size / 1e6:.0f} MB)')
+        return dest
+    except Exception as e:
+        print(f'  download failed for {url}: {e}')
+        return None
+
+def list_links(index_url, pattern):
+    """Links on a plain directory-index page that match a regex."""
+    try:
+        html = requests.get(index_url, timeout=60).text
+    except Exception as e:
+        print('  index not reachable:', e); return []
+    return sorted({requests.compat.urljoin(index_url, h) for h in re.findall(r'href="([^"]+)"', html) if re.search(pattern, h)})
+
+def manual_files(name, patterns=('*.csv', '*.parquet', '*.zip', '*.csv.gz')):
+    d = RAW_DRIVE / name; d.mkdir(parents=True, exist_ok=True)
+    return sorted(f for p in patterns for f in d.rglob(p))
+
+def unzip_all(path, into):
+    into = Path(into); into.mkdir(parents=True, exist_ok=True)
+    if str(path).endswith('.zip'):
+        with zipfile.ZipFile(path) as z: z.extractall(into)
+    elif str(path).endswith(('.tar.bz2', '.tar.gz', '.tgz')):
+        with tarfile.open(path) as t: t.extractall(into)
+    return into
+
+def read_any(files, usecols=None, nrows=None):
+    parts = []
+    for f in files:
+        f = str(f)
+        if f.endswith('.parquet'):
+            parts.append(pd.read_parquet(f))
+        else:
+            parts.append(pd.read_csv(f, low_memory=False, nrows=nrows, encoding_errors='replace'))
+    return pd.concat(parts, ignore_index=True) if parts else None
+
+def pick(df, names):
+    low = {c.lower().strip(): c for c in df.columns}
+    for n in names:
+        if n.lower() in low:
+            return low[n.lower()]
+    return None
+print('helpers ready')
+''')
+
+code(r'''
+# ---- One loader per candidate. Each returns (df, family_col, time_col or None, note) or None. ----
+# family values: 'benign' for normal traffic, otherwise an attack family name (lower case).
+NORMAL = {'normal', 'benign', 'benigntraffic', 'none', '0', 'background', '-', ''}
+
+def fam_from(series, mapping=None):
+    s = series.astype(str).str.strip().str.lower()
+    if mapping:
+        s = s.map(lambda v: mapping(v))
+    return s.where(~s.isin(NORMAL), 'benign')
+
+def load_drive_existing(stem_patterns, fam_names, time_names=()):
+    """Datasets already used in the project (in phd_thesis/data/processed)."""
+    hits = []
+    for p in stem_patterns:
+        hits += list((THESIS_ROOT / 'data' / 'processed').rglob(p))
+    hits = sorted(set(h for h in hits if h.suffix in ('.parquet', '.csv')))
+    if not hits:
+        return None
+    print('  files:', [str(h.relative_to(THESIS_ROOT)) for h in hits][:6], '...' if len(hits) > 6 else '')
+    df = read_any(hits)
+    fc = pick(df, fam_names)
+    return df, fc, pick(df, list(time_names)), 'existing project copy'
+
+def load_unsw():
+    return load_drive_existing(['UNSW_NB15_*set.parquet'], ['attack_cat', 'attack_category'], ['stime'])
+
+def load_cicids2017():
+    return load_drive_existing(['*cicids2017*.parquet', '*CICIDS2017*.parquet', '*cic_ids_2017*.parquet'],
+                               ['family', 'attack_family', 'label', 'Label'], ['timestamp', 'Timestamp'])
+
+def load_cse2018():
+    return load_drive_existing(['*cse*2018*.parquet', '*CSE*2018*.parquet'],
+                               ['family', 'attack_family', 'label', 'Label'], ['timestamp', 'Timestamp'])
+
+def load_hikari():
+    z = fetch('https://zenodo.org/records/5199540/files/ALLFLOWMETER_HIKARI2021.csv.zip?download=1',
+              SCRATCH / 'hikari2021.csv.zip')
+    if z is None:
+        return None
+    d = unzip_all(z, SCRATCH / 'hikari2021')
+    df = read_any(sorted(d.rglob('*.csv')))
+    return df, pick(df, ['traffic_category']), None, 'Zenodo 5199540, CC BY 4.0'
+
+def load_cidds001():
+    z = fetch('https://www.hs-coburg.de/wp-content/uploads/2024/11/CIDDS-001.zip', SCRATCH / 'cidds001.zip')
+    if z is None:
+        return None
+    d = unzip_all(z, SCRATCH / 'cidds001')
+    files = [f for f in d.rglob('*.csv') if 'openstack' in str(f).lower()] or sorted(d.rglob('*.csv'))
+    df = read_any(files)
+    ac = pick(df, ['attackType'])
+    df['_family'] = df[ac].astype(str).str.strip().replace({'---': 'benign'})
+    flags = pick(df, ['Flags'])
+    if flags:
+        for i, ch in enumerate('UAPRSF'):
+            df[f'flag_{ch}'] = df[flags].astype(str).str[i].ne('.').astype(int)
+    return df, '_family', pick(df, ['Date first seen']), 'hs-coburg.de, cite Ring et al.; OpenStack part'
+
+def load_ctu13():
+    z = fetch('https://mcfp.felk.cvut.cz/publicDatasets/CTU-13-Dataset/CTU-13-Dataset.tar.bz2', SCRATCH / 'ctu13.tar.bz2')
+    if z is None:
+        return None
+    d = unzip_all(z, SCRATCH / 'ctu13')
+    parts = []
+    for f in sorted(d.rglob('*.binetflow')):
+        x = pd.read_csv(f, low_memory=False)
+        lab = x['Label'].astype(str)
+        x = x[~lab.str.contains('Background')]                 # background flows are unlabelled
+        bot = re.search(r'/(\d+)/', str(f))
+        x['_family'] = np.where(x['Label'].str.contains('Botnet'), 'scenario_' + (bot.group(1) if bot else f.stem), 'benign')
+        parts.append(x)
+    df = pd.concat(parts, ignore_index=True)
+    return df, '_family', pick(df, ['StartTime']), 'CTU Prague; background flows dropped; family = botnet scenario'
+
+def load_cic_iot2023(n_files=4):
+    base = 'http://cicresearch.ca/IOTDataset/CIC_IOT_Dataset2023/Dataset/CSV/MERGED_CSV/'
+    links = list_links(base, r'\.csv$')[:n_files]
+    files = [f for f in (fetch(u, SCRATCH / Path(u).name) for u in links) if f]
+    files = files or manual_files('cic_iot_2023')
+    if not files:
+        return None
+    df = read_any(files)
+    lc = pick(df, ['label'])
+    fam = lambda v: 'benign' if 'benign' in v else re.split(r'[-_]', v)[0]   # DDoS-ICMP_Flood -> ddos
+    df['_family'] = fam_from(df[lc], fam)
+    return df, '_family', None, 'CIC (UNB); first merged CSV files; families = 7 categories'
+
+def load_ton_iot():
+    files = manual_files('ton_iot')
+    if not files:
+        try:
+            from huggingface_hub import snapshot_download
+            p = snapshot_download('codymlewis/TON_IoT_network', repo_type='dataset', local_dir=SCRATCH / 'ton_iot')
+            files = sorted(Path(p).rglob('*.csv')) + sorted(Path(p).rglob('*.parquet'))
+            note = 'Hugging Face mirror of UNSW train_test_network (check row counts against UNSW)'
+        except Exception as e:
+            print('  mirror failed:', e); return None
+    else:
+        note = 'UNSW SharePoint copy (manual)'
+    df = read_any(files)
+    return df, pick(df, ['type']), pick(df, ['ts']), note
+
+def load_manual(name, fam_names, time_names=(), mapping=None, note='manual download'):
+    files = manual_files(name)
+    if not files:
+        return None
+    df = read_any(files)
+    fc = pick(df, fam_names)
+    if fc and mapping:
+        df['_family'] = fam_from(df[fc], mapping); fc = '_family'
+    return df, fc, pick(df, list(time_names)), note
+
+CANDIDATES = [
+    # name, lab, loader, where to get it if manual
+    ('unsw_nb15', 'UNSW Canberra', load_unsw, 'already in Drive'),
+    ('cicids2017', 'CIC (UNB)', load_cicids2017, 'already in Drive'),
+    ('cse_cic_ids2018', 'CIC (UNB)', load_cse2018, 'already in Drive'),
+    ('ton_iot', 'UNSW Canberra', load_ton_iot, 'https://research.unsw.edu.au/projects/toniot-datasets (Train_Test_datasets/Train_Test_Network_dataset)'),
+    ('bot_iot', 'UNSW Canberra', lambda: load_manual('bot_iot', ['category'], ['stime']), 'https://research.unsw.edu.au/projects/bot-iot-dataset (5% extracted CSV files)'),
+    ('cic_iot_2023', 'CIC (UNB)', load_cic_iot2023, 'https://www.unb.ca/cic/datasets/iotdataset-2023.html (CSV/MERGED_CSV)'),
+    ('cic_ddos2019', 'CIC (UNB)', lambda: load_manual('cic_ddos2019', ['label', 'Label'], ['timestamp']), 'https://www.unb.ca/cic/datasets/ddos-2019.html (CSV files)'),
+    ('edge_iiotset', 'Ferrag et al. (TII / Guelma)', lambda: load_manual('edge_iiotset', ['Attack_type'], ()), 'https://ieee-dataport.org/documents/edge-iiotset-new-comprehensive-realistic-cyber-security-dataset-iot-and-iiot-applications (DNN-EdgeIIoT-dataset.csv)'),
+    ('hikari_2021', 'Ferriyan et al. (Tokyo / Indonesia)', load_hikari, 'automatic (Zenodo)'),
+    ('cidds_001', 'Hochschule Coburg', load_cidds001, 'automatic'),
+    ('ctu_13', 'CTU Prague', load_ctu13, 'automatic'),
+    ('litnet_2020', 'Kaunas Univ. of Technology', lambda: load_manual('litnet_2020', ['attack_t', 'attack_type', 'attack'], ['ts', 'te']), 'https://github.com/Grigaliunas/electronics9050800 (dataset folder, ALLinONE.zip)'),
+    ('5g_nidd', 'Univ. of Oulu', lambda: load_manual('5g_nidd', ['Attack Type', 'attack_type'], ('Stime',)), 'https://ieee-dataport.org/documents/5g-nidd-comprehensive-network-intrusion-detection-dataset-generated-over-5g-wireless (Combined.csv)'),
+]
+print(len(CANDIDATES), 'candidates;', len({c[1] for c in CANDIDATES}), 'labs')
+''')
+
+code(r'''
+ID_LIKE = re.compile(r'(^id$|ip|addr|port|^sport$|^dport$|src|dst|time|stamp|^ts$|^te$|date|flow ?id|label|attack|type|category|class|^_family$)', re.I)
+
+def assess(name, lab, loader, source):
+    row = dict(dataset=name, lab=lab, source=source, status='missing')
+    try:
+        got = loader()
+    except Exception as e:
+        row.update(status='error', note=f'{type(e).__name__}: {e}'[:300]); return row, None
+    if got is None:
+        row['note'] = 'no data; ' + ('download failed' if source.startswith('automatic') else
+                                     'not found under phd_thesis/data/processed' if source == 'already in Drive' else
+                                     f'place files in {RAW_DRIVE / name}')
+        return row, None
+    df, fc, tc, note = got
+    row.update(note=note, rows=len(df))
+    if fc is None:
+        row.update(status='no label column', columns=', '.join(map(str, df.columns[:60]))); return row, None
+    fam = fam_from(df[fc]) if fc != '_family' else df[fc].astype(str)
+    feats = [c for c in df.columns if not ID_LIKE.search(str(c))]
+    X = df[feats].apply(pd.to_numeric, errors='coerce')
+    X = X.loc[:, X.notna().mean() > 0.99]
+    X = X.loc[:, X.nunique() > 1]
+    counts = fam.value_counts()
+    n_benign = int(counts.get('benign', 0))
+    big = counts.drop('benign', errors='ignore')
+    big = big[big >= MIN_FAMILY_ROWS]
+    ok = (n_benign >= MIN_BENIGN) and (len(big) >= MIN_FAMILIES) and (X.shape[1] >= MIN_FEATURES)
+    row.update(status='eligible' if ok else 'not eligible', n_benign=n_benign, n_families_1000=len(big),
+               families=json.dumps({k: int(v) for k, v in counts.items()}), n_features=X.shape[1],
+               time_column=tc or '', label_column=fc,
+               reason='' if ok else '; '.join(r for r, bad in [
+                   (f'benign {n_benign} < {MIN_BENIGN}', n_benign < MIN_BENIGN),
+                   (f'families {len(big)} < {MIN_FAMILIES}', len(big) < MIN_FAMILIES),
+                   (f'features {X.shape[1]} < {MIN_FEATURES}', X.shape[1] < MIN_FEATURES)] if bad))
+    if not ok:
+        return row, None
+    clean = X.astype('float32')
+    clean['family'] = fam.values
+    if tc:
+        clean['time'] = df[tc].values
+    if len(clean) > MAX_ROWS:   # keep every family; thin the largest ones
+        rng = np.random.default_rng(SEED)
+        share = MAX_ROWS / len(clean)
+        keep = clean.groupby('family', group_keys=False).apply(
+            lambda g: g if len(g) <= 20_000 else g.sample(max(20_000, int(len(g) * share)), random_state=SEED))
+        clean = keep.sort_index()
+    row['clean_rows'] = len(clean)
+    return row, clean
+
+registry = []
+for name, lab, loader, source in CANDIDATES:
+    print(f'\n=== {name} ({lab})')
+    t0 = time.time()
+    row, clean = assess(name, lab, loader, source)
+    if clean is not None:
+        out = CLEAN / f'{name}.parquet'
+        clean.to_parquet(out, index=False)
+        row['clean_file'] = str(out.relative_to(THESIS_ROOT))
+        row['sha16'] = hashlib.sha256(out.read_bytes()).hexdigest()[:16]
+    row['seconds'] = round(time.time() - t0)
+    print({k: row.get(k) for k in ('status', 'rows', 'n_benign', 'n_families_1000', 'n_features', 'reason', 'note')})
+    registry.append(row)
+    pd.DataFrame(registry).to_csv(OUT / '36_dataset_registry.csv', index=False)   # saved after every dataset
+''')
+
+code(r'''
+R = pd.DataFrame(registry)
+el = R[R.status == 'eligible']
+print(f'eligible datasets: {len(el)} (need >= 8);  eligible labs: {el.lab.nunique()}')
+print(el[['dataset', 'lab', 'n_benign', 'n_families_1000', 'n_features', 'time_column']].to_string(index=False))
+todo = R[R.status != 'eligible'][['dataset', 'status', 'reason', 'note', 'source']]
+print('\nnot eligible or missing:\n', todo.to_string(index=False))
+meta = dict(notebook='36_dataset_check', generated=time.strftime('%Y-%m-%d %H:%M:%S'),
+            rule=dict(MIN_BENIGN=MIN_BENIGN, MIN_FAMILIES=MIN_FAMILIES, MIN_FAMILY_ROWS=MIN_FAMILY_ROWS,
+                      MIN_FEATURES=MIN_FEATURES, MAX_ROWS=MAX_ROWS),
+            n_eligible=int(len(el)), n_labs=int(el.lab.nunique()))
+(OUT / '36_meta.json').write_text(json.dumps(meta, indent=1))
+print('\nsaved', OUT / '36_dataset_registry.csv')
+''')
+
+nb = dict(cells=cells, metadata=dict(kernelspec=dict(name='python3', display_name='Python 3'),
+          language_info=dict(name='python'), colab=dict(provenance=[])), nbformat=4, nbformat_minor=5)
+open(sys.argv[1], 'w').write(json.dumps(nb, indent=1))
