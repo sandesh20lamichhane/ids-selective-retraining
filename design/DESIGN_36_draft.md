@@ -16,6 +16,8 @@ At a fixed label budget, how close does a budgeted retraining policy get to full
 
 - Unit of analysis for confirmatory tests: the **dataset** (median over its streams). Power simulation (`power_sim_36.py`, `power_sim_36b.py`): with 5 datasets a dataset-level one-sided Wilcoxon cannot reach p < 0.05/3 at all (smallest p = 1/32); a stream-level test ignores the shared dataset effect, which in Paper 1 gave 10-34% false positives. At effect dz = 1.0 and intra-dataset correlation 0.3, the dataset-level test reaches 0.84-0.87 power with 8 datasets and 0.93-0.96 with 10 (6-8 streams each). Target: **at least 8 independent traffic sources, 6-8 streams each.**
 - Candidate datasets (independent captures; NetFlow re-extractions of the same traffic do not count as separate): UNSW-NB15, CICIDS2017 (corrected), CSE-CIC-IDS2018 (corrected; same extractor as CICIDS2017, so reported also with the two CIC sets merged as one unit), TON_IoT (network), BoT-IoT, CIC-IoT-2023, Edge-IIoTset, CIC-DDoS2019 (few families; sensitivity only). Each needs a Colab download check.
+- Notebook 36 (`notebooks/36_dataset_check.ipynb`) applies a fixed eligibility rule to 13 candidates from 9 labs (adds HIKARI-2021, CIDDS-001, CTU-13, LITNET-2020, 5G-NIDD) and downloads the data itself where the source allows.
+- Sensitivity analysis: the **lab** as unit (UNSW Canberra and CIC each count once), alongside the dataset as unit.
 - Streams within a dataset differ by novel-family arrival order and sampled rows; quiet and drift rows are disjoint across streams where the dataset allows.
 
 ## Stream construction (fixes for the reviewers' and the audit's points)
@@ -47,7 +49,7 @@ Per stream, over drift windows (and quiet windows reported separately): recall, 
 
 ## Primary hypotheses (three, Holm-corrected, dataset = unit)
 
-- **H1 Non-inferiority.** Triggered-2500 (accumulate) balanced accuracy is no worse than full cumulative retraining by more than a margin delta (one-sided test of median difference > -delta). Delta is Sandesh's decision (see thread).
+- **H1 Non-inferiority.** Triggered-2500 (accumulate) balanced accuracy is no worse than full cumulative retraining by more than a margin delta (one-sided test of median difference > -delta). Delta = 0.01 balanced accuracy (chosen by Sandesh, 2026-12-26).
 - **H2 Timing.** At equal labels, triggered (accumulate) beats periodic and random (accumulate) on balanced accuracy.
 - **H3 Memory.** At equal timing and labels, accumulate beats replace.
 
