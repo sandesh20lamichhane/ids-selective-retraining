@@ -1,0 +1,45 @@
+{
+ "notebook": "35_adaptation_audit",
+ "generated": "2026-12-26 15:33:25",
+ "code_check": {
+  "src/adaptation/cost_eval.py": {
+   "expected": "d7a7836837b31e43",
+   "drive": "d7a7836837b31e43",
+   "same": true
+  },
+  "src/adaptation/trigger_v3.py": {
+   "expected": "15f4a495f3c79828",
+   "drive": "15f4a495f3c79828",
+   "same": true
+  },
+  "src/streaming/replay.py": {
+   "expected": "75208d422c1c2730",
+   "drive": "75208d422c1c2730",
+   "same": true
+  },
+  "src/monitoring/ks_monitor.py": {
+   "expected": "13f6213dbf947775",
+   "drive": "13f6213dbf947775",
+   "same": true
+  }
+ },
+ "audit": [
+  "A1 reproduction: max |recall difference| vs notebook 27 = 0.00e+00, label difference 0 -> REPRODUCED",
+  "A2 labels per stream: trig250 250-500, trig2500 2500-5000, sliding 85,000-170,000",
+  "A3 breadth 1 (mean of seeds): frozen recall 0.642 FPR 0.002; sliding recall 0.958 FPR 0.248; trig250 recall 0.964 FPR 0.312; trig2500 recall 0.969 FPR 0.248",
+  "A3 breadth 2 (mean of seeds): frozen recall 0.689 FPR 0.031; sliding recall 0.933 FPR 0.218; trig250 recall 0.952 FPR 0.273; trig2500 recall 0.957 FPR 0.215",
+  "A3 breadth 4 (mean of seeds): frozen recall 0.981 FPR 0.178; sliding recall 0.862 FPR 0.023; trig250 recall 0.966 FPR 0.087; trig2500 recall 0.985 FPR 0.069",
+  "A4 trig2500 > sliding in recall: 12/12 on all drift windows, 0/12 without the first drift window; sliding's training window at onset holds 0 attacks (max over cells)",
+  "A5 distinct quiet streams: 4 of 12 cells",
+  "A6 hardened-trigger fires per stream: {1: 10, 2: 2} (fires: count of streams)"
+ ],
+ "verdict": {
+  "A1_max_abs_recall_diff": 0.0,
+  "A1_max_abs_label_diff": 0.0
+ },
+ "data_files": [
+  "data/processed/unsw_nb15/UNSW_NB15_testing-set.parquet",
+  "data/processed/unsw_nb15/UNSW_NB15_training-set.parquet"
+ ],
+ "n_rows": 257673
+}
