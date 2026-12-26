@@ -20,7 +20,10 @@ was fixed before any data was inspected, and (4) saves a cleaned sample to Drive
 - at least 8 numeric features after encoding (identifiers, addresses, ports and timestamps excluded);
 - a readable label column, and a licence or terms that allow academic use.
 
-Time order, the producing lab and the licence are recorded, not used to exclude. The primary analysis treats each
+Time order, the producing lab and the licence are recorded, not used to exclude. Two safeguards are reported for
+a person to judge, never used to drop a dataset automatically: (1) label leakage, by column name and by any single
+feature whose AUC for attack vs benign is 0.99 or more (`36_single_feature_auc.csv`); (2) whether the planned streams
+can be built (benign rows per stream, families with enough rows), and the licence or terms of use. The primary analysis treats each
 dataset as one unit; a sensitivity analysis treats each **lab** as one unit (UNSW Canberra and CIC each contribute
 several datasets).
 
@@ -34,6 +37,8 @@ several datasets).
   the project stores them as day files read by `src.data.loaders`. CTU-13 families were scenarios; the same botnet
   appears in several scenarios. All four are implementation errors, fixed before any model was trained; the
   eligibility rule itself is unchanged. Run 2 re-assesses every dataset with the fixed code.
+- *Before run 2, from Sandesh's review.* `src/data/loaders.py` fixes its data path when imported; the notebook now
+  sets it to the current layout and checks that the CICIDS day files are there. Added the two safeguards above.
 
 **Manual downloads.** Where a source needs a login or a form, the notebook prints where to get the file and the Drive
 folder to put it in; re-run the notebook afterwards. Everything already present is skipped.
@@ -59,8 +64,16 @@ else:                                                             # old layout
     P2 = THESIS_ROOT / 'paper2_retraining'
     RAW_DRIVE, CLEAN = P2 / 'data' / 'raw', P2 / 'data' / 'clean'
 OUT = P2 / 'results' / '36'
+os.environ['THESIS_ROOT'] = str(THESIS_ROOT)                     # src modules read this when imported
 if str(THESIS_ROOT) not in sys.path:
     sys.path.insert(0, str(THESIS_ROOT))                          # for src.data.loaders
+import src.data.loaders as loaders                                # and patch it in case it was imported before
+loaders.THESIS_ROOT = THESIS_ROOT
+loaders.PROCESSED = THESIS_ROOT / 'data' / 'processed'
+for d in ('cicids2017', 'cse_cic_ids2018'):
+    print(f"{d:16s} day files: {len(list((loaders.PROCESSED / d).glob('*.parquet')))}")
+assert (loaders.PROCESSED / 'cicids2017').is_dir() and (loaders.PROCESSED / 'cse_cic_ids2018').is_dir(), \
+    f'CICIDS day files not under {loaders.PROCESSED}'
 print('layout:', THESIS_ROOT)
 SCRATCH = Path('/content/p2_downloads') if Path('/content').exists() else Path('/tmp/p2_downloads')
 for d in (RAW_DRIVE, CLEAN, OUT, SCRATCH):
@@ -299,20 +312,21 @@ def load_manual(name, fam_names, time_names=(), mapping=None, note='manual downl
 
 CANDIDATES = [
     # name, lab, loader, where to get it if manual
-    ('unsw_nb15', 'UNSW Canberra', load_unsw, 'already in Drive'),
-    ('cicids2017', 'CIC (UNB)', load_cicids2017, 'already in Drive'),
-    ('cse_cic_ids2018', 'CIC (UNB)', load_cse2018, 'already in Drive'),
-    ('ton_iot', 'UNSW Canberra', load_ton_iot, 'https://research.unsw.edu.au/projects/toniot-datasets (Train_Test_datasets/Train_Test_Network_dataset)'),
-    ('bot_iot', 'UNSW Canberra', lambda: load_manual('bot_iot', ['category'], ['stime']), 'https://research.unsw.edu.au/projects/bot-iot-dataset (5% extracted CSV files)'),
-    ('cic_iot_2023', 'CIC (UNB)', load_cic_iot2023, 'https://www.unb.ca/cic/datasets/iotdataset-2023.html (CSV/MERGED_CSV)'),
-    ('cic_ddos2019', 'CIC (UNB)', lambda: load_manual('cic_ddos2019', ['label', 'Label'], ['timestamp']), 'https://www.unb.ca/cic/datasets/ddos-2019.html (CSV files)'),
-    ('edge_iiotset', 'Ferrag et al. (TII / Guelma)', lambda: load_manual('edge_iiotset', ['Attack_type'], ()), 'https://ieee-dataport.org/documents/edge-iiotset-new-comprehensive-realistic-cyber-security-dataset-iot-and-iiot-applications (DNN-EdgeIIoT-dataset.csv)'),
-    ('hikari_2021', 'Ferriyan et al. (Tokyo / Indonesia)', load_hikari, 'automatic (Zenodo)'),
-    ('cidds_001', 'Hochschule Coburg', load_cidds001, 'automatic'),
-    ('ctu_13', 'CTU Prague', load_ctu13, 'automatic'),
-    ('litnet_2020', 'Kaunas Univ. of Technology', lambda: load_manual('litnet_2020', ['attack_t', 'attack_type', 'attack'], ['ts', 'te']), 'https://github.com/Grigaliunas/electronics9050800 (dataset folder, ALLinONE.zip)'),
-    ('5g_nidd', 'Univ. of Oulu', lambda: load_manual('5g_nidd', ['Attack Type', 'attack_type'], ('Stime',)), 'https://ieee-dataport.org/documents/5g-nidd-comprehensive-network-intrusion-detection-dataset-generated-over-5g-wireless (Combined.csv)'),
+    ('unsw_nb15', 'UNSW Canberra', load_unsw, 'already in Drive', 'free for academic research; cite Moustafa and Slay'),
+    ('cicids2017', 'CIC (UNB)', load_cicids2017, 'already in Drive', 'free for research; cite Sharafaldin et al. and Engelen et al.'),
+    ('cse_cic_ids2018', 'CIC (UNB)', load_cse2018, 'already in Drive', 'public (AWS open data); cite CIC and Liu et al.'),
+    ('ton_iot', 'UNSW Canberra', load_ton_iot, 'https://research.unsw.edu.au/projects/toniot-datasets (Train_Test_datasets/Train_Test_Network_dataset)', 'free for academic research (UNSW page); commercial use needs permission'),
+    ('bot_iot', 'UNSW Canberra', lambda: load_manual('bot_iot', ['category'], ['stime']), 'https://research.unsw.edu.au/projects/bot-iot-dataset (5% extracted CSV files)', 'free for academic research (UNSW); check page'),
+    ('cic_iot_2023', 'CIC (UNB)', load_cic_iot2023, 'https://www.unb.ca/cic/datasets/iotdataset-2023.html (CSV/MERGED_CSV)', 'no licence stated on UNB page; cite Neto et al. 2023 (CHECK)'),
+    ('cic_ddos2019', 'CIC (UNB)', lambda: load_manual('cic_ddos2019', ['label', 'Label'], ['timestamp']), 'https://www.unb.ca/cic/datasets/ddos-2019.html (CSV files)', 'UNB: free for research; cite Sharafaldin et al. 2019 (CHECK)'),
+    ('edge_iiotset', 'Ferrag et al. (TII / Guelma)', lambda: load_manual('edge_iiotset', ['Attack_type'], ()), 'https://ieee-dataport.org/documents/edge-iiotset-new-comprehensive-realistic-cyber-security-dataset-iot-and-iiot-applications (DNN-EdgeIIoT-dataset.csv)', 'IEEE DataPort terms (CHECK); a serialisation artefact is reported (arXiv 2608.15761)'),
+    ('hikari_2021', 'Ferriyan et al. (Tokyo / Indonesia)', load_hikari, 'automatic (Zenodo)', 'CC BY 4.0'),
+    ('cidds_001', 'Hochschule Coburg', load_cidds001, 'automatic', 'terms of use: cite Ring et al.; no licence named (CHECK)'),
+    ('ctu_13', 'CTU Prague', load_ctu13, 'automatic', 'no licence named on page; widely used for research (CHECK)'),
+    ('litnet_2020', 'Kaunas Univ. of Technology', lambda: load_manual('litnet_2020', ['attack_t', 'attack_type', 'attack'], ['ts', 'te']), 'https://github.com/Grigaliunas/electronics9050800 (dataset folder, ALLinONE.zip)', 'free for research purposes (paper); no licence file (CHECK)'),
+    ('5g_nidd', 'Univ. of Oulu', lambda: load_manual('5g_nidd', ['Attack Type', 'attack_type'], ('Stime',)), 'https://ieee-dataport.org/documents/5g-nidd-comprehensive-network-intrusion-detection-dataset-generated-over-5g-wireless (Combined.csv)', 'IEEE DataPort terms (CHECK)'),
 ]
+assert all(len(c) == 5 for c in CANDIDATES)
 print(len(CANDIDATES), 'candidates;', len({c[1] for c in CANDIDATES}), 'labs')
 ''')
 
@@ -346,6 +360,44 @@ def feature_matrix(df, label_col):
         X = pd.concat([X, pd.get_dummies(df[cat].astype(str), prefix=cat, dtype='float32')], axis=1)
     X = X.loc[:, X.nunique() > 1]
     return X, keep_num, cat
+
+SEP_ROWS, SEP_FLAG = 200_000, 0.99
+sep_rows = []                                   # every feature's single-feature AUC, saved for review
+
+def single_feature_auc(X, fam, name):
+    from sklearn.metrics import roc_auc_score
+    rng = np.random.default_rng(SEED)
+    idx = rng.choice(len(X), size=min(SEP_ROWS, len(X)), replace=False)
+    y = (np.asarray(fam)[idx] != 'benign').astype(int)
+    out = []
+    for c in X.columns:
+        v = X[c].to_numpy()[idx]
+        if np.nanstd(v) == 0:
+            continue
+        a = roc_auc_score(y, v)
+        out.append((c, max(a, 1 - a)))
+    out.sort(key=lambda t: -t[1])
+    for c, a in out:
+        sep_rows.append(dict(dataset=name, feature=c, auc=round(a, 4)))
+    flagged = [f'{c} ({a:.3f})' for c, a in out if a >= SEP_FLAG]
+    return dict(max_single_feature_auc=round(out[0][1], 4) if out else None,
+                top_feature=out[0][0] if out else None,
+                n_features_auc_ge_0_99=len(flagged), features_auc_ge_0_99='; '.join(flagged[:10]))
+
+# Planned stream (design draft): warm-up 10,000 benign + seen family; 10 quiet + 20 drift windows of 2,000 flows
+# at 5% attack prevalence. Streams within a dataset may reuse benign rows (the dataset is the unit); disjoint
+# capacity is reported so the design can say how far streams overlap.
+WIN, N_QUIET, N_DRIFT, PREV, WARM_BENIGN = 2_000, 10, 20, 0.05, 10_000
+
+def stream_capacity(fam):
+    counts = pd.Series(np.asarray(fam)).value_counts()
+    benign = int(counts.get('benign', 0)); att = counts.drop('benign', errors='ignore')
+    benign_per_stream = WARM_BENIGN + (N_QUIET + N_DRIFT) * int(WIN * (1 - PREV))
+    novel_per_stream = N_DRIFT * int(WIN * PREV)
+    usable = att[att >= novel_per_stream]
+    return dict(benign_per_stream=benign_per_stream, disjoint_streams_by_benign=benign // benign_per_stream,
+                families_with_enough_rows_for_one_stream=int(len(usable)),
+                stream_family_orders=int(len(usable) * max(len(usable) - 1, 0)))
 
 def assess(name, lab, loader, source):
     row = dict(dataset=name, lab=lab, source=source, status='missing')
@@ -390,13 +442,21 @@ def assess(name, lab, loader, source):
             lambda g: g if len(g) <= 20_000 else g.sample(max(20_000, int(len(g) * share)), random_state=SEED))
         clean = keep.sort_index()
     row['clean_rows'] = len(clean)
+    # Safeguard 1a: no label-like column in the feature matrix (by name)
+    bad = [c for c in X.columns if re.search(r'label|attack|class|categor|family|threat|^type$|_type$', str(c), re.I)
+           and not re.search(r'qtype|dns|http', str(c), re.I)]
+    row['label_like_columns'] = ', '.join(map(str, bad))
+    # Safeguard 1b: any single feature that nearly separates attack from benign (reported, not used to drop)
+    row.update(single_feature_auc(X, fam, name))
+    # Safeguard 2: can the planned streams be built?
+    row.update(stream_capacity(fam))
     return row, clean
 
 reg_file = OUT / '36_dataset_registry.csv'
 if reg_file.exists() and not (OUT / '36_dataset_registry_run1.csv').exists():
     reg_file.rename(OUT / '36_dataset_registry_run1.csv')       # keep run 1 as it was
 registry = []
-for name, lab, loader, source in CANDIDATES:
+for name, lab, loader, source, licence in CANDIDATES:
     print(f'\n=== {name} ({lab})')
     t0 = time.time()
     row, clean = assess(name, lab, loader, source)
@@ -405,6 +465,7 @@ for name, lab, loader, source in CANDIDATES:
         clean.to_parquet(out, index=False)
         row['clean_file'] = str(out.relative_to(THESIS_ROOT))
         row['sha16'] = hashlib.sha256(out.read_bytes()).hexdigest()[:16]
+    row['licence'] = licence
     row['seconds'] = round(time.time() - t0)
     print({k: row.get(k) for k in ('status', 'rows', 'n_benign', 'n_families_1000', 'n_features', 'reason', 'note')})
     registry.append(row)
@@ -412,10 +473,14 @@ for name, lab, loader, source in CANDIDATES:
 ''')
 
 code(r'''
+pd.DataFrame(sep_rows).to_csv(OUT / '36_single_feature_auc.csv', index=False)
 R = pd.DataFrame(registry)
 el = R[R.status == 'eligible']
 print(f'eligible datasets: {len(el)} (need >= 8);  eligible labs: {el.lab.nunique()}')
 print(el[['dataset', 'lab', 'n_benign', 'n_families_1000', 'n_features', 'time_column']].to_string(index=False))
+print('\nSafeguards (for a person to judge; nothing is dropped automatically):')
+print(el[['dataset', 'label_like_columns', 'max_single_feature_auc', 'top_feature', 'n_features_auc_ge_0_99',
+          'disjoint_streams_by_benign', 'families_with_enough_rows_for_one_stream', 'licence']].to_string(index=False))
 todo = R[R.status != 'eligible'][['dataset', 'status', 'reason', 'note', 'source']]
 print('\nnot eligible or missing:\n', todo.to_string(index=False))
 meta = dict(notebook='36_dataset_check', generated=time.strftime('%Y-%m-%d %H:%M:%S'),
