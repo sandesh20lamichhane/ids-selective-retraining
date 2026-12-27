@@ -2,7 +2,8 @@
 
 (Drafted as `PREREG_44.md`. It was renamed on 2026-12-27 when the trigger diagnostics became notebook 44.)
 
-**Status: DRAFT, not frozen.** It is frozen only after Sandesh has reviewed the notebook 44 trigger diagnostics.
+**Status: DRAFT, not frozen.** Notebook 44 run 3 (corrected, all five prevalence levels) finished on 2026-12-27
+(results in `design/DIAG_44.md`, commit 62edd40). This draft is frozen only after Sandesh approves it.
 Once frozen, the commit hash goes into notebook 45 before any model that compares policies is
 fitted. After freezing, any change is recorded as a dated addendum with its own commit and is never edited in
 place. The full rationale is in `design/DESIGN_42.md`. If the two texts disagree, this file governs.
@@ -116,11 +117,31 @@ budget-matched periodic retraining.
 3. No purchase after window 28. The fixed schedule moves from 5-29 to 4-28. The cause: a purchase at window 29
    can change nothing.
 4. Missing values are filled with the warm-up medians everywhere, matching this text. The pilot refitted medians
-   and used 0 in the KS statistic.
+   and used 0 in the KS statistic. A second bug was found later by Sandesh: `warmup_medians` returned 0 for every
+   feature when the warm-up had no missing value. It was fixed in commit 53bae68, and the KS statistic is now
+   computed in float64 throughout. In notebook 44 the fix changed decisions in one place only (T1, 2%, stream 2:
+   5 exceedances, 3 fires, 3 purchases). Notebook 45 pins a commit that contains the fix.
 5. Notebook numbers: 44 is now the trigger diagnostics; the main experiment is 45, robustness 46 and the final
    audit 47.
 
+6. Notebook 44 findings (seen before this draft was frozen; they change no trigger, threshold or test):
+   * At 2% and 5% prevalence, the triggers flag about as many events in matched null streams (no novel family)
+     as in real streams (T1: 7 of 10 real vs 6 of 10 null at 5%). At the main prevalence, T1 detections cannot be
+     told apart from benign variation.
+   * T1 quiet-period fires are 12 per 100 quiet windows at 5% (flagged, above 5).
+   * At 20-40%, T0 and T2 separate real from null events; T1 does not, because its calibration includes seen-family
+     rows and its threshold rises with prevalence. 20% and 40% are CIC-only diagnostic levels, added after run 1.
+   * Benign-only window scores vary within a stream far more than across calibration blocks (SD 0.04 vs 0.007 in
+     streams 0 and 1), so the calibration pool understates benign variation.
+   * The trigger roles (T1 primary, T2 secondary, T0 robustness) were locked by Sandesh on 2026-12-27 before
+     run 3, and are kept whatever notebook 44 showed. Choosing a trigger from these results, or from retraining
+     cost, is ruled out.
+7. **Expectation stated before notebook 45 is run.** Given finding 6, H1 may well not be supported: if T1 fires
+   on benign variation, its purchase times are close to arbitrary, and it should do no better than budget-matched
+   periodic retraining. Such a result is reported as "no evidence of benefit" and discussed as a finding about
+   drift triggers under realistic benign variation. It is not a reason to change the design.
+
 ## 8. Deviations
 
-None yet. Any deviation will be dated and committed here before notebook 44 is run. If one is found afterwards,
+None yet. Any deviation will be dated and committed here before notebook 45 is run. If one is found afterwards,
 it will be dated and committed with an explanation, and the paper will report it.
