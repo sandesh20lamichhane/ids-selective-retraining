@@ -273,3 +273,36 @@ Notebooks from 42 on write to `results/<new number>/`.
 | 46 | 40 (planned) | final statistical audit |
 
 `design/power_sim_36*.py` and `power_sim_37*.py` keep their file names, because commits cite them.
+
+## 11. Notebook 42 result (run 2, 2026-12-27 05:24 UTC): the primary set
+
+* **The rule, unchanged, gives 8 primary datasets from 5 labs:** UNSW-NB15 and TON_IoT (UNSW Canberra),
+  CICIDS2017 and CSE-CIC-IDS2018 (CIC), CTU-13, 5G-NIDD, and Kitsune and N-BaIoT (Ben-Gurion).
+* **Robustness:** CIC-IoT-2023 flood subset, Edge-IIoTset, HIKARI-2021, LITNET-2020, CIDDS-001.
+* **Families excluded inside primary datasets** (more than 20% benign-conflicting):
+  * TON scanning and ransomware;
+  * CSE bruteforce;
+  * 5G-NIDD udpflood.
+* **Kitsune and N-BaIoT** have no benign/attack conflicts. Kitsune has 100% distinct vectors, N-BaIoT 61%.
+* **Streams:** 5 per dataset for the 8 primary datasets and the CIC-IoT flood subset. All assertions passed, and
+  no attack row was reused in any dataset.
+* **Train/evaluation overlap:** the share of evaluation rows whose exact vector occurs in the stream's warm-up
+  data is
+  * 0-3% for UNSW, CICIDS, CSE, Kitsune and N-BaIoT;
+  * 22% for TON, 37% for CTU and 46% for 5G-NIDD (mostly repeated benign vectors).
+
+  In CTU-13, 21% of novel-family rows match a warm-up attack vector, so its "novel" families are partly seen
+  already. This is reported, and the exploratory vector-deduplicated rerun (section 6) covers it.
+* **Power for the planned test** (8 datasets, 5 labs, 20% ties, exact Wilcoxon on dataset means):
+
+| dz_dataset | One-sided (ρ = 0.15-0.7) | Two-sided (ρ = 0.15-0.7) |
+| --- | --- | --- |
+| 0 (false-positive rate) | 0.046-0.049 | 0.022-0.027 |
+| 0.5 | 0.30-0.31 | 0.19-0.20 |
+| 0.8 | 0.52-0.59 | 0.38-0.44 |
+| 1.0 | 0.70-0.73 | 0.57-0.60 |
+| 1.2 | 0.81-0.89 | 0.70-0.78 |
+| 1.5 | 0.94-0.96 | 0.86-0.90 |
+
+  The one-sided test reaches 80% power at a dataset-level effect of about 1.1-1.2 SD, and the two-sided test at
+  about 1.3 SD. The smallest attainable one-sided p is 1/256.
