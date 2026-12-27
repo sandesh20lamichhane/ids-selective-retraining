@@ -71,6 +71,19 @@ budget-matched periodic retraining.
   below 0.
 * **No evidence:** a non-significant result is reported as "no evidence of benefit", never as equivalence.
 
+## 3a. Exact test rule (H1, S1-S5 and every descriptive signed-rank test; code `src/paper2/stats.py`)
+
+* Zero differences (|d| ≤ 1e-12) are dropped, leaving n' non-zero dataset values.
+* The non-zero |d| are ranked; tied values get their average rank.
+* All 2^n' sign patterns over those ranks are enumerated. The one-sided p is the share of patterns whose
+  positive-rank sum is at least the observed one (or at most it, for the other direction). The two-sided p is
+  min(1, 2 × the smaller one-sided p).
+* If n' = 0, p = 1.
+* Every test reports n', the number of zeros dropped, and its attainable floor 1/2^n'. With 8 datasets and no zeros
+  the floor is 1/256. Each zero dropped doubles it.
+* Without ties or zeros this gives the same p as scipy's exact Wilcoxon (checked on 300 random cases, maximum
+  difference 0).
+
 ## 4. Secondary tests (Holm across S1-S5, α = 0.05; each with exact p, median, Hodges-Lehmann CI)
 
 * **S1, non-inferiority:** one-sided Wilcoxon on the dataset means of (BA_triggered − BA_full + 0.01), where BA
@@ -132,6 +145,29 @@ These repeat the notebook 44 measurements on all 40 primary streams at 5%, from 
   rates). Results are reported per dataset and as the median over the 8 datasets, with the range. A
   dataset-level one-sample Wilcoxon of the Spearman correlation against 0 (two-sided, exact, 8 datasets) is
   reported as descriptive only.
+* **Undefined correlations:** if the trigger score or the frozen cost is constant over a stream's 30 windows, the
+  Spearman correlation is undefined. That stream is left out of its dataset's mean, which uses the streams where
+  it is defined. A dataset with no defined stream is missing for that measure, and the descriptive Wilcoxon then
+  uses the remaining datasets. The number of undefined streams and missing datasets is reported for each trigger.
+* **Matched no-new-family controls (decided by Sandesh, 2026-12-27):**
+  * Each of the 40 primary streams gets a control stream at 5%. It keeps the same benign rows, warm-up data, quiet
+    windows, calibration and threshold. Only the novel-family attack rows in windows 10-29 are replaced, one for
+    one, by unused rows of the stream's seen family, so the prevalence is unchanged.
+  * "Unused" is checked on row identities: notebook 45 builds the set of clean-file row indices used by any
+    of the dataset's 5 streams (from the saved indices in `results/42/streams`) and asserts that no control row is
+    in it, and that no control row is used twice. Capacity from the notebook 42 family counts: all 8 datasets fit,
+    the tightest being UNSW-NB15 fuzzers (14,000 spare) and 5G-NIDD TCP-connect scan (14,052). If the runtime
+    check finds a shortfall, the control for that stream is skipped and reported; the real stream still runs.
+  * Control streams run the triggers only (T1, T2, T0); no retraining policy is fitted on them.
+  * **Paired analysis per event** (80 events, each paired with the same onset in its control): counts of detected
+    in both, real only, control only and neither; and, for events detected in both, the difference in detection
+    delay (real − control).
+  * **Statistical unit:** the 80 events are nested in 8 datasets and are not treated as independent. For each
+    dataset, the detection rate over its 10 real events minus the rate over its 10 control events is the unit. It is
+    reported per dataset, as the median over datasets, and with a two-sided exact signed-rank test (section 3a),
+    descriptive only.
+  * **Wording:** the controls estimate how often a trigger fires when no novel family arrives. They cannot show
+    which individual detections were caused by the novel family, and the paper will not claim that they do.
 * All three triggers are reported (T1, T2, T0). Nothing here selects or changes a trigger.
 
 ## 6. Error control and power (design/power_sim_42.py, 100,000 null runs)
