@@ -1,4 +1,5 @@
 """Builds notebooks/36D_edge_iiotset_check.ipynb (Paper 2, notebook 36D)."""
+# (Renamed 2026-12-27: this was notebook 36D. Its saved outputs stay in results/36D/, and its code is unchanged.)
 import json, sys
 cells = []
 md = lambda s: cells.append(dict(cell_type='markdown', metadata={}, source=s.strip('\n')))

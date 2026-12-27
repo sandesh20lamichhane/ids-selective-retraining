@@ -1,8 +1,8 @@
-# Notebook 37: design for review (becomes the pre-registration)
+# Notebook 42 design for review (numbered 37 until 2026-12-27) (becomes the pre-registration)
 
-Status: DRAFT for Sandesh's review, 2026-12-27. Replaces `DESIGN_36_draft.md`. After review and notebook 37's
-checks, this text (with the check results filled in) is committed as `preregistration/PREREG_38.md`. That
-commit's hash is pasted into notebook 38 before any model comparing policies is fitted.
+Status: DRAFT for Sandesh's review, 2026-12-27. Replaces `DESIGN_36_draft.md`. After review and notebook 42's
+checks, this text (with the check results filled in) is committed as `preregistration/PREREG_44.md`. That
+commit's hash is pasted into notebook 44 before any model comparing policies is fitted.
 
 Items marked **[REVIEW]** are choices Sandesh has not confirmed yet.
 
@@ -24,13 +24,13 @@ Items marked **[REVIEW]** are choices Sandesh has not confirmed yet.
 
 That gives 9 primary datasets from 7 labs. No more datasets will be collected (Sandesh, 2026-12-27).
 
-**Why Edge-IIoTset is robustness only (notebook 36D).** Every raw line has 63 fields. That shows the file is
+**Why Edge-IIoTset is robustness only (notebook 39, formerly 36D).** Every raw line has 63 fields. That shows the file is
 structurally consistent, but it does not prove the columns are correctly aligned. Two timestamp anomalies in the
 source file remain unexplained and will be disclosed: every DDoS-UDP row has an IP-like string in `frame.time`,
 and MITM timestamps are numeric. After the identifier columns are removed, 2,219,201 rows reduce to 3,930
 distinct feature vectors (3,598 after numeric text is spelled one way). Identical vectors also carry different
 labels. For example, one vector covers 661,992 normal, 23,865 SQL-injection, 23,124 password and 15,362
-DDoS-HTTP rows. Both counts come before final model encoding. The 36C audit independently found 3,493 distinct
+DDoS-HTTP rows. Both counts come before final model encoding. Sandesh's audit of notebook 38 (formerly 36C) independently found 3,493 distinct
 vectors in the saved file.
 
 ## 2. The one primary hypothesis
@@ -112,22 +112,22 @@ replay".
   * Pairs are chosen in a fixed order so that a family is short of rows as rarely as possible, then as
     evenly as possible across streams.
   * Attack rows are never reused anywhere. If a family runs short, rows are reused across streams, never
-    within one, and the count is reported. A dry run on the 36C family counts needs **no reuse in any
+    within one, and the count is reported. A dry run on the family counts from notebook 38 (formerly 36C) needs **no reuse in any
     dataset**. HIKARI is the tightest, with 4 families, and it fits without reuse.
-* **Assertions before any fit (notebook 37 saves the indices):**
+* **Assertions before any fit (notebook 42 saves the indices):**
   * every window has 2,000 rows and exactly 100 attacks;
   * no source row id appears twice across streams, segments or the calibration pool;
   * novel-family rows never appear in warm-up or quiet segments;
   * every policy is scored on the same rows.
 * **Features:**
-  * the identifier list and encoding from 36B;
+  * the identifier list and encoding from notebook 37 (formerly 36B);
   * family, label and time are never predictors;
   * UNSW sttl, dttl and ct_state_ttl are removed in code, with an assertion that they are absent;
   * CIC-IoT `Number` is removed;
   * ±inf becomes NaN, then the training-window median is filled in, refitted at each retrain (this covers the
     67 infinite `Rate` values in the CIC-IoT flood subset).
 
-## 6. Label-conflict and overlap audit (notebook 37, before the design is frozen)
+## 6. Label-conflict and overlap audit (notebook 42, before the design is frozen)
 
 The audit runs on the final model feature matrix (after encoding) for all 11 datasets. It separates
 benign-vs-attack conflicts from conflicts between attack families, because the first kind matters more for
@@ -190,41 +190,86 @@ the metrics are computed. Its result does not set the sample size. The paper wil
 dataset-level SD next to the effect, and it will say plainly that the primary test can detect only large,
 consistent advantages.
 
+**With the 6 datasets left after notebook 42's rule (4 labs, ρ = 0.5; `power_sim_37b.py`, labs mapped explicitly):**
+
+| dz_dataset | One-sided | Plus LODO/LOLO | Two-sided |
+| --- | --- | --- | --- |
+| 0 (false-positive rate) | 0.052 | 0.052 | 0.019 |
+| 0.5 | 0.26 | 0.26 | 0.11 |
+| 0.8 | 0.48 | 0.48 | 0.24 |
+| 1.0 | 0.63 | 0.63 | 0.35 |
+| 1.2 | 0.75 | 0.75 | 0.47 |
+| 1.5 | 0.89 | 0.89 | 0.63 |
+
+Across ρ = 0.15-0.7, the one-sided false-positive rate is 0.052-0.062 with 6 datasets and 0.047-0.065 with 9.
+The shared lab effect pushes it slightly above 5%. These numbers agree with Sandesh's independent simulation
+(100,000 runs: 0.625 at 1.0, 0.891 at 1.5, false-positive rate 0.054).
+
 ## 8. Notebook plan
 
-* 37: label-conflict and overlap audit, stream indices with assertions, power. Then part B: the pilot on the
+* 42: label-conflict and overlap audit, stream indices with assertions, power.
+* 43: the pilot on the
   CIC-IoT-2023 flood subset (feasibility only), run after this design is reviewed.
-* 38: main comparison, after `PREREG_38.md` is committed.
-* 39: robustness.
-* 40: final statistical audit.
+* 44: main comparison, after `PREREG_44.md` is committed.
+* 45: robustness.
+* 46: final statistical audit.
 
-## 9. Results of notebooks 37 and 37B
+## 9. Results of notebooks 42 (run 1, then numbered 37) and 40 (formerly 37B)
 
-* **Order of events.** The conflict thresholds (section 6) were committed in bef5c17 before notebook 37 ran.
-  Sandesh had not yet confirmed them in words when he ran it. Notebook 37 (run 1) applied them unchanged. Primary
+* **Order of events.** The conflict thresholds (section 6) were committed in bef5c17 before notebook 42 (then numbered 37) ran.
+  Sandesh had not yet confirmed them in words when he ran it. Notebook 42 (run 1) applied them unchanged. Primary
   set by the rule: UNSW-NB15, TON_IoT, CICIDS2017, CSE-CIC-IDS2018, CTU-13 and 5G-NIDD, so 6 datasets from 4
   labs. HIKARI-2021, LITNET-2020 and CIDDS-001 failed. CIDDS failed only on the family count: 2 usable families
   remain.
-* **Notebook 37B** (Sandesh chose "keep the rule, check cleaning first") traced the conflicts to the raw files.
+* **Notebook 40, formerly 37B** (Sandesh chose "keep the rule, check cleaning first") traced the conflicts to the raw files.
   Our loaders caused none of them.
   * *LITNET-2020:* the twins differ in source address and ports, so they are different flows. Only 11
     informative features remain. Flood flows look like normal single-packet flows. This is a property of the
     data, and LITNET stays robustness-only, as the reading written before the run says.
   * *HIKARI-2021:* the conflicting attack rows have benign twins (mostly HIKARI's own "Benign" category) with
     **identical model features** on all 81 features, host and ports included. The raw records are **not**
-    identical: they differ in the record id (`uid`) and the row number. 37B's step 3, the test written before
+    identical: they differ in the record id (`uid`) and the row number. Notebook 40's step 3, the test written before
     the run, found 0% identical records. Under that written reading, the twins are different records, so
     HIKARI stays robustness-only **as the written rule says**. The evidence shows identical features. It does
     not show identical underlying flows, and the paper will claim only identical features. No label is
     reassigned (Sandesh, 2026-12-27).
 * **Side finding:** HIKARI's `originp` and `responp` (ports) are not on the identifier list, so they remain
   model features. They are removed for all HIKARI robustness runs.
-* **Power bug (found by Sandesh):** notebook 37's power cell had a lab mapping only for 8, 9 and 10 datasets.
+* **Power bug (found by Sandesh):** notebook 42's power cell had a lab mapping only for 8, 9 and 10 datasets.
   With 6 datasets it silently treated each dataset as a separate lab. The power cell now takes the lab of each
   primary dataset from the roles table, and it stops if a dataset has no lab. `power_sim_37b.py` raises an
   error for an unmapped count. With the 4-lab structure, the simulated one-sided false-positive rate is
   slightly above 5% (Sandesh: 5.4% over 100,000 simulations). The shared lab effect inflates it, and the paper
   will report this.
 * **More datasets (Sandesh chose "screen 2-3 more", 2026-12-27):** candidates from new labs are screened in
-  notebook 37C by the same committed rule and thresholds, unchanged. They are added **after** notebook 37's
+  notebook 41 (formerly 37C) by the same committed rule and thresholds, unchanged. They are added **after** notebook 42's
   conflict check was seen, but **before any model comparison**, and the paper will say so.
+* **Notebook 41 result (Sandesh, 2026-12-27):** Kitsune and N-BaIoT both pass 36B's eligibility rule, with no
+  column flags.
+  * Kitsune: 9 captures, 115 features, maximum single-feature AUC 0.75, 847,370 benign rows saved.
+  * N-BaIoT: 9 devices, 10 attack families, maximum single-feature AUC 0.97, 386,792 benign rows saved (the 5
+    streams need 347,000).
+  * Notebook 42 applies the conflict rule to both.
+
+## 10. Notebook numbering (changed 2026-12-27, before any model comparison)
+
+Paper 2's notebooks are now numbered in the order they run, with no letter suffixes. Earlier commits, messages
+and result folders use the old numbers. Saved outputs stay in their old `results/<old number>/` folders.
+Notebooks from 42 on write to `results/<new number>/`.
+
+| New | Old | Notebook |
+| --- | --- | --- |
+| 35 | 35 | adaptation audit |
+| 36 | 36 | dataset check |
+| 37 | 36B | dataset fixes |
+| 38 | 36C | extra datasets (LITNET-2020, 5G-NIDD) |
+| 39 | 36D | Edge-IIoTset parsing check |
+| 40 | 37B | conflict source check (HIKARI, LITNET) |
+| 41 | 37C | new-lab datasets (Kitsune, N-BaIoT) |
+| 42 | 37 | design checks: conflict audit, stream indices, power (run 1 outputs in `results/37/`) |
+| 43 | (planned) | feasibility pilot (CIC-IoT-2023) |
+| 44 | 38 (planned) | main experiment, after `PREREG_44.md` |
+| 45 | 39 (planned) | robustness |
+| 46 | 40 (planned) | final statistical audit |
+
+`design/power_sim_36*.py` and `power_sim_37*.py` keep their file names, because commits cite them.

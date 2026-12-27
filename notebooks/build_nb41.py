@@ -1,4 +1,5 @@
 """Builds notebooks/37C_new_lab_datasets.ipynb (Paper 2, notebook 37C).
+(Renamed 2026-12-27: this was notebook 37C. Its saved outputs stay in results/37C/, and its code is unchanged.)
 
 Sandesh chose (2026-12-27) to screen 2-3 more datasets from new labs under the committed rule, unchanged, because
 notebook 37 left 6 primary datasets from 4 labs. This notebook downloads Kitsune and N-BaIoT (both Ben-Gurion
@@ -9,7 +10,7 @@ conflict audit, eligibility rule, stream builder and power simulation on all dat
 import json, sys
 from pathlib import Path
 here = Path(__file__).parent
-nb36b = json.loads((here / '36B_dataset_fixes.ipynb').read_text())['cells']
+nb36b = json.loads((here / '37_dataset_fixes.ipynb').read_text())['cells']
 SHARED_FEATURES, SHARED_CHECKS = nb36b[2]['source'], nb36b[3]['source']
 assert 'ID_COLUMNS' in SHARED_FEATURES and 'def checks' in SHARED_CHECKS
 

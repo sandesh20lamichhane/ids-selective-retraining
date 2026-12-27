@@ -1,4 +1,5 @@
 """Builds notebooks/37B_conflict_source_check.ipynb (Paper 2, notebook 37B).
+(Renamed 2026-12-27: this was notebook 37B. Its saved outputs stay in results/37B/, and its code is unchanged.)
 
 Notebook 37's label-conflict audit failed HIKARI-2021 (every probing and bruteforce-xml row has a feature-identical
 benign twin) and LITNET-2020 (95% of attack rows share their features with benign rows). Sandesh chose
@@ -9,7 +10,7 @@ conflict comes from. It changes no clean file and no rule.
 import json, sys
 from pathlib import Path
 here = Path(__file__).parent
-nb36b = json.loads((here / '36B_dataset_fixes.ipynb').read_text())['cells']
+nb36b = json.loads((here / '37_dataset_fixes.ipynb').read_text())['cells']
 SHARED_FEATURES = nb36b[2]['source']
 assert 'ID_COLUMNS' in SHARED_FEATURES
 

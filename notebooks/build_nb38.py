@@ -1,12 +1,13 @@
 """Builds notebooks/36C_extra_datasets.ipynb (Paper 2, notebook 36C).
+(Renamed 2026-12-27: this was notebook 36C. Its saved outputs stay in results/36C/, and its code is unchanged.)
 
 Reuses notebook 36B's identifier list, feature encoding and leakage checks verbatim (cells 2 and 3 of
-36B_dataset_fixes.ipynb), so LITNET-2020 and 5G-NIDD are judged by exactly the same rules.
+37_dataset_fixes.ipynb), so LITNET-2020 and 5G-NIDD are judged by exactly the same rules.
 """
 import json, sys
 from pathlib import Path
 here = Path(__file__).parent
-nb36b = json.loads((here / '36B_dataset_fixes.ipynb').read_text())['cells']
+nb36b = json.loads((here / '37_dataset_fixes.ipynb').read_text())['cells']
 SHARED_FEATURES, SHARED_CHECKS = nb36b[2]['source'], nb36b[3]['source']
 assert 'ID_COLUMNS' in SHARED_FEATURES and 'def checks' in SHARED_CHECKS
 

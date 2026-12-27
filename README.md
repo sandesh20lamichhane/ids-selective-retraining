@@ -20,6 +20,8 @@ This repository grew out of the adaptation notebooks (16-22, 26, 27) of
 | `audit/35a_claims_audit.csv` | Its output: one row per claim, with the saved value and a verdict |
 | `notebooks/35_adaptation_audit.ipynb` | Re-runs notebook 27's design with per-window instrumentation (false positives, label costs, onset window, stream independence) |
 | `notebooks/build_nb35.py` | Generates notebook 35 |
+| `notebooks/36_*.ipynb` to `42_*.ipynb` | Dataset checks, cleaning, label-conflict audit and stream design (each built by `build_nbNN.py`) |
+| `design/DESIGN_42.md` | Design under review; becomes `preregistration/PREREG_44.md` |
 | `src/` | Detector, KS monitor, hardened trigger and policy runners |
 
 Run the static audit with `python audit/35a_static_audit.py legacy_results audit/35a_claims_audit.csv`.
@@ -27,7 +29,11 @@ Notebook 35 runs in Google Colab from the author's Drive copy of the code and da
 
 ## Pre-registration
 
-New experiments (notebook 36 onward) are pre-registered in `preregistration/` and committed before they run; each notebook records the commit hash of its pre-registration.
+New experiments (notebook 44 onward; notebooks 36-43 are data and design checks) are pre-registered in `preregistration/` and committed before they run; each notebook records the commit hash of its pre-registration.
+
+## Notebook numbering
+
+Notebooks were renumbered on 2026-12-27 to follow the order they run (old 36B-36D became 37-39, old 37B and 37C became 40 and 41, old 37 became 42). The full table is in `design/DESIGN_42.md`, section 10.
 
 ## Data
 
