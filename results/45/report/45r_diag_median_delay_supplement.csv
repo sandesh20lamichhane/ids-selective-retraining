@@ -1,0 +1,4 @@
+trigger,measure,datasets,missing,median,min,max
+T1,dataset_median_delay,5,3,4.0,1.0,7.0
+T2,dataset_median_delay,6,2,2.0,0.0,9.0
+T0,dataset_median_delay,5,3,4.0,1.0,7.0

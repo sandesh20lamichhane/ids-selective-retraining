@@ -2,7 +2,7 @@
 
 Run finished 18:02 UTC on 2026-12-27. Code bd38e6d, pre-registration d4d05f2 (frozen). All 40 streams ran, and no
 control was skipped. The per-stream checkpoints and every output are in Drive `paper2_selective_retraining/results/45`;
-the small tables are copied here. Reporting step (addendum 1, `45_main_report.ipynb`): not yet run.
+the small tables are copied here. Reporting step (addendum 1, `45_main_report.ipynb`): run and checked on 2026-12-27; its tables are in `results/45/report/`.
 
 ## Checks made from the saved files (independently of the notebook)
 
@@ -90,7 +90,18 @@ Detection and controls by dataset (`45r_diag_dataset_events.csv`, `45r_diag_data
 controls exist for all 8 datasets (10 pairs each, none unavailable). Over datasets (`45r_diag_over_datasets.csv`),
 T1 detection rate median 0.15 (range 0-0.7); mean delay median 4.0 windows (1.7-7.0; 3 datasets with no
 detection have no delay); quiet fires per 100 windows median 0 (0-4); no stream ran out of budget before event B.
+**Median detection delay (supplement, added 2026-12-27 after the results were read).** Addendum 1 promised the
+median and range over datasets of each dataset's median detection delay; the report table has only the mean
+delay. Computed afterwards from the saved `45r_diag_dataset_events.csv` (no rerun) and saved as
+`45r_diag_median_delay_supplement.csv`: T1 median 4 windows (range 1-7, 5 of 8 datasets with a detection); T2
+median 2 (0-9, 6 of 8); T0 median 4 (1-7, 5 of 8). Datasets with no detection have no delay.
 Degraded windows (frozen recall < 0.8) per dataset: 28-100 of 150 (`45r_diag_dataset_relevance.csv`).
 
 Other report files: `45r_sensitivity.csv`, `45r_diag_tests.csv`, `45r_diag_control_pairs.csv` (one row per
 event pair), `45r_s2_labels.csv`, `45r_operational_by_dataset.csv`, `45r_operational_over_datasets.csv`.
+
+## Scope of these findings
+
+The three triggers (T0, T1, T2) are all built on per-feature KS statistics. The results describe these KS-based
+triggers under this design; they do not show how other kinds of drift detectors (for example error-based or
+model-uncertainty detectors) would behave.
