@@ -1,0 +1,199 @@
+# Notebook 37: design for review (becomes the pre-registration)
+
+Status: DRAFT for Sandesh's review, 2026-12-27. Replaces `DESIGN_36_draft.md`. After review and notebook 37's
+checks, this text (with the check results filled in) is committed as `preregistration/PREREG_38.md`. That
+commit's hash is pasted into notebook 38 before any model comparing policies is fitted.
+
+Items marked **[REVIEW]** are choices Sandesh has not confirmed yet.
+
+## 1. Datasets (frozen 2026-12-27)
+
+| Role | Dataset | Lab |
+| --- | --- | --- |
+| Primary | UNSW-NB15 (full; sttl, dttl, ct_state_ttl removed) | UNSW Canberra |
+| Primary | TON_IoT (full network files) | UNSW Canberra |
+| Primary | CICIDS2017 (corrected) | CIC |
+| Primary | CSE-CIC-IDS2018 (corrected) | CIC |
+| Primary | HIKARI-2021 | Ferriyan et al. |
+| Primary | CIDDS-001 | Hochschule Coburg |
+| Primary | CTU-13 | CTU Prague |
+| Primary | LITNET-2020 | Kaunas University of Technology |
+| Primary | 5G-NIDD | University of Oulu |
+| Robustness | CIC-IoT-2023, flood classes only (`Number` removed) | CIC |
+| Robustness | Edge-IIoTset | Ferrag et al. |
+
+That gives 9 primary datasets from 7 labs. No more datasets will be collected (Sandesh, 2026-12-27).
+
+**Why Edge-IIoTset is robustness only (notebook 36D).** Every raw line has 63 fields. That shows the file is
+structurally consistent, but it does not prove the columns are correctly aligned. Two timestamp anomalies in the
+source file remain unexplained and will be disclosed: every DDoS-UDP row has an IP-like string in `frame.time`,
+and MITM timestamps are numeric. After the identifier columns are removed, 2,219,201 rows reduce to 3,930
+distinct feature vectors (3,598 after numeric text is spelled one way). Identical vectors also carry different
+labels. For example, one vector covers 661,992 normal, 23,865 SQL-injection, 23,124 password and 15,362
+DDoS-HTTP rows. Both counts come before final model encoding. The 36C audit independently found 3,493 distinct
+vectors in the saved file.
+
+## 2. The one primary hypothesis
+
+> Does drift-triggered selective retraining reduce cost-weighted classification error compared with periodic
+> retraining under an identical labeling budget and memory policy?
+
+* **Triggered policy:** the v3 KS trigger (`src/adaptation/trigger_v3.py`). Its reference is the warm-up benign
+  rows. Its threshold comes from a benign calibration pool, and it fires after 2 consecutive exceedances.
+* **Periodic policy, budget-matched:** if the triggered policy retrains *n* times in a stream, the periodic policy
+  retrains *n* times at evenly spaced windows (window `round((j+1)·30/(n+1))` for j = 0 … n-1). Both policies
+  start from the same warm-up model and follow the same rules: at each retrain they buy B = 500 labels, drawn
+  uniformly from the window just seen (seeded). They keep the same memory: the warm-up data plus all purchased
+  labels. They use the same random forest with the same seed. Each stream's total budget is 2,500 labels, so
+  there are at most 5 retrains. **The only difference is when they retrain.** If the trigger never fires, both
+  policies are the frozen model, and the stream difference is exactly 0 (a tie).
+* **Outcome:** cost-weighted error per flow, (10·FN + FP) / flows, over the 30 monitored windows (quiet and
+  drift). Using all 30 windows charges a policy for spending labels during quiet periods.
+* **Unit and test:** the dataset mean of the 5 stream differences (periodic minus triggered), then an exact
+  Wilcoxon signed-rank test over the 9 datasets at α = 0.05. With n = 9, the smallest attainable one-sided p is
+  1/512. This is the only primary test, so there is no multiplicity correction.
+* **Sidedness [REVIEW]:** one-sided (triggered better). The hypothesis predicts a direction, and a result in
+  the other direction would not support any claim the paper makes. The exact two-sided p is reported next to
+  it, and section 7 gives power for both. If you prefer a two-sided primary test, power at every effect size
+  drops (section 7).
+* **Consistency requirement (reported, not a second test):** the leave-one-dataset-out and leave-one-lab-out
+  medians all stay above 0.
+
+## 3. Secondary and exploratory analyses (labelled as such; Holm across the secondary set)
+
+* **S1 [REVIEW]:** budgeted triggered retraining vs full-label cumulative retraining on balanced accuracy, with a
+  non-inferiority margin of 0.01. The coordinator suggested keeping this. You have not confirmed it.
+* **S2:** triggered vs random-time retraining with the same number of retrains and labels.
+* **S3:** memory. Accumulating all labels vs keeping the warm-up data plus only the newest batch, at the same
+  timing (triggered).
+* **Exploratory:**
+  * the primary comparison without the first window of each novel family (the onset windows);
+  * drift windows only;
+  * labels delayed by 1 and by 3 windows;
+  * attack prevalence of 2% and 10%;
+  * UNSW with the TTL features restored;
+  * the lab as the unit;
+  * the two robustness datasets;
+  * budgets of 250 and 1,000 labels per retrain.
+
+## 4. Operational outcomes (reported for every policy, dataset and stream)
+
+| Metric | Purpose |
+| --- | --- |
+| Cost-weighted error (FN 10, FP 1; 1:1 and 100:1 as sensitivity) | Primary effectiveness |
+| Labels consumed | Annotation efficiency |
+| Retraining count and total fit time (seconds) | Computational burden |
+| Recovery delay: windows from a novel family's onset until window recall first reaches 0.8 (capped at 10) | Adaptation speed |
+| False alarms per 10,000 normal flows | Operational impact |
+| Missed attacks per 1,000 attacks | Security impact |
+| Quiet-period false fires of the trigger | Trigger reliability |
+
+## 5. Stream construction ("controlled stream replay")
+
+The streams are replayed under control, not in true chronological order. HIKARI and 5G-NIDD have no saved time
+column. LITNET, CIDDS and CTU have out-of-order timestamps. The paper will use the phrase "controlled stream
+replay".
+
+* **Per stream:**
+  * Warm-up: 10,000 benign rows plus 1,000 rows of the seen family.
+  * Quiet stretch: 10 windows of 2,000 rows, 5% of them seen-family attacks.
+  * Drift stretch: 20 windows of 2,000 rows at 5% prevalence. Novel family A comes in windows 1-10 and novel
+    family B in windows 11-20.
+  * In total, a stream needs 67,000 benign rows, 2,000 seen-family rows and 1,000 rows of each novel family.
+* **Calibration pool:** one shared pool of 12,000 benign rows per dataset, used only for the trigger threshold
+  and never scored. The benign total is 5 × 67,000 + 12,000 = 347,000, which fits the smallest dataset (CTU-13,
+  356,433 benign).
+* **Benign rows:** each stream takes a contiguous block of the saved order (time-sorted where a time column
+  exists), so natural benign change stays inside a stream. No benign row appears in two streams or two segments.
+* **Attack-family allocation rule [REVIEW]:**
+  * A family can take a role only if it has at least 1,000 rows after the conflict rule in section 6.
+  * Each stream gets an ordered pair of novel families (A, B), and no pair repeats.
+  * The seen family is the largest remaining family not in that pair.
+  * Pairs are chosen in a fixed order so that a family is short of rows as rarely as possible, then as
+    evenly as possible across streams.
+  * Attack rows are never reused anywhere. If a family runs short, rows are reused across streams, never
+    within one, and the count is reported. A dry run on the 36C family counts needs **no reuse in any
+    dataset**. HIKARI is the tightest, with 4 families, and it fits without reuse.
+* **Assertions before any fit (notebook 37 saves the indices):**
+  * every window has 2,000 rows and exactly 100 attacks;
+  * no source row id appears twice across streams, segments or the calibration pool;
+  * novel-family rows never appear in warm-up or quiet segments;
+  * every policy is scored on the same rows.
+* **Features:**
+  * the identifier list and encoding from 36B;
+  * family, label and time are never predictors;
+  * UNSW sttl, dttl and ct_state_ttl are removed in code, with an assertion that they are absent;
+  * CIC-IoT `Number` is removed;
+  * ±inf becomes NaN, then the training-window median is filled in, refitted at each retrain (this covers the
+    67 infinite `Rate` values in the CIC-IoT flood subset).
+
+## 6. Label-conflict and overlap audit (notebook 37, before the design is frozen)
+
+The audit runs on the final model feature matrix (after encoding) for all 11 datasets. It separates
+benign-vs-attack conflicts from conflicts between attack families, because the first kind matters more for
+binary detection.
+
+* Distinct feature vectors as a share of rows.
+* Share of attack rows, and of benign rows, whose vector also occurs with the opposite binary label.
+* Unavoidable error floor from conflicting labels: for each vector, the minority count summed and divided by
+  the number of rows (unweighted). Also the cost-weighted floor, min(10·attacks, benign) / rows.
+* Conflicts between attack families (share of attack rows whose vector occurs with another family).
+* Per family: rows, distinct vectors, share conflicting with benign.
+* **Train/evaluation overlap per stream:** the share of evaluation rows whose vector already occurs in that
+  stream's warm-up data. Separately, for novel-family rows, the share whose vector occurs as benign in the
+  warm-up data.
+
+**Rule fixed now, before the audit is run [REVIEW]:**
+
+* A family whose rows conflict with benign at a rate above 20% cannot take a seen or novel role.
+* After that, a dataset stays primary only if:
+  * at most 5% of its remaining attack rows conflict with benign, and
+  * it still has 3 or more families with enough rows for 5 streams.
+* A dataset that fails moves to the robustness set, and the power statement is redone for the smaller n.
+
+Repeated vectors *within* a label are kept, because flood traffic repeats naturally, and their train/evaluation
+overlap is reported. An exploratory rerun builds streams from vector-deduplicated attack rows.
+
+## 7. Power (design/power_sim_37b.py, the planned test with the 7-lab structure)
+
+Model: stream difference = effect + dataset effect (including a shared lab effect) + noise, with 20% exact ties
+(both policies retrain at the same windows). There are 5 streams per dataset and 2,000 simulations per setting.
+The share of variance between datasets, ρ, is unknown, so the simulation spans ρ = 0.15 to 0.7. The effect is
+stated in units of the SD of a dataset mean (dz_dataset) and, for comparison, in units of the stream-level SD.
+**Labels like "medium" are not used, because they depend on which SD is meant.**
+
+Power with 9 primary datasets and ρ = 0.5. Across ρ = 0.15-0.7, the values move by at most 0.04.
+
+| dz_dataset | dz_stream | One-sided exact Wilcoxon | Plus LODO/LOLO consistency | Two-sided exact Wilcoxon |
+| --- | --- | --- | --- | --- |
+| 0.5 | 0.39 | 0.35 | 0.35 | 0.20 |
+| 0.7 | 0.54 | 0.55 | 0.55 | 0.37 |
+| 0.8 | 0.62 | 0.66 | 0.66 | 0.47 |
+| 1.0 | 0.78 | 0.83 | 0.83 | 0.66 |
+| 1.2 | 0.93 | 0.92 | 0.92 | 0.80 |
+| 1.5 | 1.16 | 0.98 | 0.98 | 0.93 |
+
+The smallest dataset-level effect with 80% power is 1.0 for the one-sided test and 1.2-1.3 for the two-sided
+test. With 10 datasets the one-sided threshold is also 1.0, and the two-sided threshold is 1.1. The exact
+two-sided test is more conservative than a normal approximation (about 0.32 at 0.5), because with n = 9 its
+null distribution is coarse. An earlier message called 0.65 SD "medium". That label is withdrawn.
+
+**What this means.** With 9 datasets, the one-sided test has 80% power only when the true advantage is at least
+1.0 SD of the dataset-level differences. It has about 35% power at 0.5 SD, or 20% if the test is two-sided. Adding the leave-one-out consistency
+requirement costs almost no power. The Edge dataset would not have changed this: 10 datasets give the same
+threshold.
+
+**Smallest effect of practical interest [REVIEW]:** a 10% relative reduction in cost-weighted error. The pilot
+on CIC-IoT-2023 (one dataset) can show the within-dataset stream SD, but not the spread between datasets, so the
+pilot is a **feasibility check only**. Its checks: the trigger fires, budgets match, the runtime fits Colab, and
+the metrics are computed. Its result does not set the sample size. The paper will report the observed
+dataset-level SD next to the effect, and it will say plainly that the primary test can detect only large,
+consistent advantages.
+
+## 8. Notebook plan
+
+* 37: label-conflict and overlap audit, stream indices with assertions, power. Then part B: the pilot on the
+  CIC-IoT-2023 flood subset (feasibility only), run after this design is reviewed.
+* 38: main comparison, after `PREREG_38.md` is committed.
+* 39: robustness.
+* 40: final statistical audit.
