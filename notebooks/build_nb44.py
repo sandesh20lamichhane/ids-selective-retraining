@@ -31,7 +31,17 @@ Protocol: `design/DIAG_44.md`, committed before this run. The code is pinned to 
 **Labels:** used only afterwards, to describe detection and trigger relevance. The frozen warm-up model is the only
 model fitted.
 
-**Output:** `paper2_selective_retraining/results/44/`. **Runtime:** about 20-40 minutes.
+**Run 2 (extension, added 2026-12-27 after run 1's results were seen; `DIAG_44.md` addendum):**
+* It adds 20% and 40% attack prevalence.
+* It adds three diagnostics:
+  * the distance between each novel family and the seen family it replaces;
+  * matched null streams, where the seen family continues and no new family arrives, so fires there are chance
+    "detections";
+  * benign-only variability: the stream's benign rows against consecutive calibration blocks.
+* The 2%, 5% and 10% replays are recomputed with the same seeds, and should match run 1.
+* Run 1's outputs stay in `results/44/`. Run 2 writes to `results/44/run2/`.
+
+**Output:** `paper2_selective_retraining/results/44/run2/`. **Runtime:** about 40-70 minutes.
 ''')
 
 code(r'''
@@ -52,7 +62,7 @@ THESIS_ROOT = MYDRIVE / 'PhD_IDS_research' / 'shared'
 P2 = MYDRIVE / 'PhD_IDS_research' / 'paper2_selective_retraining'
 CLEAN = THESIS_ROOT / 'data' / 'clean'
 STREAMS = P2 / 'results' / '42' / 'streams'
-OUT = P2 / 'results' / '44'; OUT.mkdir(parents=True, exist_ok=True)
+OUT = P2 / 'results' / '44' / 'run2'; OUT.mkdir(parents=True, exist_ok=True)
 CODE_COMMIT = "''' + CODE_COMMIT + r'''"
 REPO = Path('/content/ids-selective-retraining') if Path('/content').exists() else Path('/tmp/ids-selective-retraining')
 if not REPO.exists():
@@ -65,7 +75,7 @@ from src.paper2.runner import assemble, Detector, N_QUIET, N_DRIFT, FN_COST, FP_
 from src.monitoring.ks_monitor import per_feature_ks
 print('code at', subprocess.run(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip())
 SEED, WIN, ONSETS, LAST_BUY = 44, 2_000, (N_QUIET, N_QUIET + N_DRIFT // 2), N_QUIET + N_DRIFT - 2
-PREVS = (0.02, 0.05, 0.10)
+PREVS = (0.02, 0.05, 0.10, 0.20, 0.40)          # 0.20 and 0.40 added in run 2
 ''')
 
 code(r'''
@@ -95,17 +105,21 @@ spare = {f_: rng.permutation(np.setdiff1d(np.flatnonzero(fam == f_), used_arr)).
 ptr = {f_: 0 for f_ in spare}
 reused = {}
 def spare_rows(f_, n, s):
+    key_ = (s, CUR_P); taken.setdefault(key_, set())
     """Rows no stream uses; if those run out, rows of the same family from OTHER streams (never this one; counted)."""
     p = ptr[f_]; out = list(spare[f_][p:p + n]); ptr[f_] = p + len(out)
     if len(out) < n:
-        own = set(S.row[S.stream == s].tolist()) | set(S.row[S.stream == -1].tolist())
+        own = OWN[s]
         other = [i for i in rng.permutation(np.flatnonzero(fam == f_)).tolist() if i in used and i not in own
-                 and i not in taken[s]]
-        assert len(other) >= n - len(out), f'not enough rows of {f_} for stream {s}'
-        add = other[:n - len(out)]; out += add; reused[f_] = reused.get(f_, 0) + len(add)
-    taken[s].update(out)
+                 and i not in taken[key_]]
+        if len(other) < n - len(out):
+            raise LookupError(f'not enough rows of {f_} for stream {s}')
+        add = other[:n - len(out)]; out += add; lab_ = f'{f_} @ ' + (f'null {CUR_P[1]:.0%}' if isinstance(CUR_P, tuple) else f'{CUR_P:.0%}')
+        reused[lab_] = reused.get(lab_, 0) + len(add)
+    taken[key_].update(out)
     return np.array(out, dtype=int)
-taken = {s: set() for s in range(5)}
+taken = {}
+OWN = {s: set(S.row[S.stream.isin([s, -1])].tolist()) for s in range(5)}
 
 def stream_at(s, prev):
     """Row ids and labels of the 30 windows of stream s at prevalence prev (window size 2,000)."""
@@ -125,11 +139,21 @@ def stream_at(s, prev):
     assert all(len(r) == WIN for r, _, _ in out)
     return out
 
-ST = {(s, p): stream_at(s, p) for p in PREVS for s in range(5)}
+ST, SKIPPED = {}, []
 for p in PREVS:
-    a = [int(y.sum()) for s in range(5) for _, y, _ in ST[(s, p)]]
-    print(f'prevalence {p:.0%}: attack rows per window {min(a)}-{max(a)}')
-print('extra rows taken from other streams (spare rows ran out):', reused or 'none')
+    CUR_P = p
+    if p >= 0.20:                     # run 2 levels: independent replays, spare rows counted from the start again
+        ptr = {f_: 0 for f_ in spare}
+    for s in range(5):
+        try:
+            ST[(s, p)] = stream_at(s, p)
+        except LookupError as e:
+            SKIPPED.append((s, p, str(e))); print(f'SKIPPED stream {s} at {p:.0%}: {e}')
+reused_by_prev = {}
+for p in PREVS:
+    a = [int(y.sum()) for s in range(5) if (s, p) in ST for _, y, _ in ST[(s, p)]]
+    print(f'prevalence {p:.0%}: attack rows per window {min(a)}-{max(a)}' if a else f'prevalence {p:.0%}: no stream built')
+print('extra rows taken from other streams, by family (spare rows ran out):', reused or 'none')
 for (s, p), W in ST.items():
     allr = np.concatenate([r for r, _, _ in W]); assert len(set(allr.tolist())) == len(allr), f'row reused in stream {s} at {p}'
 plan = S[S.segment.isin(['quiet', 'drift'])].groupby(['stream', 'segment']).family.agg(lambda x: sorted(set(x) - {'benign'}))
@@ -142,6 +166,8 @@ code(r'''
 cal_rows, win_rows, fks_rows, t0 = [], [], [], time.time()
 for p in PREVS:
     for s in range(5):
+        if (s, p) not in ST:
+            continue
         A = assemble(S, X, fam, s)
         med = warmup_medians(A['warm_X']); warm = fill(A['warm_X'], med)
         ref0, seen = warm[A['warm_y'] == 0], warm[A['warm_y'] == 1]
@@ -248,13 +274,102 @@ SEP.to_csv(OUT / '44_family_separability.csv', index=False)
 print(SEP.drop(columns=['top_features']).round(3).to_string())
 ''')
 
+md('## 6. Run 2 addition: distance between each novel family and the seen family it replaces')
+
+code(r'''
+# Against a benign reference, a window scores roughly (attack share) x (attack-vs-benign distance), before AND after
+# the drift. What a higher share amplifies is the novel-vs-seen difference, about pi x KS(novel, seen) per feature.
+ns_rows = []
+for s in range(5):
+    A = assemble(S, X, fam, s); med = warmup_medians(A['warm_X']); warm = fill(A['warm_X'], med)
+    seen_w = warm[A['warm_y'] == 1]
+    for name, o in zip(('A', 'B'), ONSETS):
+        rows = np.concatenate([r[y == 1] for r, y, _ in ST[(s, 0.05)][o:o + 10]])
+        Dn = np.sort(per_feature_ks(seen_w, fill(X[rows], med)))
+        for p in PREVS:
+            if (s, p) not in ST:
+                continue
+            c = CAL[(CAL.prevalence == p) & (CAL.stream == s)].set_index('trigger')
+            ev = EV[(EV.prevalence == p) & (EV.stream == s) & (EV.family_event == name)].set_index('trigger')
+            ns_rows.append(dict(stream=s, event=name, family=ST[(s, 0.05)][o][2], prevalence=p,
+                                Dns_mean=Dn.mean(), Dns_topk=Dn[-K:].mean(), Dns_max=Dn[-1],
+                                shift_vs_seen_mean=p * Dn.mean(), shift_vs_seen_topk=p * Dn[-K:].mean(),
+                                margin_T1=c.loc['T1', 'tau_eff'] - c.loc['T1', 'disjoint_mean'],
+                                margin_T2=c.loc['T2', 'tau_eff'] - c.loc['T2', 'disjoint_mean'],
+                                detected_T0=bool(ev.loc['T0', 'detected']), detected_T1=bool(ev.loc['T1', 'detected']),
+                                detected_T2=bool(ev.loc['T2', 'detected'])))
+NS = pd.DataFrame(ns_rows); NS.to_csv(OUT / '44_novel_vs_seen.csv', index=False)
+print(NS[NS.prevalence == 0.05][['stream', 'event', 'family', 'Dns_mean', 'Dns_topk', 'Dns_max']].round(3).to_string())
+print(NS.groupby('prevalence')[['shift_vs_seen_mean', 'margin_T1', 'shift_vs_seen_topk', 'margin_T2',
+                                 'detected_T1', 'detected_T2']].agg({'shift_vs_seen_mean': 'median', 'margin_T1': 'median',
+      'shift_vs_seen_topk': 'median', 'margin_T2': 'median', 'detected_T1': 'sum', 'detected_T2': 'sum'}).round(3).to_string())
+''')
+
+md('## 7. Run 2 addition: matched null streams (no family change) and benign-only variability')
+
+code(r'''
+# Null stream = the same stream at the same prevalence, but the drift windows keep the SEEN family (unused rows of it)
+# instead of the novel families. Fires in windows 10-19 and 20-29 of a null stream are chance "detections".
+def null_stream(s, p):
+    real = ST[(s, p)]; out = list(real[:N_QUIET])
+    seen_f = real[0][2]
+    for t in range(N_QUIET, N_QUIET + N_DRIFT):
+        r, y, _ = real[t]; ben = r[y == 0]; n_att = int(y.sum())
+        out.append((np.r_[ben, spare_rows(seen_f, n_att, s)], y.copy(), seen_f))
+    return out
+
+NULL, null_rows = {}, []
+for p in PREVS:
+    CUR_P = ('null', p); ptr = {f_: 0 for f_ in spare}
+    for s in range(5):
+        if (s, p) not in ST:
+            continue
+        try:
+            NULL[(s, p)] = null_stream(s, p)
+        except LookupError as e:
+            SKIPPED.append((s, f'null {p}', str(e))); print(f'SKIPPED null stream {s} at {p:.0%}: {e}'); continue
+        A = assemble(S, X, fam, s); med = warmup_medians(A['warm_X']); ref0 = fill(A['warm_X'], med)[A['warm_y'] == 0]
+        Xw = [fill(X[r], med) for r, _, _ in NULL[(s, p)]]
+        for tr in TRIGGERS:
+            tau = CAL[(CAL.prevalence == p) & (CAL.stream == s) & (CAL.trigger == tr)].tau_eff.iloc[0]
+            run = run_trigger(ref0, Xw, tau, tr, last_purchase_window=LAST_BUY)
+            for name, o in zip(('A', 'B'), ONSETS):
+                first = next((f for f in run['fires'] if o <= f < o + 10), None)
+                null_rows.append(dict(prevalence=p, stream=s, trigger=tr, family_event=name, null_detected=first is not None,
+                                      null_delay=(first - o) if first is not None else np.nan))
+NL = pd.DataFrame(null_rows); NL.to_csv(OUT / '44_null_events.csv', index=False)
+CMP = pd.DataFrame({'real_detected_of_events': EV.groupby(['prevalence', 'trigger']).detected.sum(),
+                    'null_detected_of_events': NL.groupby(['prevalence', 'trigger']).null_detected.sum(),
+                    'events': EV.groupby(['prevalence', 'trigger']).size()})
+CMP.to_csv(OUT / '44_real_vs_null.csv'); print(CMP.to_string())
+''')
+
+code(r'''
+# Benign-only variability (5%): each window's own benign rows (1,900) against the warm-up benign reference, compared
+# with 1,900-row consecutive blocks of the benign calibration pool (the blocks behind the disjoint thresholds).
+var_rows = []
+for s in range(5):
+    A = assemble(S, X, fam, s); med = warmup_medians(A['warm_X']); ref0 = fill(A['warm_X'], med)[A['warm_y'] == 0]
+    calp = fill(A['cal_pool'], med)
+    stream_b = [per_feature_ks(ref0, fill(X[r[y == 0]], med)) for r, y, _ in ST[(s, 0.05)]]
+    cal_b = [per_feature_ks(ref0, calp[i:i + 1900]) for i in range(0, len(calp) - 1899, 1900)]
+    for kind in ('mean', 'topk'):
+        sb = np.array([window_score(f, kind) for f in stream_b]); cb = np.array([window_score(f, kind) for f in cal_b])
+        var_rows.append(dict(stream=s, score=kind, stream_benign_mean=sb.mean(), stream_benign_sd=sb.std(ddof=1),
+                             stream_benign_min=sb.min(), stream_benign_max=sb.max(), cal_block_mean=cb.mean(),
+                             cal_block_sd=cb.std(ddof=1), cal_block_max=cb.max(), n_cal_blocks=len(cb),
+                             share_stream_benign_above_cal_max=float((sb > cb.max()).mean())))
+VAR = pd.DataFrame(var_rows); VAR.to_csv(OUT / '44_benign_variability.csv', index=False)
+print(VAR.round(4).to_string())
+''')
+
 code(r'''
 # Pre-stated flags (DIAG_44.md): reported to Sandesh, nothing changed automatically
 t1 = SUM.loc[(0.05, 'T1')]
 flags = {'T1 quiet fires per 100 quiet windows at 5% > 5': bool(t1.quiet_fires_per_100 > 5),
          'T1 misses more than half the family events at 5%': bool(t1.families_detected_of_10 < 5)}
 meta = dict(code_commit=CODE_COMMIT, features=P, top_k=K, nan_cells_stream_rows=nan_cells, nan_rows_stream_rows=nan_rows,
-            spare_rows_used={f_: ptr[f_] for f_ in ptr if ptr[f_]}, rows_from_other_streams=reused, flags=flags,
+            spare_rows_used={f_: ptr[f_] for f_ in ptr if ptr[f_]}, rows_from_other_streams=reused, skipped=SKIPPED, flags=flags,
             note='diagnostics only: no retraining policy run, no policy cost compared, trigger roles fixed in DIAG_44.md')
 (OUT / '44_meta.json').write_text(json.dumps(meta, indent=1, default=str))
 for k, v in flags.items():

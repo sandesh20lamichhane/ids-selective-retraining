@@ -121,3 +121,58 @@ The 5 CIC-IoT-2023 flood streams from notebook 42. The 8 primary datasets are no
 
 43 pilot (done), **44 trigger diagnostics**, 45 main experiment (`PREREG_45.md`, renamed from the `PREREG_44.md`
 draft), 46 robustness, 47 final audit.
+
+## Addendum, run 2 (2026-12-27, after run 1's results were seen)
+
+Run 1 showed that detection did not change between 2%, 5% and 10%. Window-to-window variation in benign traffic
+dominated the scores. The 20% and 40% levels were added only after seeing this, and the paper will label them as
+added later.
+
+* **Added prevalences:** 20% and 40%. Everything else stays as in the protocol above: the same triggers, roles,
+  calibration, seeds, outcomes and flags. The 2-10% replays are recomputed and should match run 1.
+* **Why higher prevalence could help:** quiet windows carry the same attack share, so the score against benign
+  rises before and after the drift alike. What a higher share amplifies is the difference between the novel and the
+  seen family, about π·KS(novel, seen) per feature.
+* **Added diagnostic:** for each family event, the per-feature KS between the novel family's rows and the warm-up
+  seen-family rows (mean, top-k and maximum). π times that distance is reported next to each trigger's margin at
+  every prevalence.
+* **Reading guide, set in advance:**
+  * If the triggers start detecting events reliably (at least 8 of 10) once π·KS(novel, seen) exceeds their margin,
+    that supports this explanation.
+  * If they stay near run 1's rate even when π·KS(novel, seen) clearly exceeds the margin, benign variation is the
+    limit.
+* **Matched null streams (added on Sandesh's request):** each stream is replayed again at every prevalence. Windows
+  10-29 keep the seen family (unused rows of it), with the same benign rows, so no new family arrives. Fires there
+  are chance "detections". For each trigger and prevalence, the null count is reported next to the real count.
+* **Benign-only variability (added on Sandesh's request):** at 5%, each window's own 1,900 benign rows are scored
+  against the warm-up reference. They are compared with the 1,900-row consecutive blocks of the benign
+  calibration pool. Reported: mean, SD and range, and the share of stream windows above the largest calibration
+  block.
+* **Rows:** at 40% a window has 800 attack rows. Rows drawn from other streams are counted by family. If even
+  those run out, the notebook stops; it never reuses a row within a stream.
+* **Output:** `results/44/run2/`.
+
+### Corrections to the explanation of run 1 (2026-12-27)
+
+* **Calibration.** In run 1 the disjoint calibration windows, which are consecutive blocks of the calibration pool,
+  set T1's threshold in all 5 streams at 5% and 10%, and in 4 of 5 at 2%. The earlier statement that "random mixes
+  understate the variation" was therefore wrong for T1. The working hypothesis is now different. The 6
+  consecutive blocks come from one stretch of time, the last 12,000 benign rows, and may vary less than the
+  monitored windows, which come from other stretches. The benign-only variability diagnostic tests this.
+* **Exceedance rates.** The figures first quoted as "28% of quiet windows against 23-25% of drift windows" were
+  T1's fixed-reference rates pooled over 2%, 5% and 10%, not 5% alone. At 5%, T1 exceeds its threshold in:
+  * operationally (moving reference): 38% of quiet windows and 41% of drift windows;
+  * against the fixed warm-up reference: 30% of quiet windows and 27% of drift windows.
+  The conclusion stands: drift windows do not exceed the threshold clearly more often than quiet ones.
+
+### Capacity of the primary streams at other prevalences (for notebook 46; checked from notebook 42's counts)
+
+* **2% and 5%:** all 40 primary streams fit without reusing attack rows.
+* **10%:** 3 streams do not fit. Each needs 2,000 rows of its second novel family:
+  * UNSW-NB15 stream 3, shellcode (1,511 rows);
+  * TON_IoT stream 3, MITM (1,052 rows);
+  * 5G-NIDD stream 3, ICMP flood (1,155 rows).
+* **The matched 2/5/10% sensitivity analysis** therefore uses the 37 streams that fit at all three levels. The
+  dataset stays the unit.
+* **1%** was not adopted. At 1%, CTU-13 lacks benign rows for 5 streams (69,400 per stream plus 12,000 for
+  calibration).
