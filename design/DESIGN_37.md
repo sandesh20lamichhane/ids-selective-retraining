@@ -197,3 +197,31 @@ consistent advantages.
 * 38: main comparison, after `PREREG_38.md` is committed.
 * 39: robustness.
 * 40: final statistical audit.
+
+## 9. Results of notebooks 37 and 37B, and one recorded departure
+
+* **Order of events.** The conflict thresholds (section 6) were committed in bef5c17 before notebook 37 ran.
+  Sandesh had not yet confirmed them in words when he ran it. Notebook 37 (run 1) applied them unchanged. Primary
+  set by the rule: UNSW-NB15, TON_IoT, CICIDS2017, CSE-CIC-IDS2018, CTU-13 and 5G-NIDD, so 6 datasets from 4
+  labs. HIKARI-2021, LITNET-2020 and CIDDS-001 failed. CIDDS failed only on the family count: 2 usable families
+  remain.
+* **Notebook 37B** (Sandesh chose "keep the rule, check cleaning first") traced the conflicts to the raw files.
+  Our loaders caused none of them.
+  * *LITNET-2020:* the twins differ in source address and ports, so they are different flows. Only 11
+    informative features remain. Flood flows look like normal single-packet flows. This is a property of the
+    data, and LITNET stays robustness-only, as the reading written before the run says.
+  * *HIKARI-2021:* every conflicting attack row has a twin in HIKARI's own "Benign" category. The twin is
+    identical on all 81 model features, including host and ports, and differs only in the record id (`uid`) and
+    the row number. So the published file contains the same flow twice under two labels.
+* **Departure from the written reading (HIKARI).** 37B's header said that if conflicting rows are the same
+  record, the attack label is kept and notebook 37 is rerun. Strictly, 37B's step 3 reported 0%, because `uid`
+  differs between the copies. In substance, though, the twins are the same record, so following the written
+  reading would put HIKARI back through notebook 37 with the attack label kept. **We depart from that reading
+  and keep HIKARI robustness-only.** The reason: the contradiction is in the published dataset itself, not in
+  our cleaning, so we cannot tell which label is correct. Choosing the attack label after seeing the conflict
+  result would be our own judgment, made post hoc. **[REVIEW]** If Sandesh prefers the written reading, HIKARI
+  goes back through notebook 37 with the attack label kept for duplicated records.
+* **Planned robustness run:** HIKARI with the attack label kept for the duplicated records (and the benign copies
+  removed), reported next to the primary result.
+* **Side finding:** HIKARI's `originp` and `responp` (ports) are not on the identifier list, so they remain
+  model features. They are removed for all HIKARI robustness runs.
