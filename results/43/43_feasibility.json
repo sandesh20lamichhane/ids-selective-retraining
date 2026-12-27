@@ -1,0 +1,116 @@
+{
+ "streams": {
+  "0": {
+   "seconds": 216.5,
+   "tau": 0.09335526315789476,
+   "tau_disjoint": 0.09335526315789476,
+   "tau_perm": 0.09116883157894735,
+   "fires": [
+    9,
+    12,
+    14
+   ],
+   "retrains": [
+    9,
+    12,
+    14
+   ],
+   "unseen_share": 0.998
+  },
+  "1": {
+   "seconds": 168.8,
+   "tau": 0.07003157894736843,
+   "tau_disjoint": 0.07003157894736843,
+   "tau_perm": 0.06858066315789473,
+   "fires": [
+    5,
+    7,
+    11,
+    13,
+    17,
+    19,
+    21
+   ],
+   "retrains": [
+    5,
+    7,
+    11,
+    13,
+    17
+   ],
+   "unseen_share": 0.999
+  },
+  "2": {
+   "seconds": 108.9,
+   "tau": 0.039700000000000006,
+   "tau_disjoint": 0.039700000000000006,
+   "tau_perm": 0.03839040526315788,
+   "fires": [
+    2,
+    11,
+    14,
+    23
+   ],
+   "retrains": [
+    2,
+    11,
+    14,
+    23
+   ],
+   "unseen_share": 0.999
+  },
+  "3": {
+   "seconds": 125.9,
+   "tau": 0.041808052631578954,
+   "tau_disjoint": 0.04110789473684211,
+   "tau_perm": 0.041808052631578954,
+   "fires": [],
+   "retrains": [],
+   "unseen_share": 0.999
+  },
+  "4": {
+   "seconds": 99.9,
+   "tau": 0.033971052631578944,
+   "tau_disjoint": 0.033971052631578944,
+   "tau_perm": 0.033190918421052616,
+   "fires": [
+    1,
+    3,
+    12,
+    14,
+    19,
+    21
+   ],
+   "retrains": [
+    1,
+    3,
+    12,
+    14,
+    19
+   ],
+   "unseen_share": 1.0
+  }
+ },
+ "delay_1_stream_0": {
+  "triggered_retrains": [
+   10,
+   13,
+   15
+  ],
+  "seconds": 166.0
+ },
+ "checks": {
+  "all policies ran on 5 streams": true,
+  "trigger fired in at least one stream": true,
+  "labels equal: triggered = periodic = random_time (every stream)": true,
+  "fixed schedule retrains at windows 5, 11, 17, 23, 29 with 2,500 labels": true,
+  "budgeted policies stay within 2,500 labels; unused budget = 2,500 - labels": true,
+  "no missing outcome values": true,
+  "unseen-vector outcomes computed (missing only if a stream has no unseen rows)": true
+ },
+ "quiet_false_fires": 6,
+ "mean_seconds_per_stream": 144.0,
+ "features": 38,
+ "main_experiment_estimate_hours": 4.0,
+ "note": "feasibility only; not used for sample size; estimate assumes up to 2.5x this per-stream time (more features)"
+}
