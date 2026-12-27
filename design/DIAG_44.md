@@ -187,3 +187,23 @@ added later.
 * Results are checkpointed per prevalence and stream, and the notebook resumes from them.
 * Output moves to `results/44/run3/`, so a copy of the older version still running cannot overwrite it.
 * Measurements, seeds, triggers and rows are unchanged.
+
+### Correction: missing-value handling (found by Sandesh, 2026-12-27 15:12 UTC)
+
+* **The bug.** `warmup_medians` returned 0 for *every* feature whenever the warm-up rows had no NaN at all. A NaN
+  that appeared later in the stream was then filled with 0, not with the warm-up median. So the statement above
+  ("warm-up medians fill NaN everywhere") was not true for those streams.
+* **Affected runs:**
+  * Notebook 43, the pilot: the detectors used training-data medians only when the training data had a NaN, and 0
+    otherwise. The KS statistics always used 0.
+  * Notebook 44 run 1, and both run 2 builds: 0 whenever the stream's warm-up had no NaN.
+* **Size of the effect.** CIC-IoT-2023 flood has 67 NaN cells in 1,249,537 rows. Sandesh's independent replay with
+  correct medians changed 5 threshold crossings, 3 fires and 3 purchases, all for T1 at 2% in stream 2. No decision
+  at 5% changed.
+* **Fix.** In commit after c2edef8, `warmup_medians` takes the median of the warm-up rows, ignoring NaN, and uses 0
+  only for a feature that is NaN in every warm-up row. `runner.py` uses the same function, so notebook 45
+  inherits the fix.
+* **Results are kept for both versions.** The historical preprocessing (run 1) and the corrected one are kept in
+  separate output folders. The run-1 identity check applies only to the historical preprocessing.
+* **KS precision.** `per_feature_ks` now computes in float64 throughout. Some scipy versions return the statistic
+  in float32 for float32 input, so agreement with scipy is to about 1e-7, not bit-for-bit.

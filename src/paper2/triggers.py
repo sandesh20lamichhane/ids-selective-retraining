@@ -19,25 +19,25 @@ The trigger never sees labels and never sees the classifier, so its fires do not
 """
 from __future__ import annotations
 import math
+import warnings
 import numpy as np
 
 
 
 def per_feature_ks(reference, window):
     """Per-feature two-sample KS statistics, identical to scipy.stats.ks_2samp(...).statistic feature by feature
-    (as in src.monitoring.ks_monitor.per_feature_ks), but without computing p-values. scipy's exact p-value was
-    what made notebook 44 run 2 slow; the statistic itself does not depend on the p-value method."""
-    R0, W0 = np.asarray(reference), np.asarray(window)
-    out_dtype = np.result_type(R0.dtype, W0.dtype, np.float32)          # scipy returns the statistic in this dtype
-    R = np.sort(R0.astype(np.float64), axis=0)
-    W = np.sort(W0.astype(np.float64), axis=0)
+    (as in src.monitoring.ks_monitor.per_feature_ks), but without computing p-values, in float64 throughout. scipy's
+    exact p-value was what made notebook 44 run 2 slow; the statistic does not depend on the p-value method. Some
+    scipy versions return the statistic in float32 for float32 input, so results agree with scipy to ~1e-7."""
+    R = np.sort(np.asarray(reference, dtype=np.float64), axis=0)
+    W = np.sort(np.asarray(window, dtype=np.float64), axis=0)
     n1, n2 = R.shape[0], W.shape[0]
     out = np.empty(R.shape[1])
     for j in range(R.shape[1]):
         a, b = R[:, j], W[:, j]
         allv = np.concatenate([a, b])
-        cdf1 = (np.searchsorted(a, allv, side='right') / n1).astype(out_dtype)
-        cdf2 = (np.searchsorted(b, allv, side='right') / n2).astype(out_dtype)
+        cdf1 = np.searchsorted(a, allv, side='right') / n1               # full float64 precision throughout
+        cdf2 = np.searchsorted(b, allv, side='right') / n2
         out[j] = np.max(np.abs(cdf1 - cdf2))
     return np.nan_to_num(out)
 
@@ -49,8 +49,13 @@ TRIGGERS = {
 
 
 def warmup_medians(warm_X):
-    med = np.nanmedian(np.asarray(warm_X, dtype=np.float32), axis=0) if np.isnan(warm_X).any() \
-        else np.zeros(np.asarray(warm_X).shape[1], np.float32)
+    """Per-feature medians of the warm-up rows, ignoring NaN; 0 only for a feature that is NaN in every warm-up row.
+    (Corrected 2026-12-27: the earlier version returned 0 for every feature whenever the warm-up had no NaN at all,
+    so a NaN appearing later in the stream was filled with 0 instead of the warm-up median.)"""
+    X = np.asarray(warm_X, dtype=np.float32)
+    with warnings.catch_warnings():
+        warnings.simplefilter('ignore', RuntimeWarning)              # an all-NaN feature gives NaN, set to 0 below
+        med = np.nanmedian(X, axis=0) if np.isnan(X).any() else np.median(X, axis=0)
     return np.nan_to_num(med).astype(np.float32)
 
 
