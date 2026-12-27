@@ -56,7 +56,7 @@ budget-matched periodic retraining.
 
 * **Statistic:** d_i = mean over 5 streams of (C_periodic − C_triggered) for dataset i, i = 1…8.
 * **Test:** exact one-sided Wilcoxon signed-rank (`alternative='greater'`, zeros dropped), α = 0.05.
-  * The smallest attainable p is 1/256.
+  * The smallest attainable p is 1/256 if no difference is zero (section 3a).
   * There is no multiplicity correction, because this is the only primary test.
   * The exact two-sided p is reported alongside.
 * **Support for H1:** p < 0.05. The leave-one-dataset-out and leave-one-lab-out medians of d_i are reported as
@@ -83,6 +83,17 @@ budget-matched periodic retraining.
   the floor is 1/256. Each zero dropped doubles it.
 * Without ties or zeros this gives the same p as scipy's exact Wilcoxon (checked on 300 random cases, maximum
   difference 0).
+* **Hodges-Lehmann estimate and exact CI** (`hodges_lehmann_exact`):
+  * They are computed from the Walsh averages (d_i + d_j)/2, i ≤ j, of all n dataset values. Zeros are kept, so
+    dropping them cannot exaggerate the effect. The estimate is the median of the Walsh averages.
+  * The interval is [W_(k), W_(M−k+1)] over the M = n(n+1)/2 sorted Walsh averages. k is the largest integer with
+    P(W+ ≤ k−1) ≤ 0.025 under the exact no-ties signed-rank distribution for n. Its achieved coverage,
+    1 − 2·P(W+ ≤ k−1), is reported. With n = 8 this gives k = 4 and coverage 0.961.
+  * If no such k exists (n ≤ 5), the interval is reported as unavailable, and harm cannot be declared.
+  * With tied Walsh averages the no-ties cutoff is still used, so coverage is then approximate. This is stated
+    wherever it applies.
+  * Checks in `tests/test_stats.py`: the cutoffs match the standard tables (n = 6, 8, 10), and the interval equals
+    the set of shifts that the exact two-sided test does not reject (100 random cases).
 
 ## 4. Secondary tests (Holm across S1-S5, α = 0.05; each with exact p, median, Hodges-Lehmann CI)
 
