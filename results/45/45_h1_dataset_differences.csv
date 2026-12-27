@@ -1,0 +1,9 @@
+dataset,lab,d_i,d_i_exact
+unsw_nb15_full,UNSW Canberra,-0.021076666666666667,-6323/300000
+ton_iot_full,UNSW Canberra,-0.0014733333333333334,-221/150000
+cicids2017,CIC,0.02432,76/3125
+cse_cic_ids2018,CIC,0.0,0
+ctu_13,CTU,0.014913333333333334,2237/150000
+5g_nidd,Oulu,-0.022,-11/500
+kitsune,Ben-Gurion,-0.014976666666666666,-4493/300000
+n_baiot,Ben-Gurion,0.0,0
