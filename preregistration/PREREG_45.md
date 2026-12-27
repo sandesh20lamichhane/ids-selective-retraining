@@ -2,9 +2,11 @@
 
 (Drafted as `PREREG_44.md`. It was renamed on 2026-12-27 when the trigger diagnostics became notebook 44.)
 
-**Status: DRAFT, not frozen.** Notebook 44 run 3 (corrected, all five prevalence levels) finished on 2026-12-27
-(results in `design/DIAG_44.md`, commit 62edd40). This draft is frozen only after Sandesh approves it.
-Once frozen, the commit hash goes into notebook 45 before any model that compares policies is
+**Status: FROZEN on 2026-12-27.** Sandesh approved the design, trigger roles, calibration, controls and hypotheses
+on 2026-12-27 (16:13 UTC), subject to four statistical corrections (exact tie handling, two-sided floor, missing
+values, paired denominator), which are made in this version and tested in `tests/test_stats.py`. Notebook 44 run 3
+results are in `design/DIAG_44.md` (commit 62edd40). The commit that adds this status line is the pre-registration
+commit; its hash goes into notebook 45 before any model that compares policies is
 fitted. After freezing, any change is recorded as a dated addendum with its own commit and is never edited in
 place. The full rationale is in `design/DESIGN_42.md`. If the two texts disagree, this file governs.
 
@@ -54,9 +56,13 @@ place. The full rationale is in `design/DESIGN_42.md`. If the two texts disagree
 H1: T1-triggered retraining has lower cost-weighted error, (10·FN + FP)/flows over the 30 monitored windows, than
 budget-matched periodic retraining.
 
-* **Statistic:** d_i = mean over 5 streams of (C_periodic − C_triggered) for dataset i, i = 1…8.
+* **Statistic:** d_i = mean over 5 streams of (C_periodic − C_triggered) for dataset i, i = 1…8. It is computed
+  exactly from integer counts: d_i = Σ_streams [(10·FN + FP)_periodic − (10·FN + FP)_triggered] / (5 × 60,000),
+  as a fraction, before any division into floats (section 3a). The same applies to every cost comparison
+  (S2-S5, T0 robustness), and to the 4-stream datasets in the matched prevalence analysis.
 * **Test:** exact one-sided Wilcoxon signed-rank (`alternative='greater'`, zeros dropped), α = 0.05.
-  * The smallest attainable p is 1/256 if no difference is zero (section 3a).
+  * The smallest attainable one-sided p is 1/256 if no difference is zero, and 2^−m with m non-zero differences
+    (section 3a).
   * There is no multiplicity correction, because this is the only primary test.
   * The exact two-sided p is reported alongside.
 * **Support for H1:** p < 0.05. The leave-one-dataset-out and leave-one-lab-out medians of d_i are reported as
@@ -73,32 +79,52 @@ budget-matched periodic retraining.
 
 ## 3a. Exact test rule (H1, S1-S5 and every descriptive signed-rank test; code `src/paper2/stats.py`)
 
-* Zero differences (|d| ≤ 1e-12) are dropped, leaving n' non-zero dataset values.
-* The non-zero |d| are ranked; tied values get their average rank.
-* All 2^n' sign patterns over those ranks are enumerated. The one-sided p is the share of patterns whose
-  positive-rank sum is at least the observed one (or at most it, for the other direction). The two-sided p is
-  min(1, 2 × the smaller one-sided p).
-* If n' = 0, p = 1.
-* Every test reports n', the number of zeros dropped, and its attainable floor 1/2^n'. With 8 datasets and no zeros
-  the floor is 1/256. Each zero dropped doubles it.
+* **Exact inputs.** Cost differences are passed as exact fractions built from integer weighted-error counts
+  (`cost_differences`), so equal differences stay tied. Other inputs that are floats (S1's balanced-accuracy
+  differences, diagnostic rates) are rounded to 12 decimal places, by magnitude and identically for both signs,
+  before zeros and tied magnitudes are identified.
+* **Counts.** n = number of finite observed dataset differences, zeros included; m = number of non-zero
+  differences. Every test reports n, m, the number of zeros, and the number of missing datasets separately.
+* **Missing and non-finite values.** A NaN or infinite value passed to a test stops it with an error. Documented
+  undefined diagnostic values (section 5a) are removed and counted before the call. A missing primary outcome
+  (H1 or S1-S5) stops the analysis for investigation; it is never dropped silently.
+* **Test.** Zeros are dropped. The m non-zero |d| are ranked; tied values get their average rank. All 2^m sign
+  patterns are enumerated. The one-sided p is the share of patterns whose positive-rank sum is at least the
+  observed one (or at most it, for the other direction). The two-sided p is min(1, 2 × the smaller one-sided p).
+* **Edge cases.** m = 0 with n > 0: p = 1. n = 0: the test is reported as unavailable.
+* **Attainable floor (raw, before Holm).** One-sided 2^−m; two-sided min(1, 2^(1−m)). With 8 datasets and no zeros:
+  1/256 one-sided, 1/128 two-sided. Holm adjustment is applied afterwards and reported separately.
+* **Assumption.** Exact enumeration assumes the 2^m sign patterns are equally likely under the null, that is,
+  datasets are exchangeable units. Two labs supply two datasets each, so the lab-level analysis (section 5) is
+  reported as a sensitivity check; the enumeration does not remove lab dependence.
 * Without ties or zeros this gives the same p as scipy's exact Wilcoxon (checked on 300 random cases, maximum
   difference 0).
 * **Hodges-Lehmann estimate and exact CI** (`hodges_lehmann_exact`):
-  * They are computed from the Walsh averages (d_i + d_j)/2, i ≤ j, of all n dataset values. Zeros are kept, so
-    dropping them cannot exaggerate the effect. The estimate is the median of the Walsh averages.
+  * They are computed from the Walsh averages (d_i + d_j)/2, i ≤ j, of all n observed dataset values. Zeros are
+    kept (n, not m), so dropping them cannot exaggerate the effect. The estimate is the median of the Walsh
+    averages. Example: 8 observed values with 3 zeros give an interval from 8 values, while the test uses m = 5
+    and its two-sided floor is 0.0625.
   * The interval is [W_(k), W_(M−k+1)] over the M = n(n+1)/2 sorted Walsh averages. k is the largest integer with
     P(W+ ≤ k−1) ≤ 0.025 under the exact no-ties signed-rank distribution for n. Its achieved coverage,
-    1 − 2·P(W+ ≤ k−1), is reported. With n = 8 this gives k = 4 and coverage 0.961.
-  * If no such k exists (n ≤ 5), the interval is reported as unavailable, and harm cannot be declared.
-  * With tied Walsh averages the no-ties cutoff is still used, so coverage is then approximate. This is stated
-    wherever it applies.
-  * Checks in `tests/test_stats.py`: the cutoffs match the standard tables (n = 6, 8, 10), and the interval equals
-    the set of shifts that the exact two-sided test does not reject (100 random cases).
+    1 − 2·P(W+ ≤ k−1), is reported as the no-ties reference coverage. With n = 8 this gives k = 4 and 96.09%.
+  * If no such k exists (n ≤ 5), no finite two-sided 95% interval is reported, and harm cannot be declared.
+  * When values tie, the no-ties cutoff is still used, and 96.09% is labelled as the no-ties reference coverage,
+    not a guaranteed achieved coverage.
+  * Checks in `tests/test_stats.py` (they include the regression cases from Sandesh's review, 2026-12-27):
+    * the cutoffs match the standard tables (n = 6, 8, 10);
+    * the interval equals the set of shifts that the exact two-sided test does not reject (100 random cases);
+    * floors by direction for m = 8, 7, 6, 5, 0;
+    * float ties: totals 1, 2, 3, 4, −5, 5, 6, 7 give W+ = 30.5 and p = 11/256 whether the inputs are integers,
+      exact fractions or floats divided early;
+    * NaN and infinite values are rejected;
+    * zeros are kept in the interval.
 
 ## 4. Secondary tests (Holm across S1-S5, α = 0.05; each with exact p, median, Hodges-Lehmann CI)
 
-* **S1, non-inferiority:** one-sided Wilcoxon on the dataset means of (BA_triggered − BA_full + 0.01), where BA
-  is balanced accuracy over the 30 windows. Margin 0.01; the justification is in DESIGN_42 §3.
+* **S1, non-inferiority:** one-sided Wilcoxon on the margin-shifted dataset means of (BA_triggered − BA_full +
+  0.01), where BA is balanced accuracy over the 30 windows. Margin 0.01; the justification is in DESIGN_42 §3.
+  The test uses the shifted values. The effect and interval are reported on the unshifted scale (BA_triggered −
+  BA_full, equal to the shifted HL minus 0.01), with the margin −0.01 marked.
 * **S2:** C_fixed − C_triggered. One-sided, triggered better. Labels used and unused budget are reported next to
   it.
 * **S3:** C_random − C_triggered. One-sided, triggered better.
@@ -164,21 +190,30 @@ These repeat the notebook 44 measurements on all 40 primary streams at 5%, from 
   * Each of the 40 primary streams gets a control stream at 5%. It keeps the same benign rows, warm-up data, quiet
     windows, calibration and threshold. Only the novel-family attack rows in windows 10-29 are replaced, one for
     one, by unused rows of the stream's seen family, so the prevalence is unchanged.
-  * "Unused" is checked on row identities: notebook 45 builds the set of clean-file row indices used by any
-    of the dataset's 5 streams (from the saved indices in `results/42/streams`) and asserts that no control row is
-    in it, and that no control row is used twice. Capacity from the notebook 42 family counts: all 8 datasets fit,
+  * "Unused" is checked on row identities, for the replacement attack rows only. Notebook 45 builds the set of
+    clean-file row indices used by any of the dataset's 5 streams (from the saved indices in `results/42/streams`)
+    and asserts that no replacement row is in it and that no replacement row is used twice. The benign, quiet and
+    warm-up rows are shared with the real stream on purpose, so that the pair stays matched.
+  * **Sampling rule, fixed before the run:** for each dataset, the unused rows of each seen family are sorted by
+    clean-file row index and permuted once with `numpy.random.default_rng(42 + 1000)`. Streams are then served in
+    order 0-4, and within a stream windows 10-29 in order, each taking the next rows of that permutation, without
+    replacement. The number of rows per window equals the number of novel-family rows it replaces. Capacity from the notebook 42 family counts: all 8 datasets fit,
     the tightest being UNSW-NB15 fuzzers (14,000 spare) and 5G-NIDD TCP-connect scan (14,052). If the runtime
-    check finds a shortfall, the control for that stream is skipped and reported; the real stream still runs.
+    check finds a shortfall, the control for that stream is skipped and reported. Its real stream still runs and
+    stays in H1 and all policy tests; only its 2 events leave the paired comparison.
   * Control streams run the triggers only (T1, T2, T0); no retraining policy is fitted on them.
   * **Paired analysis per event** (80 events, each paired with the same onset in its control): counts of detected
     in both, real only, control only and neither; and, for events detected in both, the difference in detection
     delay (real − control).
   * **Statistical unit:** the 80 events are nested in 8 datasets and are not treated as independent. For each
-    dataset, the detection rate over its 10 real events minus the rate over its 10 control events is the unit. It is
+    dataset, the detection rate over its real events minus the rate over its control events is the unit. Both
+    rates use the same available pairs (normally 10). The pair count is reported per dataset, and a dataset with
+    no available pair is unavailable for this diagnostic. It is
     reported per dataset, as the median over datasets, and with a two-sided exact signed-rank test (section 3a),
     descriptive only.
-  * **Wording:** the controls estimate how often a trigger fires when no novel family arrives. They cannot show
-    which individual detections were caused by the novel family, and the paper will not claim that they do.
+  * **Wording:** the controls estimate how often a trigger fires when no novel family arrives. They keep the
+    seen-family attacks, so they do not isolate benign variation. They cannot show which individual detections
+    were caused by the novel family, and the paper will not claim that they do.
 * All three triggers are reported (T1, T2, T0). Nothing here selects or changes a trigger.
 
 ## 6. Error control and power (design/power_sim_42.py, 100,000 null runs)
@@ -187,7 +222,8 @@ These repeat the notebook 44 measurements on all 40 primary streams at 5%, from 
   * one-sided: 0.046-0.053;
   * two-sided, either direction: 0.047-0.057, depending on the between-dataset share of variance.
 * **Power:** 80% one-sided power needs a dataset-level effect of about 1.1-1.2 SD.
-* **The pilot (notebook 43) is a feasibility check.** It sets no policy, parameter or sample size. Notebook 44
+* **The pilot (notebook 43) is a feasibility check.** It informed the post-pilot choices disclosed in section 7;
+  all of them were fixed before any comparison on the 8 primary datasets. Notebook 44
   (trigger diagnostics) describes trigger behaviour only. It does not choose a trigger.
 
 ## 7. Post-pilot changes (all made after the notebook 43 policy comparison was seen; disclosed in the paper)
@@ -207,21 +243,23 @@ These repeat the notebook 44 measurements on all 40 primary streams at 5%, from 
    audit 47.
 
 6. Notebook 44 findings (seen before this draft was frozen; they change no trigger, threshold or test):
-   * At 2% and 5% prevalence, the triggers flag about as many events in matched null streams (no novel family)
-     as in real streams (T1: 7 of 10 real vs 6 of 10 null at 5%). At the main prevalence, T1 detections cannot be
-     told apart from benign variation.
+   * At 2% and 5% prevalence, the triggers flag about as many events in matched control streams (no novel family)
+     as in real streams. At 5%, T1 fired in 7 of 10 real events and 6 of 10 controls; 6 events fired in both, and in
+     2 of those the real alarm came earlier (stream 1 A: 1 vs 7 windows; stream 4 A: 2 vs 9). At the main
+     prevalence, T1 detections are not clearly separated from firing without a novel family. The controls keep
+     seen-family attacks, so this does not isolate benign variation, and it does not establish causation.
    * T1 quiet-period fires are 12 per 100 quiet windows at 5% (flagged, above 5).
-   * At 20-40%, T0 and T2 separate real from null events; T1 does not, because its calibration includes seen-family
-     rows and its threshold rises with prevalence. 20% and 40% are CIC-only diagnostic levels, added after run 1.
+   * At 20-40%, T0 and T2 separate real from control events; T1 does not. One possible explanation is that T1's
+     calibration includes seen-family rows, so its threshold rises with prevalence. 20% and 40% are CIC-only diagnostic levels, added after run 1.
    * Benign-only window scores vary within a stream far more than across calibration blocks (SD 0.04 vs 0.007 in
      streams 0 and 1), so the calibration pool understates benign variation.
    * The trigger roles (T1 primary, T2 secondary, T0 robustness) were locked by Sandesh on 2026-12-27 before
      run 3, and are kept whatever notebook 44 showed. Choosing a trigger from these results, or from retraining
      cost, is ruled out.
 7. **Expectation stated before notebook 45 is run.** Given finding 6, H1 may well not be supported: if T1 fires
-   on benign variation, its purchase times are close to arbitrary, and it should do no better than budget-matched
-   periodic retraining. Such a result is reported as "no evidence of benefit" and discussed as a finding about
-   drift triggers under realistic benign variation. It is not a reason to change the design.
+   mostly without a novel family, its purchase times are close to arbitrary, and it should do no better than
+   budget-matched periodic retraining. Such a result is reported as "no evidence of benefit" and discussed as a
+   finding about drift triggers in realistic traffic. It is not a reason to change the design.
 
 ## 8. Deviations
 
