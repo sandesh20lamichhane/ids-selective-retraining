@@ -207,3 +207,16 @@ added later.
   separate output folders. The run-1 identity check applies only to the historical preprocessing.
 * **KS precision.** `per_feature_ks` now computes in float64 throughout. Some scipy versions return the statistic
   in float32 for float32 input, so agreement with scipy is to about 1e-7, not bit-for-bit.
+
+## Run 3 result (2026-12-27, 15:21-15:31 UTC, code 53bae68)
+
+Run 3 finished. The disconnect Sandesh saw came after the last output was written (44_meta.json, 15:30:50 UTC); every checkpoint and output file is in Drive. The mandatory historical replay passed (the corrected section only runs after that assert). Small result files are in results/44/run3_corrected; per-window and per-feature files stay in Drive (results/44/run3_corrected, run3_historical).
+
+- **Missing-value correction.** Decisions change in one place only: T1, 2%, stream 2 (5 exceedances, 3 fires, 3 purchases). That matches Sandesh's count exactly. Elsewhere 1-8 window scores move, with no change in exceedance, fire or purchase. Run 1's 2/5/10% summaries are unchanged.
+- **Real vs matched null streams (no novel family).** At 2% and 5% the triggers flag about as many "events" in null streams as in real ones (T1: 6 vs 6 at 2%, 7 vs 6 at 5%; T2: 5 vs 5 at both). So at the main prevalence, detections cannot be told apart from benign variation. Separation starts at 10% and is clear at 20-40% for T0 (9 vs 1 at 40%) and T2 (8 vs 0), but not for T1 (1 vs 1 at 40%). T1's quiet-matched calibration puts seen-family rows into the threshold, so as prevalence grows its threshold grows with it.
+- **Novel vs seen.** The expected shift in the mean-KS score from swapping seen rows for novel ones is about π times the novel-vs-seen distance: 0.004-0.028 at 5%. T1's margin above calibration is 0.004-0.012. ddos-syn_flood is almost identical to the seen families (mean KS 0.02).
+- **Benign variability.** In streams 0 and 1 the benign window score SD is 0.04-0.08, against 0.007 across calibration blocks. 3-47% of benign-only stream windows score above the calibration maximum. The calibration pool understates the stream's benign variation.
+- **Relevance.** Unchanged: Spearman 0.02, AUROC 0.39 for windows where the frozen model degraded.
+- **Flags.** T1 quiet fires 12 per 100 at 5% (> 5): flagged. T1 misses more than half the events at 5%: not flagged.
+
+Trigger roles stay as locked (T1 primary, T2 secondary, T0 robustness). These results are reported as findings and are not used to change the triggers.

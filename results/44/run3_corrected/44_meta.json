@@ -1,0 +1,14 @@
+{
+ "code_commit": "53bae685968353f4d16280b261ad9d433da6de00",
+ "clean_sha256": "c2586f5fb1bbf34df1b3e00d75d635b5e974b6e275ee2e7f0ccc796e8f4b3844",
+ "stream_sha256_prefix": "2286726fadc4ac85",
+ "features": 38,
+ "top_k": 4,
+ "nan_cells_stream_rows": 29,
+ "nan_rows_stream_rows": 29,
+ "spare_rows_used": {"ddos-icmp_fragmentation": 16000, "ddos-rstfinflood": 16000, "ddos-synonymousip_flood": 16000, "ddos-udp_flood": 16000, "dos-syn_flood": 16000},
+ "rows_from_other_streams": {},
+ "skipped": [],
+ "flags": {"T1 quiet fires per 100 quiet windows at 5% > 5": true, "T1 misses more than half the family events at 5%": false},
+ "note": "diagnostics only: no retraining policy run, no policy cost compared, trigger roles fixed in DIAG_44.md"
+}
