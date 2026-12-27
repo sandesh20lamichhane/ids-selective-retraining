@@ -11,7 +11,11 @@ def make(seed=0, p=12, short_b3=None, extra_benign=2_000):
         fams[f'a{s}'] = 2_500; fams[f'b{s}'] = short_b3 if (s == 3 and short_b3) else 2_500
     X, F = [], []
     for i, (f, n) in enumerate(fams.items()):
-        mu = np.zeros(p); mu[i % p] = 0 if f == 'benign' else 1.0 + 0.1 * i
+        mu = np.zeros(p)
+        if f == 'seen':
+            mu[0] = 1.5                                   # seen family: one feature
+        elif f != 'benign':
+            mu[:] = 2.5 if f.startswith('a') else -2.5    # novel families: every feature, so T1 can fire
         X.append(rng.normal(mu, 1, (n, p)).astype(np.float32)); F += [f] * n
     X = np.vstack(X); F = np.array(F)
     X[rng.random(X.shape) < 1e-4] = np.nan

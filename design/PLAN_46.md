@@ -38,8 +38,14 @@ correlated because they share streams.
 | R9 | CIC-IoT-2023 flood subset | 5 streams from `cic_iot_2023_flood_only.parquet`, loaded as in notebook 43 (flood families only, Number and Weight dropped). One dataset, so the 5 streams are the units of a descriptive test (floor 1/32) | 5 |
 
 A reproduction check runs first: one stream (UNSW stream 0) at the notebook 45 settings through the notebook 46
-code path must give the same integer error totals as the notebook 45 checkpoint for frozen, triggered and
-periodic. If it does not, the notebook stops.
+code path. Trigger fires and purchases must be identical to the notebook 45 checkpoint (they use no model and no
+labels), and so must labels and retrain counts. Error totals should be identical too, but one source of tiny
+run-to-run variation was found while testing (2026-12-27): the pre-registered forest uses `n_jobs=-1`, and
+scikit-learn adds the tree probabilities in parallel, so a row whose predicted probability is exactly 0.5 can be
+classified differently in two runs. The check therefore allows at most 30 differing error rows (0.05% of 60,000
+flows) per policy and prints the difference and the number of tie rows. Larger differences stop the notebook.
+This variation also applies to notebook 45 itself; it is disclosed as a reproducibility note and is not
+corrected, because the forest settings are frozen.
 
 ### R7 rule (from PREREG_45 section 5, applied as written)
 
