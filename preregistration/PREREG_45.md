@@ -116,14 +116,16 @@ These repeat the notebook 44 measurements on all 40 primary streams at 5%, from 
   28).
 * **Budget exhausted before B:** all 5 purchases are made before window 20.
 * **Quiet fires:** fires in windows 0-9, per 100 quiet windows.
-* **Degraded window:** a window where the frozen warm-up model's cost-weighted error is above its median over the
-  10 quiet windows of the same stream, plus 3 times their median absolute deviation (so a quiet window can also
-  qualify). This rule uses only frozen-model cost, so it does not depend on any policy.
+* **Degraded window:** a window where the frozen warm-up model's recall on attack rows is below 0.8. This is the
+  rule notebook 44 used, kept so the two notebooks are comparable. A rule based on frozen cost (quiet median plus
+  3 MAD) was rejected, because the quiet median and MAD of frozen cost were both 0 in the pilot streams, so it
+  would flag any error at all. The rule uses only the frozen model, so it does not depend on any policy.
 * **Relevance:**
   * per stream, the Spearman correlation between the trigger score and the frozen model's cost-weighted error
     over the 30 windows;
-  * per stream, the AUROC of the trigger score for separating degraded from non-degraded windows. It is left
-    undefined if the stream has no degraded window, or only degraded ones.
+  * the AUROC of the trigger score for separating degraded from non-degraded windows, pooled over a dataset's 5
+    streams (as notebook 44 pooled its 5 streams). It is left undefined if the dataset has no degraded window, or
+    only degraded ones.
   * The score is computed against the fixed warm-up reference, so that the reference updates after a fire do not
     move it.
 * **Dataset level:** each measure is averaged over a dataset's 5 streams (counts are summed and reported as
