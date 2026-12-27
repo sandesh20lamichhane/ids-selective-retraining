@@ -102,6 +102,10 @@ relative reduction, and for every dataset the sign next to its notebook 45 sign.
   1k attacks, recovery delays, quiet false fires per policy and analysis), `46_prevalence_rule.csv`,
   `46_meta.json`.
 * Run time: 244 new stream runs plus the check. Each runs 3 policies with one trigger, against 11 policy runs and
-  3 triggers (with full-label retraining after every window) in notebook 45, which took 45-220 s per stream. The
-  timing ratio measured on test data is in the hand-over note; the notebook prints its own timing after every
-  stream.
+  3 triggers in notebook 45. On synthetic data with the real forest settings, one run took about a tenth of a
+  notebook 45 stream (2 streams, 5 purchases each). Notebook 45 took 45-220 s per stream, about 70 minutes in all,
+  so notebook 46 should take about 45-90 minutes with loading, and up to about 2 hours if the ratio is worse on
+  wide datasets.
+* Checked before the run, from notebook 42's family counts and stream plan: the R7 rule drops exactly UNSW-NB15
+  stream 3 (1,511 of 2,000 rows), TON_IoT stream 3 (1,052) and 5G-NIDD stream 3 (1,155), and every benign slice
+  has the 1,800 spare rows that 2% needs (smallest: CTU-13, 1,886).
