@@ -38,20 +38,29 @@ model fitted.
   * matched null streams, where the seen family continues and no new family arrives, so fires there are chance
     "detections";
   * benign-only variability: the stream's benign rows against consecutive calibration blocks.
-* The 2%, 5% and 10% replays are recomputed with the same seeds, and should match run 1.
 * Run 1's outputs stay in `results/44/`.
 
-**Speed and resuming (version of 2026-12-27, 15:10 UTC):**
-* The first run 2 attempt took over 2 hours and was lost when Colab disconnected. The cause was scipy's `ks_2samp`,
-  which computes an exact p-value that the triggers never use.
-* `src/paper2/triggers.py` now computes the same KS statistic directly, about 100 times faster. A check cell below
-  compares it with scipy on real windows. Another check compares this run's 2%, 5% and 10% replays with run 1.
-* Every stream is saved as soon as it is done, in `results/44/run3/checkpoints/`. If Colab disconnects, just run
-  all cells again: finished streams are loaded, not recomputed.
-* This version writes to `results/44/run3/`, so it can never overwrite files from an older copy still running.
+**This version (2026-12-27, after Sandesh's review at 15:12 UTC):**
+* **Fast, full-precision KS.** `src/paper2/triggers.py` computes the KS statistic directly, in float64. It skips
+  scipy's exact p-value, which the triggers never use and which made the first run 2 attempt take hours. A check
+  cell compares it with scipy on real windows.
+* **Corrected missing-value fill.** NaN is now filled with the warm-up medians. Run 1 used 0 whenever the warm-up
+  had no NaN.
+* **Two output folders:**
+  * `results/44/run3_historical/` replays 2%, 5% and 10% with run 1's zero fill. It **must** reproduce run 1
+    exactly, or the notebook stops.
+  * `results/44/run3_corrected/` holds all five levels with the corrected fill. Every diagnostic uses these. The
+    changes the correction makes are listed in `44_median_correction_changes.csv`.
+* **Input integrity.** The stream file's sha256 is checked against notebook 42's record, and the clean data file's
+  hash is saved.
+* **Checkpoints.** Every stream is saved when it is done. If Colab disconnects, run all cells again: finished
+  streams are loaded, not recomputed.
+* **No overwrites.** Older copies write to `results/44/` or `results/44/run2/`, so they cannot overwrite these
+  files.
 
-**Output:** `paper2_selective_retraining/results/44/run3/`. **Runtime:** standard CPU runtime, no GPU or High-RAM
-needed, about 15-30 minutes.
+**Output:** `paper2_selective_retraining/results/44/run3_corrected/` and `run3_historical/`.
+
+**Runtime:** a standard CPU runtime is enough (no GPU, no High-RAM). It takes about 20-40 minutes.
 ''')
 
 code(r'''
@@ -72,9 +81,10 @@ THESIS_ROOT = MYDRIVE / 'PhD_IDS_research' / 'shared'
 P2 = MYDRIVE / 'PhD_IDS_research' / 'paper2_selective_retraining'
 CLEAN = THESIS_ROOT / 'data' / 'clean'
 STREAMS = P2 / 'results' / '42' / 'streams'
-OUT = P2 / 'results' / '44' / 'run3'; OUT.mkdir(parents=True, exist_ok=True)
+OUT = P2 / 'results' / '44' / 'run3_corrected'; OUT.mkdir(parents=True, exist_ok=True)      # corrected preprocessing
+HIST = P2 / 'results' / '44' / 'run3_historical'; HIST.mkdir(parents=True, exist_ok=True)  # run 1's zero fill
 CK = OUT / 'checkpoints'; CK.mkdir(exist_ok=True)
-RUN1 = P2 / 'results' / '44'                    # run 1 outputs, for the identity check
+RUN1 = P2 / 'results' / '44'                    # run 1 outputs, for the mandatory historical check
 CODE_COMMIT = "''' + CODE_COMMIT + r'''"
 REPO = Path('/content/ids-selective-retraining') if Path('/content').exists() else Path('/tmp/ids-selective-retraining')
 if not REPO.exists():
@@ -103,7 +113,14 @@ if 'time' in df:
 df = df.drop(columns=[c for c in df.columns if key(c) in {'number', 'weight'}])
 X = df.apply(pd.to_numeric, errors='coerce').astype('float32').replace([np.inf, -np.inf], np.nan).to_numpy()
 FEATURES = list(df.columns); P = X.shape[1]; K = top_k(P); del df
-S = pd.read_parquet(STREAMS / 'cic_iot_2023_flood_only.parquet')
+import hashlib
+sf = STREAMS / 'cic_iot_2023_flood_only.parquet'
+m42 = json.loads((P2 / 'results' / '42' / '42_meta.json').read_text())
+want = m42['files'][sf.name]; got = hashlib.sha256(sf.read_bytes()).hexdigest()
+assert got.startswith(want), f'stream file changed since notebook 42: {got[:16]} != {want}'
+CLEAN_SHA = hashlib.sha256((CLEAN / 'cic_iot_2023.parquet').read_bytes()).hexdigest()
+print('stream file matches notebook 42 record', want, '| clean data sha256', CLEAN_SHA[:16])
+S = pd.read_parquet(sf)
 assert (fam[S.row.to_numpy()] == S.family.to_numpy()).all(), 'stream index does not match the data'
 used = set(S.row.tolist())
 nan_rows = int(np.isnan(X[S.row.to_numpy()]).any(1).sum()); nan_cells = int(np.isnan(X[S.row.to_numpy()]).sum())
@@ -174,62 +191,90 @@ plan = S[S.segment.isin(['quiet', 'drift'])].groupby(['stream', 'segment']).fami
 print(plan.to_string())
 ''')
 
-md('## 2. Calibrate T0, T1, T2 and replay them (no labels, no model)')
+md('## 2. Calibrate T0, T1, T2 and replay them (no labels, no model): historical and corrected preprocessing')
 
 code(r'''
+def historical_medians(warm_X):
+    # The fill used in run 1 (bug): warm-up medians only if the warm-up had a NaN, otherwise 0 for every feature
+    Xw_ = np.asarray(warm_X, dtype=np.float32)
+    return np.nan_to_num(np.nanmedian(Xw_, axis=0)).astype(np.float32) if np.isnan(Xw_).any() \
+        else np.zeros(Xw_.shape[1], np.float32)
+MEDIANS = {'historical': historical_medians, 'corrected': warmup_medians}
+
 # Check: the fast KS statistic equals scipy's on real windows (stream 0, 5%, first 5 windows)
 A = assemble(S, X, fam, 0); med = warmup_medians(A['warm_X']); ref0 = fill(A['warm_X'], med)[A['warm_y'] == 0]
 diffs = [np.abs(per_feature_ks(ref0, fill(X[r], med)) - per_feature_ks_scipy(ref0, fill(X[r], med))).max()
          for r, _, _ in ST[(0, 0.05)][:5]]
-print('largest difference fast vs scipy KS:', max(diffs)); assert max(diffs) < 1e-6   # scipy may round to float32
+print(f'largest difference fast (float64) vs scipy KS: {max(diffs):.2e}')
+assert max(diffs) < 1e-6, 'fast KS differs from scipy by more than rounding'   # some scipy versions round to float32
 
-cal_rows, win_rows, fks_rows, t0 = [], [], [], time.time()
-for p in PREVS:
-    for s in range(5):
-        if (s, p) not in ST:
-            continue
-        ck = CK / f'replay_{p}_{s}.pkl'
-        if ck.exists():
-            c_, w_, f_ = pickle.loads(ck.read_bytes()); cal_rows += c_; win_rows += w_; fks_rows += f_
-            continue
-        n_c, n_w, n_f = len(cal_rows), len(win_rows), len(fks_rows)
-        A = assemble(S, X, fam, s)
-        med = warmup_medians(A['warm_X']); warm = fill(A['warm_X'], med)
-        ref0, seen = warm[A['warm_y'] == 0], warm[A['warm_y'] == 1]
-        calp = fill(A['cal_pool'], med)
-        Xw = [fill(X[r], med) for r, _, _ in ST[(s, p)]]; yw = [y for _, y, _ in ST[(s, p)]]
-        fixed = [per_feature_ks(ref0, W) for W in Xw]               # fixed-reference KS, for relevance
-        for tr in TRIGGERS:
-            cal = calibrate(ref0, calp, seen, WIN, p, tr, seed=SEED + s)
-            run = run_trigger(ref0, Xw, cal['tau_eff'], tr, last_purchase_window=LAST_BUY)
-            cal_rows.append(dict(prevalence=p, stream=s, **cal))
-            for t in range(len(Xw)):
-                win_rows.append(dict(prevalence=p, stream=s, trigger=tr, window=t, score=run['scores'][t],
-                                     exceed=run['exceed'][t], fire=t in run['fires'], purchase=t in run['purchases'],
-                                     score_fixed_ref=window_score(fixed[t], TRIGGERS[tr]['score']), tau=cal['tau_eff']))
-        if p == 0.05:
-            for t, f in enumerate(fixed):
-                fks_rows.append(dict(stream=s, window=t, **{FEATURES[j]: float(f[j]) for j in range(P)}))
-        ck.write_bytes(pickle.dumps((cal_rows[n_c:], win_rows[n_w:], fks_rows[n_f:])))
-    print(f'prevalence {p:.0%} done ({time.time() - t0:.0f}s)')
-CAL = pd.DataFrame(cal_rows); WN = pd.DataFrame(win_rows); FKS = pd.DataFrame(fks_rows)
-CAL.to_csv(OUT / '44_calibration.csv', index=False); WN.to_csv(OUT / '44_per_window.csv', index=False)
-FKS.to_csv(OUT / '44_feature_ks_5pct.csv', index=False)
-print(CAL.pivot_table(index=['prevalence', 'stream'], columns='trigger', values='tau_eff').round(4).to_string())
+def replay(mode, prevs, out_dir):
+    ck_dir = out_dir / 'checkpoints'; ck_dir.mkdir(parents=True, exist_ok=True)
+    cal_rows, win_rows, fks_rows, t0 = [], [], [], time.time()
+    for p in prevs:
+        for s in range(5):
+            if (s, p) not in ST:
+                continue
+            ck = ck_dir / f'replay_{p}_{s}.pkl'
+            if ck.exists():
+                c_, w_, f_ = pickle.loads(ck.read_bytes()); cal_rows += c_; win_rows += w_; fks_rows += f_
+                continue
+            n_c, n_w, n_f = len(cal_rows), len(win_rows), len(fks_rows)
+            A = assemble(S, X, fam, s)
+            med = MEDIANS[mode](A['warm_X']); warm = fill(A['warm_X'], med)
+            ref0, seen = warm[A['warm_y'] == 0], warm[A['warm_y'] == 1]
+            calp = fill(A['cal_pool'], med)
+            Xw = [fill(X[r], med) for r, _, _ in ST[(s, p)]]
+            fixed = [per_feature_ks(ref0, W) for W in Xw]               # fixed-reference KS, for relevance
+            for tr in TRIGGERS:
+                cal = calibrate(ref0, calp, seen, WIN, p, tr, seed=SEED + s)
+                run = run_trigger(ref0, Xw, cal['tau_eff'], tr, last_purchase_window=LAST_BUY)
+                cal_rows.append(dict(prevalence=p, stream=s, **cal))
+                for t in range(len(Xw)):
+                    win_rows.append(dict(prevalence=p, stream=s, trigger=tr, window=t, score=run['scores'][t],
+                                         exceed=run['exceed'][t], fire=t in run['fires'], purchase=t in run['purchases'],
+                                         score_fixed_ref=window_score(fixed[t], TRIGGERS[tr]['score']), tau=cal['tau_eff']))
+            if p == 0.05:
+                for t, f in enumerate(fixed):
+                    fks_rows.append(dict(stream=s, window=t, **{FEATURES[j]: float(f[j]) for j in range(P)}))
+            ck.write_bytes(pickle.dumps((cal_rows[n_c:], win_rows[n_w:], fks_rows[n_f:])))
+        print(f'{mode}: prevalence {p:.0%} done ({time.time() - t0:.0f}s)')
+    CAL_, WN_, FKS_ = pd.DataFrame(cal_rows), pd.DataFrame(win_rows), pd.DataFrame(fks_rows)
+    CAL_.to_csv(out_dir / '44_calibration.csv', index=False); WN_.to_csv(out_dir / '44_per_window.csv', index=False)
+    FKS_.to_csv(out_dir / '44_feature_ks_5pct.csv', index=False)
+    return CAL_, WN_, FKS_
 ''')
 
+md("### 2a. Historical preprocessing (run 1's zero fill): must reproduce run 1 exactly (mandatory check)")
+
 code(r'''
-# Check: this run's 2%, 5% and 10% replays reproduce run 1 (same seeds, same rows)
+CAL_H, WN_H, _ = replay('historical', (0.02, 0.05, 0.10), HIST)
 r1 = RUN1 / '44_per_window.csv'
-if r1.exists():
-    old = pd.read_csv(r1); new = WN[WN.prevalence.isin(old.prevalence.unique())]
-    m = old.merge(new, on=['prevalence', 'stream', 'trigger', 'window'], suffixes=('_1', '_3'))
-    print(f'{len(m)} of {len(old)} run-1 rows matched | largest score difference '
-          f'{(m.score_1 - m.score_3).abs().max():.2e} | tau difference {(m.tau_1 - m.tau_3).abs().max():.2e} | '
-          f'fires that differ {(m.fire_1 != m.fire_3).sum()} | exceedances that differ {(m.exceed_1 != m.exceed_3).sum()}')
-    assert len(m) == len(old) and (m.fire_1 == m.fire_3).all() and (m.exceed_1 == m.exceed_3).all(), 'run 1 not reproduced'
-else:
-    print('run 1 file not found at', r1, '- identity check skipped')
+assert r1.exists(), f'run 1 results not found at {r1}: the historical comparison is mandatory'
+old = pd.read_csv(r1)
+m = old.merge(WN_H, on=['prevalence', 'stream', 'trigger', 'window'], suffixes=('_1', '_h'))
+print(f'{len(m)} of {len(old)} run-1 rows matched | largest score difference {(m.score_1 - m.score_h).abs().max():.2e} | '
+      f'tau difference {(m.tau_1 - m.tau_h).abs().max():.2e} | exceedances that differ {(m.exceed_1 != m.exceed_h).sum()} | '
+      f'fires that differ {(m.fire_1 != m.fire_h).sum()}')
+assert len(m) == len(old) == len(WN_H), 'run 1 rows missing'
+assert (m.exceed_1 == m.exceed_h).all() and (m.fire_1 == m.fire_h).all(), 'run 1 not reproduced'
+assert (m.score_1 - m.score_h).abs().max() < 1e-6, 'run 1 scores not reproduced'
+''')
+
+md('### 2b. Corrected preprocessing (warm-up medians): all five prevalences; every later section uses these results')
+
+code(r'''
+CAL, WN, FKS = replay('corrected', PREVS, OUT)
+print(CAL.pivot_table(index=['prevalence', 'stream'], columns='trigger', values='tau_eff').round(4).to_string())
+# What the median correction changed (2%, 5%, 10%; corrected vs historical)
+m = WN_H.merge(WN, on=['prevalence', 'stream', 'trigger', 'window'], suffixes=('_h', '_c'))
+CH = m.assign(score_changed=(m.score_h - m.score_c).abs() > 1e-12, exceed_changed=m.exceed_h != m.exceed_c,
+              fire_changed=m.fire_h != m.fire_c, purchase_changed=m.purchase_h != m.purchase_c)
+CHS = CH.groupby(['prevalence', 'trigger', 'stream'])[['score_changed', 'exceed_changed', 'fire_changed',
+                                                       'purchase_changed']].sum()
+CHS = CHS[CHS.sum(axis=1) > 0]; CHS.to_csv(OUT / '44_median_correction_changes.csv')
+print('Changes from the median correction (windows):'); print(CHS.to_string() if len(CHS) else 'none')
+print('totals:', CH[['exceed_changed', 'fire_changed', 'purchase_changed']].sum().to_dict())
 ''')
 
 md('## 3. Outcomes 1-3: quiet fires, detection of each novel family, budget')
@@ -413,7 +458,7 @@ code(r'''
 t1 = SUM.loc[(0.05, 'T1')]
 flags = {'T1 quiet fires per 100 quiet windows at 5% > 5': bool(t1.quiet_fires_per_100 > 5),
          'T1 misses more than half the family events at 5%': bool(t1.families_detected_of_10 < 5)}
-meta = dict(code_commit=CODE_COMMIT, features=P, top_k=K, nan_cells_stream_rows=nan_cells, nan_rows_stream_rows=nan_rows,
+meta = dict(code_commit=CODE_COMMIT, clean_sha256=CLEAN_SHA, stream_sha256_prefix=want, features=P, top_k=K, nan_cells_stream_rows=nan_cells, nan_rows_stream_rows=nan_rows,
             spare_rows_used={f_: ptr[f_] for f_ in ptr if ptr[f_]}, rows_from_other_streams=reused, skipped=SKIPPED, flags=flags,
             note='diagnostics only: no retraining policy run, no policy cost compared, trigger roles fixed in DIAG_44.md')
 (OUT / '44_meta.json').write_text(json.dumps(meta, indent=1, default=str))

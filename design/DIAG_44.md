@@ -200,7 +200,7 @@ added later.
 * **Size of the effect.** CIC-IoT-2023 flood has 67 NaN cells in 1,249,537 rows. Sandesh's independent replay with
   correct medians changed 5 threshold crossings, 3 fires and 3 purchases, all for T1 at 2% in stream 2. No decision
   at 5% changed.
-* **Fix.** In commit after c2edef8, `warmup_medians` takes the median of the warm-up rows, ignoring NaN, and uses 0
+* **Fix.** In commit 53bae68, `warmup_medians` takes the median of the warm-up rows, ignoring NaN, and uses 0
   only for a feature that is NaN in every warm-up row. `runner.py` uses the same function, so notebook 45
   inherits the fix.
 * **Results are kept for both versions.** The historical preprocessing (run 1) and the corrected one are kept in
