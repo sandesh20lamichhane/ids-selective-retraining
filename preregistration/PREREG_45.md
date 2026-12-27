@@ -91,13 +91,46 @@ budget-matched periodic retraining.
 * **Without the onset windows (10, 20); drift windows only:** notebook 45.
 * **Notebook 46:**
   * label delay of 1 and 3 windows;
-  * prevalence of 2% and 10%;
+  * prevalence: a matched 2% / 5% / 10% comparison on the same 37 streams. The rule: a stream is kept only if
+    every family it uses has enough rows at 10% without reusing any attack row. With the notebook 42 allocation,
+    this drops UNSW-NB15 stream 3 (shellcode: 1,511 of 2,000 rows), TON_IoT stream 3 (MITM: 1,052 of 2,000) and
+    5G-NIDD stream 3 (ICMP flood: 1,155 of 2,000). Notebook 46 recomputes the rule from the saved indices and
+    stops if it gives a different set. Datasets stay the statistical unit (UNSW, TON and 5G-NIDD then have 4
+    streams each). 1% is not run;
   * UNSW with TTL restored;
   * 250 and 1,000 labels per retrain;
   * cost ratios 1:1 and 100:1;
   * the CIC-IoT-2023 flood subset.
 * **Reported for every policy:** labels, unused budget, retrains, fit seconds, recovery delay, false alarms per
   10,000 benign, misses per 1,000 attacks, and quiet-period false fires.
+
+## 5a. Trigger diagnostics on the 8 primary datasets (descriptive; not in the Holm set; no claim of benefit)
+
+These repeat the notebook 44 measurements on all 40 primary streams at 5%, from the trigger scores that notebook
+45 already computes. The definitions are fixed here, before notebook 45 runs.
+
+* **Event:** the arrival of a novel family (A at window 10, B at window 20). There are 80 events, 2 per stream.
+* **Detected:** the trigger fires in windows o to o+9, where o is the event's onset window. **Missed:** no fire in
+  that span. **Detection delay:** first fire − o, in windows, for detected events.
+* **Detected with budget left:** detected, and the fire leads to a purchase (budget not used up, and t + delay ≤
+  28).
+* **Budget exhausted before B:** all 5 purchases are made before window 20.
+* **Quiet fires:** fires in windows 0-9, per 100 quiet windows.
+* **Degraded window:** a window where the frozen warm-up model's cost-weighted error is above its median over the
+  10 quiet windows of the same stream, plus 3 times their median absolute deviation (so a quiet window can also
+  qualify). This rule uses only frozen-model cost, so it does not depend on any policy.
+* **Relevance:**
+  * per stream, the Spearman correlation between the trigger score and the frozen model's cost-weighted error
+    over the 30 windows;
+  * per stream, the AUROC of the trigger score for separating degraded from non-degraded windows. It is left
+    undefined if the stream has no degraded window, or only degraded ones.
+  * The score is computed against the fixed warm-up reference, so that the reference updates after a fire do not
+    move it.
+* **Dataset level:** each measure is averaged over a dataset's 5 streams (counts are summed and reported as
+  rates). Results are reported per dataset and as the median over the 8 datasets, with the range. A
+  dataset-level one-sample Wilcoxon of the Spearman correlation against 0 (two-sided, exact, 8 datasets) is
+  reported as descriptive only.
+* All three triggers are reported (T1, T2, T0). Nothing here selects or changes a trigger.
 
 ## 6. Error control and power (design/power_sim_42.py, 100,000 null runs)
 
