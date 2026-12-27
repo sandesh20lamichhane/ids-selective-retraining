@@ -21,7 +21,25 @@ from __future__ import annotations
 import math
 import numpy as np
 
-from src.monitoring.ks_monitor import per_feature_ks
+
+
+def per_feature_ks(reference, window):
+    """Per-feature two-sample KS statistics, identical to scipy.stats.ks_2samp(...).statistic feature by feature
+    (as in src.monitoring.ks_monitor.per_feature_ks), but without computing p-values. scipy's exact p-value was
+    what made notebook 44 run 2 slow; the statistic itself does not depend on the p-value method."""
+    R0, W0 = np.asarray(reference), np.asarray(window)
+    out_dtype = np.result_type(R0.dtype, W0.dtype, np.float32)          # scipy returns the statistic in this dtype
+    R = np.sort(R0.astype(np.float64), axis=0)
+    W = np.sort(W0.astype(np.float64), axis=0)
+    n1, n2 = R.shape[0], W.shape[0]
+    out = np.empty(R.shape[1])
+    for j in range(R.shape[1]):
+        a, b = R[:, j], W[:, j]
+        allv = np.concatenate([a, b])
+        cdf1 = (np.searchsorted(a, allv, side='right') / n1).astype(out_dtype)
+        cdf2 = (np.searchsorted(b, allv, side='right') / n2).astype(out_dtype)
+        out[j] = np.max(np.abs(cdf1 - cdf2))
+    return np.nan_to_num(out)
 
 TRIGGERS = {
     'T0': dict(score='mean', calibration='benign'),
