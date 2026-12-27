@@ -56,3 +56,41 @@ Sensitivity (unseen vectors, no onset windows, drift windows only, lab level): s
   moderately, while detection of novel families still cannot be told apart from the controls.
 
 No trigger, test or design change follows from these results.
+
+## Per-dataset results (report step, `results/45/report/`)
+
+Built by the report notebook (addendum 1) from the saved nb45 checkpoints, without retraining; code d20aab1,
+PREREG d4d05f2, nb45 code bd38e6d (`45r_meta.json`). Every p-value in `45r_tests.csv` equals nb45's
+`45_tests.csv`; no dataset is missing from H1 or S1-S5.
+
+H1 by dataset (`45r_h1_by_dataset.csv`): d_i = cost(periodic, T1) − cost(triggered, T1), mean of 5 streams;
+r_i = d_i / cost(periodic). Positive = triggered cheaper.
+
+| Dataset | Lab | d_i (exact) | r_i | T1 labels / stream | T1 events detected (of 10) |
+|---|---|---|---|---|---|
+| CICIDS2017 | CIC | +76/3125 (+0.0243) | +15.3% | 1,200 | 7 |
+| CTU-13 | CTU | +2237/150000 (+0.0149) | +11.6% | 500 | 3 |
+| CSE-CIC-IDS2018 | CIC | 0 | 0 | 0 (never fired) | 0 |
+| N-BaIoT | Ben-Gurion | 0 | 0 | 200 | 1 |
+| TON_IoT | UNSW Canberra | −221/150000 (−0.0015) | −0.5% | 100 | 2 |
+| Kitsune | Ben-Gurion | −4493/300000 (−0.0150) | −3.3% | 200 | 0 |
+| 5G-NIDD | Oulu | −11/500 (−0.0220) | −9.7% | 100 | 0 |
+| UNSW-NB15 | UNSW Canberra | −6323/300000 (−0.0211) | −31.4% | 400 | 3 |
+
+* Two datasets favour triggering, four favour budget-matched periodic, two are exact ties (zeros, dropped by the
+  pre-registered rule, so m = 6). Median relative reduction −0.25%, below the 10% practical threshold.
+* N-BaIoT is a tie although T1 bought labels there: budget-matched periodic retrained the same number of times,
+  and the costs came out equal to the 12th decimal.
+* The datasets where triggering helped are those where it detected most events (CICIDS2017 7/10, CTU-13 3/10).
+  This is descriptive; it is not a test and no claim rests on it.
+* Leave-one-dataset-out medians range −0.0015 to 0; leave-one-lab-out medians −0.0082 to 0 (`45r_tests.csv`).
+  No subset reverses the direction.
+
+Detection and controls by dataset (`45r_diag_dataset_events.csv`, `45r_diag_dataset_controls.csv`): matched
+controls exist for all 8 datasets (10 pairs each, none unavailable). Over datasets (`45r_diag_over_datasets.csv`),
+T1 detection rate median 0.15 (range 0-0.7); mean delay median 4.0 windows (1.7-7.0; 3 datasets with no
+detection have no delay); quiet fires per 100 windows median 0 (0-4); no stream ran out of budget before event B.
+Degraded windows (frozen recall < 0.8) per dataset: 28-100 of 150 (`45r_diag_dataset_relevance.csv`).
+
+Other report files: `45r_sensitivity.csv`, `45r_diag_tests.csv`, `45r_diag_control_pairs.csv` (one row per
+event pair), `45r_s2_labels.csv`, `45r_operational_by_dataset.csv`, `45r_operational_over_datasets.csv`.

@@ -1,0 +1,9 @@
+dataset,labels_periodic_fixed,labels_triggered,unused_budget_periodic_fixed,unused_budget_triggered
+5g_nidd,2500.0,100.0,0.0,2400.0
+cicids2017,2500.0,1200.0,0.0,1300.0
+cse_cic_ids2018,2500.0,0.0,0.0,2500.0
+ctu_13,2500.0,500.0,0.0,2000.0
+kitsune,2500.0,200.0,0.0,2300.0
+n_baiot,2500.0,200.0,0.0,2300.0
+ton_iot_full,2500.0,100.0,0.0,2400.0
+unsw_nb15_full,2500.0,400.0,0.0,2100.0
