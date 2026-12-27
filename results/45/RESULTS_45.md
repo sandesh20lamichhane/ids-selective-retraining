@@ -100,6 +100,15 @@ Degraded windows (frozen recall < 0.8) per dataset: 28-100 of 150 (`45r_diag_dat
 Other report files: `45r_sensitivity.csv`, `45r_diag_tests.csv`, `45r_diag_control_pairs.csv` (one row per
 event pair), `45r_s2_labels.csv`, `45r_operational_by_dataset.csv`, `45r_operational_over_datasets.csv`.
 
+## S4 (memory) is only weakly informative (note added 2026-12-27, after the results were read)
+
+Accumulating and replacing memory can differ only after a second purchase: with one purchase or none, both keep
+the warm-up data plus the same labels. Counted from `45_per_stream_policy.csv` (T1 triggered, retrains per
+stream): 0 retrains in 28 streams, 1 in 4, 2 in 4, 3 in 2, 4 in 1, 5 in 1 (27 purchases). So only 8 of 40 streams
+could show a memory difference at all, and the two policies' costs differ in only 5 of them (4 datasets, hence
+m = 4 in S4). S4's p = 0.625 therefore says almost nothing about memory. It must not be read as "memory has no
+benefit"; it shows that this design, with this trigger, rarely gave memory a chance to matter.
+
 ## Scope of these findings
 
 The three triggers (T0, T1, T2) are all built on per-feature KS statistics. The results describe these KS-based
