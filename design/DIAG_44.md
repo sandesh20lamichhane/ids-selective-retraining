@@ -176,3 +176,14 @@ added later.
   dataset stays the unit.
 * **1%** was not adopted. At 1%, CTU-13 lacks benign rows for 5 streams (69,400 per stream plus 12,000 for
   calibration).
+
+### Run 2 execution note (2026-12-27, 15:10 UTC)
+
+* The first run 2 attempt in Colab was lost after about 3 hours to a disconnect. Nothing was saved, because results
+  were written only at the end. The time went on scipy's exact KS p-value, which the triggers never use.
+* `src/paper2/triggers.per_feature_ks` now computes the same statistic directly, about 100 times faster. A check
+  in the notebook compares it with scipy on real windows, and another asserts that the 2%, 5% and 10% replays
+  reproduce run 1 exactly: the same fires and exceedances, with score differences at rounding level.
+* Results are checkpointed per prevalence and stream, and the notebook resumes from them.
+* Output moves to `results/44/run3/`, so a copy of the older version still running cannot overwrite it.
+* Measurements, seeds, triggers and rows are unchanged.

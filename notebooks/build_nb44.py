@@ -39,9 +39,19 @@ model fitted.
     "detections";
   * benign-only variability: the stream's benign rows against consecutive calibration blocks.
 * The 2%, 5% and 10% replays are recomputed with the same seeds, and should match run 1.
-* Run 1's outputs stay in `results/44/`. Run 2 writes to `results/44/run2/`.
+* Run 1's outputs stay in `results/44/`.
 
-**Output:** `paper2_selective_retraining/results/44/run2/`. **Runtime:** about 40-70 minutes.
+**Speed and resuming (version of 2026-12-27, 15:10 UTC):**
+* The first run 2 attempt took over 2 hours and was lost when Colab disconnected. The cause was scipy's `ks_2samp`,
+  which computes an exact p-value that the triggers never use.
+* `src/paper2/triggers.py` now computes the same KS statistic directly, about 100 times faster. A check cell below
+  compares it with scipy on real windows. Another check compares this run's 2%, 5% and 10% replays with run 1.
+* Every stream is saved as soon as it is done, in `results/44/run3/checkpoints/`. If Colab disconnects, just run
+  all cells again: finished streams are loaded, not recomputed.
+* This version writes to `results/44/run3/`, so it can never overwrite files from an older copy still running.
+
+**Output:** `paper2_selective_retraining/results/44/run3/`. **Runtime:** standard CPU runtime, no GPU or High-RAM
+needed, about 15-30 minutes.
 ''')
 
 code(r'''
@@ -62,7 +72,9 @@ THESIS_ROOT = MYDRIVE / 'PhD_IDS_research' / 'shared'
 P2 = MYDRIVE / 'PhD_IDS_research' / 'paper2_selective_retraining'
 CLEAN = THESIS_ROOT / 'data' / 'clean'
 STREAMS = P2 / 'results' / '42' / 'streams'
-OUT = P2 / 'results' / '44' / 'run2'; OUT.mkdir(parents=True, exist_ok=True)
+OUT = P2 / 'results' / '44' / 'run3'; OUT.mkdir(parents=True, exist_ok=True)
+CK = OUT / 'checkpoints'; CK.mkdir(exist_ok=True)
+RUN1 = P2 / 'results' / '44'                    # run 1 outputs, for the identity check
 CODE_COMMIT = "''' + CODE_COMMIT + r'''"
 REPO = Path('/content/ids-selective-retraining') if Path('/content').exists() else Path('/tmp/ids-selective-retraining')
 if not REPO.exists():
@@ -72,7 +84,9 @@ subprocess.run(['git', '-C', str(REPO), 'checkout', '-q', CODE_COMMIT], check=Tr
 sys.path.insert(0, str(REPO))
 from src.paper2.triggers import TRIGGERS, calibrate, run_trigger, warmup_medians, fill, top_k, window_score
 from src.paper2.runner import assemble, Detector, N_QUIET, N_DRIFT, FN_COST, FP_COST
-from src.monitoring.ks_monitor import per_feature_ks
+from src.paper2.triggers import per_feature_ks          # fast, same statistic as scipy (checked below)
+from src.monitoring.ks_monitor import per_feature_ks as per_feature_ks_scipy
+import pickle
 print('code at', subprocess.run(['git', '-C', str(REPO), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip())
 SEED, WIN, ONSETS, LAST_BUY = 44, 2_000, (N_QUIET, N_QUIET + N_DRIFT // 2), N_QUIET + N_DRIFT - 2
 PREVS = (0.02, 0.05, 0.10, 0.20, 0.40)          # 0.20 and 0.40 added in run 2
@@ -163,11 +177,22 @@ print(plan.to_string())
 md('## 2. Calibrate T0, T1, T2 and replay them (no labels, no model)')
 
 code(r'''
+# Check: the fast KS statistic equals scipy's on real windows (stream 0, 5%, first 5 windows)
+A = assemble(S, X, fam, 0); med = warmup_medians(A['warm_X']); ref0 = fill(A['warm_X'], med)[A['warm_y'] == 0]
+diffs = [np.abs(per_feature_ks(ref0, fill(X[r], med)) - per_feature_ks_scipy(ref0, fill(X[r], med))).max()
+         for r, _, _ in ST[(0, 0.05)][:5]]
+print('largest difference fast vs scipy KS:', max(diffs)); assert max(diffs) < 1e-9
+
 cal_rows, win_rows, fks_rows, t0 = [], [], [], time.time()
 for p in PREVS:
     for s in range(5):
         if (s, p) not in ST:
             continue
+        ck = CK / f'replay_{p}_{s}.pkl'
+        if ck.exists():
+            c_, w_, f_ = pickle.loads(ck.read_bytes()); cal_rows += c_; win_rows += w_; fks_rows += f_
+            continue
+        n_c, n_w, n_f = len(cal_rows), len(win_rows), len(fks_rows)
         A = assemble(S, X, fam, s)
         med = warmup_medians(A['warm_X']); warm = fill(A['warm_X'], med)
         ref0, seen = warm[A['warm_y'] == 0], warm[A['warm_y'] == 1]
@@ -185,11 +210,26 @@ for p in PREVS:
         if p == 0.05:
             for t, f in enumerate(fixed):
                 fks_rows.append(dict(stream=s, window=t, **{FEATURES[j]: float(f[j]) for j in range(P)}))
+        ck.write_bytes(pickle.dumps((cal_rows[n_c:], win_rows[n_w:], fks_rows[n_f:])))
     print(f'prevalence {p:.0%} done ({time.time() - t0:.0f}s)')
 CAL = pd.DataFrame(cal_rows); WN = pd.DataFrame(win_rows); FKS = pd.DataFrame(fks_rows)
 CAL.to_csv(OUT / '44_calibration.csv', index=False); WN.to_csv(OUT / '44_per_window.csv', index=False)
 FKS.to_csv(OUT / '44_feature_ks_5pct.csv', index=False)
 print(CAL.pivot_table(index=['prevalence', 'stream'], columns='trigger', values='tau_eff').round(4).to_string())
+''')
+
+code(r'''
+# Check: this run's 2%, 5% and 10% replays reproduce run 1 (same seeds, same rows)
+r1 = RUN1 / '44_per_window.csv'
+if r1.exists():
+    old = pd.read_csv(r1); new = WN[WN.prevalence.isin(old.prevalence.unique())]
+    m = old.merge(new, on=['prevalence', 'stream', 'trigger', 'window'], suffixes=('_1', '_3'))
+    print(f'{len(m)} of {len(old)} run-1 rows matched | largest score difference '
+          f'{(m.score_1 - m.score_3).abs().max():.2e} | tau difference {(m.tau_1 - m.tau_3).abs().max():.2e} | '
+          f'fires that differ {(m.fire_1 != m.fire_3).sum()} | exceedances that differ {(m.exceed_1 != m.exceed_3).sum()}')
+    assert len(m) == len(old) and (m.fire_1 == m.fire_3).all() and (m.exceed_1 == m.exceed_3).all(), 'run 1 not reproduced'
+else:
+    print('run 1 file not found at', r1, '- identity check skipped')
 ''')
 
 md('## 3. Outcomes 1-3: quiet fires, detection of each novel family, budget')
@@ -325,9 +365,13 @@ for p in PREVS:
         if (s, p) not in ST:
             continue
         try:
-            NULL[(s, p)] = null_stream(s, p)
+            NULL[(s, p)] = null_stream(s, p)      # built even when loaded, so the spare-row order stays the same
         except LookupError as e:
             SKIPPED.append((s, f'null {p}', str(e))); print(f'SKIPPED null stream {s} at {p:.0%}: {e}'); continue
+        ck = CK / f'null_{p}_{s}.pkl'
+        if ck.exists():
+            null_rows += pickle.loads(ck.read_bytes()); continue
+        n_n = len(null_rows)
         A = assemble(S, X, fam, s); med = warmup_medians(A['warm_X']); ref0 = fill(A['warm_X'], med)[A['warm_y'] == 0]
         Xw = [fill(X[r], med) for r, _, _ in NULL[(s, p)]]
         for tr in TRIGGERS:
@@ -337,6 +381,7 @@ for p in PREVS:
                 first = next((f for f in run['fires'] if o <= f < o + 10), None)
                 null_rows.append(dict(prevalence=p, stream=s, trigger=tr, family_event=name, null_detected=first is not None,
                                       null_delay=(first - o) if first is not None else np.nan))
+        ck.write_bytes(pickle.dumps(null_rows[n_n:]))
 NL = pd.DataFrame(null_rows); NL.to_csv(OUT / '44_null_events.csv', index=False)
 CMP = pd.DataFrame({'real_detected_of_events': EV.groupby(['prevalence', 'trigger']).detected.sum(),
                     'null_detected_of_events': NL.groupby(['prevalence', 'trigger']).null_detected.sum(),
