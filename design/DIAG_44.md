@@ -57,6 +57,9 @@ The 5 CIC-IoT-2023 flood streams from notebook 42. The 8 primary datasets are no
   the same attack family.
 * **Extra rows:** drawn (seed 44) from CIC-IoT flood rows that appear in no notebook 42 stream and not in the
   calibration pool. Window size stays 2,000.
+  If a family has too few such rows, the rest come from the same family's rows in *other* streams, never from
+  the stream itself or the calibration pool. The notebook counts and reports them. This is acceptable here
+  because no model is trained on them.
 * **Unchanged across prevalences:** the warm-up data and the calibration pool. The matched calibration uses the
   matching π.
 

@@ -1,8 +1,9 @@
-# Paper 2 design (notebook 42 checks; becomes PREREG_44.md)
+# Paper 2 design (notebook 42 checks; becomes PREREG_45.md)
 
-Status: final draft, 2026-12-27, waiting for Sandesh's review together with the notebook 43 pilot. Replaces `DESIGN_36_draft.md`. After review and notebook 42's
-checks, this text (with the check results filled in) is committed as `preregistration/PREREG_44.md`. That
-commit's hash is pasted into notebook 44 before any model comparing policies is fitted.
+Status: 2026-12-27. After the notebook 43 pilot, the trigger changes and notebook 44 diagnostics are specified in
+`DIAG_44.md`, and `preregistration/PREREG_45.md` governs where the two differ. Replaces `DESIGN_36_draft.md`. After review and notebook 42's
+checks, this text (with the check results filled in) is committed as `preregistration/PREREG_45.md`. That
+commit's hash is pasted into notebook 45 before any model comparing policies is fitted.
 
 Sandesh confirmed the open choices on 2026-12-27 (05:29 and 05:32 UTC), with the conditions written into
 sections 2-4 and 7. Sections 9-11 record how the design got here.
@@ -239,9 +240,10 @@ not used to choose policies, settings or the sample size.
 
 * 42: label-conflict and overlap audit, stream indices with assertions (done).
 * 43: feasibility pilot on the CIC-IoT-2023 flood subset (code paths, budgets, runtime).
-* 44: main experiment on the 40 primary streams, after `preregistration/PREREG_44.md` is committed.
-* 45: robustness (CIC-IoT-2023 flood subset; the sensitivity analyses of section 3).
-* 46: final statistical audit.
+* 44: trigger diagnostics on the CIC-IoT-2023 flood subset (`DIAG_44.md`; added after the pilot).
+* 45: main experiment on the 40 primary streams, after `preregistration/PREREG_45.md` is committed.
+* 46: robustness (CIC-IoT-2023 flood subset; the sensitivity analyses of section 3).
+* 47: final statistical audit.
 
 ## 9. Results of notebooks 42 (run 1, then numbered 37) and 40 (formerly 37B)
 
@@ -296,10 +298,11 @@ Notebooks from 42 on write to `results/<new number>/`.
 | 40 | 37B | conflict source check (HIKARI, LITNET) |
 | 41 | 37C | new-lab datasets (Kitsune, N-BaIoT) |
 | 42 | 37 | design checks: conflict audit, stream indices, power (run 1 outputs in `results/37/`) |
-| 43 | (planned) | feasibility pilot (CIC-IoT-2023) |
-| 44 | 38 (planned) | main experiment, after `PREREG_44.md` |
-| 45 | 39 (planned) | robustness |
-| 46 | 40 (planned) | final statistical audit |
+| 43 | – | feasibility pilot (CIC-IoT-2023), run 2026-12-27 |
+| 44 | – | trigger diagnostics (`DIAG_44.md`), added after the pilot |
+| 45 | 38 (planned) | main experiment, after `PREREG_45.md` |
+| 46 | 39 (planned) | robustness |
+| 47 | 40 (planned) | final statistical audit |
 
 `design/power_sim_36*.py` and `power_sim_37*.py` keep their file names, because commits cite them.
 

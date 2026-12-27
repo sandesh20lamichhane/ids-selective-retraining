@@ -1,7 +1,9 @@
-# Pre-registration, notebook 44 (Paper 2 main experiment)
+# Pre-registration, notebook 45 (Paper 2 main experiment)
 
-**Status: DRAFT, not frozen.** Sandesh reviews this text together with the notebook 43 pilot. It is frozen only
-after that review. Once frozen, the commit hash goes into notebook 44 before any model that compares policies is
+(Drafted as `PREREG_44.md`. It was renamed on 2026-12-27 when the trigger diagnostics became notebook 44.)
+
+**Status: DRAFT, not frozen.** It is frozen only after Sandesh has reviewed the notebook 44 trigger diagnostics.
+Once frozen, the commit hash goes into notebook 45 before any model that compares policies is
 fitted. After freezing, any change is recorded as a dated addendum with its own commit and is never edited in
 place. The full rationale is in `design/DESIGN_42.md`. If the two texts disagree, this file governs.
 
@@ -13,32 +15,42 @@ place. The full rationale is in `design/DESIGN_42.md`. If the two texts disagree
   * CTU Prague: CTU-13.
   * Oulu: 5G-NIDD.
   * Ben-Gurion University: Kitsune, N-BaIoT.
-* Notebook 44 checks each stream file against the sha256 prefixes saved in `results/42/42_meta.json` before it runs.
-* Not run in notebook 44: CIC-IoT-2023 flood (robustness, notebook 45). Edge-IIoTset, HIKARI-2021, LITNET-2020
+* Notebook 45 checks each stream file against the sha256 prefixes saved in `results/42/42_meta.json` before it runs.
+* Not run in notebook 45: CIC-IoT-2023 flood (robustness, notebook 46). Edge-IIoTset, HIKARI-2021, LITNET-2020
   and CIDDS-001 are reported in the data audit only.
 
-## 2. Policies (code `src/paper2/runner.py` at the commit pinned in notebook 44)
+## 2. Policies (code `src/paper2/runner.py` and `src/paper2/triggers.py` at the commit pinned in notebook 45)
 
 * Common settings:
   * Warm-up model: a random forest (100 trees, max_depth 12, seeded), fitted on 10,000 benign rows plus 1,000
-    seen-family rows. Missing values (from ±inf) are filled with the warm-up median.
+    seen-family rows.
+  * Missing values (from ±inf) are filled with the warm-up medians, fixed for the stream, in every model and every
+    KS statistic.
+  * No purchase is made at a window t with t + delay > 28, because it could not change an evaluated prediction.
   * Each retrain buys 500 labels, drawn uniformly from the window just seen. The budget is 2,500 per stream.
   * Memory: the warm-up data plus all purchased labels, unless stated otherwise.
   * Labels arrive with no delay.
-* **Triggered:** the v3 KS trigger. The threshold is max(max of disjoint nulls, the 0.999 permutation quantile),
-  computed on the shared benign calibration pool. The trigger needs 2 consecutive exceedances, and after a fire
-  its reference moves to the window that fired.
-* **Periodic, budget-matched (primary comparator):** the same number of purchases as triggered, at windows
-  round((j+1)·30/(n+1)) − 1. This comparator is retrospective.
-* **Periodic, fixed schedule (S2):** buys at windows 5, 11, 17, 23 and 29 until the budget is used.
-* **Random-time (S3):** the same number of purchases as triggered, at windows drawn uniformly, seed + 1.
+* **Triggers** (`design/DIAG_44.md`):
+  * T1, primary: the mean of per-feature KS statistics against the warm-up benign rows. Its threshold is
+    max(max of disjoint calibration windows, the 0.999 quantile of 200 random calibration windows). The
+    calibration windows copy the quiet traffic: benign calibration-pool rows plus warm-up seen-family rows, at the
+    design prevalence.
+  * T2, secondary: the mean of the k largest per-feature KS statistics, k = max(3, ceil(0.10·p)), at most p. It is
+    calibrated like T1.
+  * T0, robustness: the original v3, the same as T1 but calibrated on benign-only windows.
+  * All three fire after 2 consecutive exceedances. After a fire, the reference moves to the window that fired.
+* **Periodic, budget-matched (primary comparator):** the same number of purchases as the trigger being tested, at
+  windows round((j+1)·30/(n+1)) − 1. There is one such comparator per trigger. It is retrospective.
+* **Periodic, fixed schedule (S2):** buys every 6 windows, ending at the last useful window (no delay: 4, 10, 16,
+  22, 28), until the budget is used.
+* **Random-time (S3):** the same number of purchases as T1, at windows drawn uniformly from 0-28, seed + 1.
 * **Triggered, replace memory (S4):** keeps the warm-up data plus only the newest purchase.
-* **Full-label cumulative (S1):** retrains after every window on all labels seen so far.
+* **Full-label cumulative (S1):** retrains after every window 0-28 on all labels seen so far (58,000 labels).
 * **Frozen:** reference only.
 
 ## 3. Primary hypothesis and test
 
-H1: triggered retraining has lower cost-weighted error, (10·FN + FP)/flows over the 30 monitored windows, than
+H1: T1-triggered retraining has lower cost-weighted error, (10·FN + FP)/flows over the 30 monitored windows, than
 budget-matched periodic retraining.
 
 * **Statistic:** d_i = mean over 5 streams of (C_periodic − C_triggered) for dataset i, i = 1…8.
@@ -58,22 +70,25 @@ budget-matched periodic retraining.
   below 0.
 * **No evidence:** a non-significant result is reported as "no evidence of benefit", never as equivalence.
 
-## 4. Secondary tests (Holm across S1-S4, α = 0.05; each with exact p, median, Hodges-Lehmann CI)
+## 4. Secondary tests (Holm across S1-S5, α = 0.05; each with exact p, median, Hodges-Lehmann CI)
 
 * **S1, non-inferiority:** one-sided Wilcoxon on the dataset means of (BA_triggered − BA_full + 0.01), where BA
   is balanced accuracy over the 30 windows. Margin 0.01; the justification is in DESIGN_42 §3.
 * **S2:** C_fixed − C_triggered. One-sided, triggered better. Labels used and unused budget are reported next to
   it.
 * **S3:** C_random − C_triggered. One-sided, triggered better.
-* **S4:** C_replace − C_accumulate. Two-sided, because no direction is predicted.
+* **S4:** C_replace − C_accumulate, with T1 timing. Two-sided, because no direction is predicted.
+* **S5, sensitive trigger:** C_periodic(T2-matched) − C_T2. One-sided, triggered better. This is the same test as
+  H1, with T2.
+* **Robustness (not in the Holm set):** the same comparison with T0, the original trigger.
 
 ## 5. Sensitivity and exploratory analyses (labelled as such; no claims from them alone)
 
 * **Unseen vectors:** H1 recomputed on rows whose exact feature vector (the notebook 42 row hash) does not occur
-  in the stream's warm-up. Run in notebook 44.
+  in the stream's warm-up. Run in notebook 45.
 * **Lab level:** Wilcoxon on 5 lab means (at least p = 1/32, so a direction check only), plus leave-one-lab-out.
-* **Without the onset windows (10, 20); drift windows only:** notebook 44.
-* **Notebook 45:**
+* **Without the onset windows (10, 20); drift windows only:** notebook 45.
+* **Notebook 46:**
   * label delay of 1 and 3 windows;
   * prevalence of 2% and 10%;
   * UNSW with TTL restored;
@@ -89,9 +104,23 @@ budget-matched periodic retraining.
   * one-sided: 0.046-0.053;
   * two-sided, either direction: 0.047-0.057, depending on the between-dataset share of variance.
 * **Power:** 80% one-sided power needs a dataset-level effect of about 1.1-1.2 SD.
-* **The pilot (notebook 43) is a feasibility check.** It sets no policy, parameter or sample size.
+* **The pilot (notebook 43) is a feasibility check.** It sets no policy, parameter or sample size. Notebook 44
+  (trigger diagnostics) describes trigger behaviour only. It does not choose a trigger.
 
-## 7. Deviations
+## 7. Post-pilot changes (all made after the notebook 43 policy comparison was seen; disclosed in the paper)
+
+1. The trigger threshold is calibrated on quiet-like windows (T1). The original (T0) is kept as a robustness
+   analysis. The cause: 6 quiet-period fires in the pilot.
+2. A second, more sensitive trigger is added (T2, top-k KS, k fixed by rule). The cause: stream 3 was never
+   detected.
+3. No purchase after window 28. The fixed schedule moves from 5-29 to 4-28. The cause: a purchase at window 29
+   can change nothing.
+4. Missing values are filled with the warm-up medians everywhere, matching this text. The pilot refitted medians
+   and used 0 in the KS statistic.
+5. Notebook numbers: 44 is now the trigger diagnostics; the main experiment is 45, robustness 46 and the final
+   audit 47.
+
+## 8. Deviations
 
 None yet. Any deviation will be dated and committed here before notebook 44 is run. If one is found afterwards,
 it will be dated and committed with an explanation, and the paper will report it.
