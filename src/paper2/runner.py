@@ -12,7 +12,11 @@ Policies
 - periodic: the same number of retrains as the triggered run of the same stream, at evenly spaced windows
   (window round((j+1)*30/(n+1)) - 1, j = 0..n-1).
 - random_time: the same number of retrains at windows drawn uniformly without replacement (seeded).
+- periodic_fixed: a schedule fixed in advance, without any information from the stream: retrain at the end of
+  every `fixed_every`-th window (default 6: windows 5, 11, 17, 23, 29) until the label budget is used.
 - full_cumulative: retrains after every window on all of that window's labels (reference for secondary S1).
+Optional `masks` (one boolean array per window) give a second set of counts on a subset of rows (for example rows
+whose feature vector does not occur in the warm-up data), reported as tp_u/fp_u/fn_u/tn_u.
 Memory: 'accumulate' = warm-up + all purchased labels; 'replace' = warm-up + the newest purchase only.
 Total labels per stream are capped by `budget` (default 2,500 = 5 retrains of 500).
 Labels can arrive `delay` windows late: a purchase made at window t is used to retrain at the end of window t+delay.
@@ -69,7 +73,7 @@ def periodic_windows(n, n_windows=N_QUIET + N_DRIFT):
 
 def run_policy(policy, Xw, yw, windows, det0, warm_X, warm_y, *, tau=None, warm_benign=None,
                retrain_at=None, per_retrain=500, budget=2_500, memory='accumulate', delay=0,
-               k_persist=2, seed=42, rf_kw=None):
+               k_persist=2, seed=42, rf_kw=None, fixed_every=6, masks=None):
     """Replay one stream under one policy.
 
     Xw, yw: list of 30 window arrays. windows: unused placeholder kept for symmetry (None).
@@ -98,6 +102,8 @@ def run_policy(policy, Xw, yw, windows, det0, warm_X, warm_y, *, tau=None, warm_
                 buy = labels_left >= per_retrain
         elif policy in ('periodic', 'random_time'):
             buy = t in set(retrain_at) and labels_left >= per_retrain
+        elif policy == 'periodic_fixed':
+            buy = (t + 1) % fixed_every == 0 and labels_left >= per_retrain
         elif policy == 'full_cumulative':
             buy = True
         spent = 0
@@ -117,21 +123,29 @@ def run_policy(policy, Xw, yw, windows, det0, warm_X, warm_y, *, tau=None, warm_
                     mem_X.append(bx); mem_y.append(by)
             cur = Detector(np.concatenate([warm_X] + mem_X), np.concatenate([warm_y] + mem_y), rf_kw)
             rt = cur.fit_s; fit_s += rt; retrained = True; retrains.append(t)
-        rows.append(dict(window=t, tp=tp, fp=fp, fn=fn, tn=tn, labels=spent, retrained=retrained, fit_s=rt,
-                         score=score, exceed=exceed))
+        row = dict(window=t, tp=tp, fp=fp, fn=fn, tn=tn, labels=spent, retrained=retrained, fit_s=rt,
+                   score=score, exceed=exceed)
+        if masks is not None:
+            m = np.asarray(masks[t], bool); pm, ym = pred[m], y[m]
+            row.update(tp_u=int(((pm == 1) & (ym == 1)).sum()), fp_u=int(((pm == 1) & (ym == 0)).sum()),
+                       fn_u=int(((pm == 0) & (ym == 1)).sum()), tn_u=int(((pm == 0) & (ym == 0)).sum()))
+        rows.append(row)
     return dict(policy=policy, per_window=rows, fires=fires, retrain_windows=retrains,
                 labels=int(sum(r['labels'] for r in rows)), fit_s=fit_s)
 
 
-def summarize(run, onset_windows=(N_QUIET, N_QUIET + N_DRIFT // 2), recall_target=0.8, cap=10):
+def summarize(run, onset_windows=(N_QUIET, N_QUIET + N_DRIFT // 2), recall_target=0.8, cap=10, budget=2_500):
     """Per-stream outcomes (DESIGN_42.md section 4)."""
     W = run['per_window']
-    def agg(sel):
-        tp = sum(W[i]['tp'] for i in sel); fp = sum(W[i]['fp'] for i in sel)
-        fn = sum(W[i]['fn'] for i in sel); tn = sum(W[i]['tn'] for i in sel)
+    def agg(sel, sfx=''):
+        tp = sum(W[i]['tp' + sfx] for i in sel); fp = sum(W[i]['fp' + sfx] for i in sel)
+        fn = sum(W[i]['fn' + sfx] for i in sel); tn = sum(W[i]['tn' + sfx] for i in sel)
         n = tp + fp + fn + tn; P = tp + fn; N = tn + fp
         rec = tp / P if P else np.nan; spec = tn / N if N else np.nan
-        return dict(cost=(FN_COST * fn + FP_COST * fp) / n, bal_acc=(rec + spec) / 2, recall=rec,
+        if n == 0:
+            return dict(cost=np.nan, bal_acc=np.nan, recall=np.nan, fa_per_10k_benign=np.nan,
+                        miss_per_1k_attack=np.nan, cost_1_1=np.nan, cost_100_1=np.nan, rows=0)
+        return dict(rows=n, cost=(FN_COST * fn + FP_COST * fp) / n, bal_acc=(rec + spec) / 2, recall=rec,
                     fa_per_10k_benign=1e4 * fp / N if N else np.nan, miss_per_1k_attack=1e3 * fn / P if P else np.nan,
                     cost_1_1=(fn + fp) / n, cost_100_1=(100 * fn + fp) / n)
     allw = list(range(len(W))); drift = [i for i in allw if i >= N_QUIET]
@@ -139,6 +153,8 @@ def summarize(run, onset_windows=(N_QUIET, N_QUIET + N_DRIFT // 2), recall_targe
     out = {f'all_{k}': v for k, v in agg(allw).items()}
     out.update({f'drift_{k}': v for k, v in agg(drift).items()})
     out.update({f'noonset_{k}': v for k, v in agg(no_onset).items()})
+    if 'tp_u' in W[0]:
+        out.update({f'unseen_{k}': v for k, v in agg(allw, '_u').items()})
     for name, o in zip(('A', 'B'), onset_windows):
         delay = cap
         for d in range(cap):
@@ -148,13 +164,15 @@ def summarize(run, onset_windows=(N_QUIET, N_QUIET + N_DRIFT // 2), recall_targe
                 if P and W[i]['tp'] / P >= recall_target:
                     delay = d; break
         out[f'recovery_delay_{name}'] = delay
-    out.update(labels=run['labels'], retrains=len(run['retrain_windows']), fit_s=run['fit_s'],
+    out.update(labels=run['labels'], unused_budget=(budget - run['labels']) if run['policy'] != 'full_cumulative' else 0,
+               retrains=len(run['retrain_windows']), fit_s=run['fit_s'],
                fires=len(run['fires']), quiet_false_fires=sum(1 for f in run['fires'] if f < N_QUIET))
     return out
 
 
-def assemble(S, X, fam, stream):
-    """Arrays for one stream from a notebook-42 index table S (columns stream, segment, window, row, family)."""
+def assemble(S, X, fam, stream, row_hash=None):
+    """Arrays for one stream from a notebook-42 index table S (columns stream, segment, window, row, family).
+    With row_hash (one hash per row of X), also a mask per window: rows whose vector does not occur in warm-up."""
     X = np.asarray(X, dtype=np.float32)
     s = S[S.stream == stream]
     w = s[s.segment == 'warmup']
@@ -166,17 +184,24 @@ def assemble(S, X, fam, stream):
         r = s[s.window == t]
         Xw.append(X[r.row.to_numpy()]); yw.append((r.family.to_numpy() != 'benign').astype(int))
     assert all(len(a) == len(Xw[0]) for a in Xw), 'windows differ in size'
-    return dict(warm_X=warm_X, warm_y=warm_y, warm_benign=warm_benign, cal_pool=X[cal], Xw=Xw, yw=yw)
+    out = dict(warm_X=warm_X, warm_y=warm_y, warm_benign=warm_benign, cal_pool=X[cal], Xw=Xw, yw=yw)
+    if row_hash is not None:
+        seen = set(np.asarray(row_hash)[w.row.to_numpy()].tolist())
+        out['unseen'] = [~np.isin(np.asarray(row_hash)[s[s.window == t].row.to_numpy()], list(seen))
+                         for t in range(N_QUIET + N_DRIFT)]
+    return out
 
 
-def run_stream(A, *, seed=42, per_retrain=500, budget=2_500, delay=0, policies=None, rf_kw=None):
+def run_stream(A, *, seed=42, per_retrain=500, budget=2_500, delay=0, policies=None, rf_kw=None, fixed_every=6):
     """All policies on one assembled stream. Periodic and random-time copy the triggered run's retrain count."""
-    policies = policies or ['frozen', 'triggered', 'periodic', 'random_time', 'triggered_replace', 'full_cumulative']
+    policies = policies or ['frozen', 'triggered', 'periodic', 'periodic_fixed', 'random_time', 'triggered_replace',
+                            'full_cumulative']
     t0 = time.time()
     det0 = Detector(A['warm_X'], A['warm_y'], rf_kw)
     cal = calibrate_tau(A['warm_benign'], A['cal_pool'], len(A['Xw'][0]), seed=seed)
     common = dict(det0=det0, warm_X=A['warm_X'], warm_y=A['warm_y'], tau=cal['tau_eff'], warm_benign=A['warm_benign'],
-                  per_retrain=per_retrain, budget=budget, delay=delay, seed=seed, rf_kw=rf_kw)
+                  per_retrain=per_retrain, budget=budget, delay=delay, seed=seed, rf_kw=rf_kw,
+                  fixed_every=fixed_every, masks=A.get('unseen'))
     runs = {}
     trig = run_policy('triggered', A['Xw'], A['yw'], None, **common)
     runs['triggered'] = trig
@@ -191,7 +216,7 @@ def run_stream(A, *, seed=42, per_retrain=500, budget=2_500, delay=0, policies=N
             runs[p] = run_policy('random_time', A['Xw'], A['yw'], None, retrain_at=rt, **common)
         elif p == 'triggered_replace':
             runs[p] = run_policy('triggered', A['Xw'], A['yw'], None, memory='replace', **common)
-        elif p in ('frozen', 'full_cumulative'):
+        elif p in ('frozen', 'full_cumulative', 'periodic_fixed'):
             runs[p] = run_policy(p, A['Xw'], A['yw'], None, **common)
     for p in ('periodic', 'random_time'):
         if p in runs:
