@@ -7,7 +7,6 @@ No detector is fitted. The design under review is design/DESIGN_37.md.
 import json, sys
 from pathlib import Path
 here = Path(__file__).parent
-power_src = (here.parent / 'design' / 'power_sim_37b.py').read_text()
 
 cells = []
 md = lambda s: cells.append(dict(cell_type='markdown', metadata={}, source=s.strip('\n')))
@@ -24,7 +23,9 @@ Design under review: `design/DESIGN_37.md` in github.com/sandesh20lamichhane/ids
    that follows, conflicts between attack families, and per-family conflict rates.
 2. **Eligibility rule, fixed in DESIGN_37.md before this notebook was run:** a family whose rows conflict with
    benign at a rate above 20% cannot take a seen or novel role; a dataset stays primary only if at most 5% of its
-   remaining attack rows conflict with benign and it keeps 3 or more families with at least 1,000 rows.
+   remaining attack rows conflict with benign and it keeps 3 or more families with at least 1,000 rows. The two
+   datasets screened in notebook 37C (Kitsune, N-BaIoT) are judged by the same rule; they are skipped if 37C has
+   not been run.
 3. **Stream indices** (5 streams per dataset, controlled stream replay) built from row positions and checked by
    assertions before anything is fitted. Train/evaluation vector overlap is measured per stream.
 4. **Power simulation** of the planned test (exact Wilcoxon on dataset means, 7-lab structure, ties, one- and
@@ -84,7 +85,13 @@ DATASETS = [  # name, clean file, lab, design role, extra columns to remove
     ('5g_nidd',                 '5g_nidd',         'Oulu',          'primary',    []),
     ('cic_iot_2023_flood_only', 'cic_iot_2023',    'CIC',           'robustness', ['Number', 'Weight']),
     ('edge_iiotset',            'edge_iiotset',    'Edge (Ferrag)', 'robustness', []),
+    # screened in notebook 37C (new lab), judged by the same rule; skipped if 37C has not written the file yet
+    ('kitsune',                 'kitsune',         'Ben-Gurion',    'candidate (37C)', []),
+    ('n_baiot',                 'n_baiot',         'Ben-Gurion',    'candidate (37C)', []),
 ]
+_missing = [d[0] for d in DATASETS if not (CLEAN / f'{d[1]}.parquet').exists()]
+DATASETS = [d for d in DATASETS if d[0] not in _missing]
+print('datasets in this run:', [d[0] for d in DATASETS], '| clean file missing (skipped):', _missing)
 key = lambda c: ''.join(ch for ch in str(c).lower() if ch.isalnum())
 
 def load(name, file, extra):
@@ -212,7 +219,10 @@ for name, file, lab, role, extra in DATASETS:
     # benign: saved order (time-sorted at cleaning where a time column exists); calibration = last 12,000;
     # stream s takes the first 67,000 rows of the s-th equal slice of the rest
     ben = np.flatnonzero(fam == 'benign')
-    assert len(ben) >= N_STREAMS * BENIGN_PER_STREAM + CAL_BENIGN, f'{name}: not enough benign rows'
+    if len(ben) < N_STREAMS * BENIGN_PER_STREAM + CAL_BENIGN:
+        print(f'{name:24s} SKIPPED: {len(ben):,} benign rows, fewer than the {N_STREAMS * BENIGN_PER_STREAM + CAL_BENIGN:,} needed')
+        R.loc[R.dataset == name, 'final_role'] = 'robustness (not enough benign rows)'
+        continue
     cal = ben[-CAL_BENIGN:]; rest = ben[:-CAL_BENIGN]; L = len(rest) // N_STREAMS
     pools = {f_: list(rng.permutation(np.flatnonzero(fam == f_))) for f_ in elig.family}
     take_ptr = {f_: 0 for f_ in pools}
@@ -273,6 +283,7 @@ for name, file, lab, role, extra in DATASETS:
             novel_attack_rows_equal_to_warmup_benign=round(pd.Series(h[nov.row]).isin(wbh).mean(), 4),
             novel_attack_rows_seen_in_warmup=round(pd.Series(h[nov.row]).isin(wh).mean(), 4)))
     print(f'{name:24s} streams ok | families {len(elig)} | attack rows reused {attack_reuse} | shortfalls {short or "none"}')
+PRIMARY = R.loc[R.final_role == 'primary', 'dataset'].tolist(); R.to_csv(OUT / '37_roles.csv', index=False)
 P = pd.DataFrame(plan_rows); O = pd.DataFrame(ov_rows)
 P.to_csv(OUT / '37_stream_plan.csv', index=False); O.to_csv(OUT / '37_stream_overlap.csv', index=False)
 print(P.to_string(index=False) if len(P) else 'no streams built')
@@ -286,14 +297,41 @@ md('''## 4. Power of the planned test (same code as `design/power_sim_37b.py`)
 The simulation is rerun here for the final number of primary datasets. Effects are given in units of the SD of a
 dataset mean (dz_dataset) and of a stream (dz_stream); no "small/medium/large" labels.''')
 
-code('''
-import sys as _s
-_s.argv = ['power', str(OUT / '37_power.csv')]
-N_PRIMARY = len(PRIMARY)
-print('primary datasets:', N_PRIMARY)
-''' + power_src.split('"""', 2)[2].replace("for k in (9, 10):", "for k in sorted({N_PRIMARY, 9, 10}):")
-     .replace("LABS = {9:", "LABS = {8: np.array([0, 0, 1, 1, 2, 3, 4, 5]), 9:")
-     .replace("labs = LABS[k]", "labs = LABS.get(k, np.arange(k))"))
+code(r'''
+# Lab structure taken from the roles table itself (no hard-coded mapping): datasets with the same lab share a lab effect
+from scipy.stats import wilcoxon
+prim = R.set_index('dataset').loc[PRIMARY]
+assert prim['lab'].notna().all() and len(prim) >= 5, 'every primary dataset needs a lab; at least 5 datasets'
+LABS_P = pd.factorize(prim['lab'])[0]
+print(f'{len(PRIMARY)} primary datasets, {LABS_P.max() + 1} labs:', dict(zip(PRIMARY, prim['lab'])))
+prng = np.random.default_rng(3703)
+N_SIM, ALPHA, M, TIE, LAB_RHO = 2000, 0.05, N_STREAMS, 0.2, 0.1
+def sim_one(dz, rho):
+    k = len(LABS_P)
+    lab_eff = prng.normal(0, np.sqrt(LAB_RHO), LABS_P.max() + 1)[LABS_P]
+    u = prng.normal(0, np.sqrt(rho - LAB_RHO), k) + lab_eff
+    d = dz + u[:, None] + prng.normal(0, np.sqrt(1 - rho), (k, M))
+    d[prng.random((k, M)) < TIE] = 0.0
+    dm = d.mean(1)
+    if not np.any(dm):
+        return False, False, False
+    p1 = wilcoxon(dm, alternative='greater', method='exact').pvalue
+    p2 = wilcoxon(dm, alternative='two-sided', method='exact').pvalue
+    lodo = all(np.median(np.delete(dm, j)) > 0 for j in range(k))
+    lolo = all(np.median(dm[LABS_P != L]) > 0 for L in np.unique(LABS_P))
+    return p1 < ALPHA, p1 < ALPHA and lodo and lolo, p2 < ALPHA and dm.mean() > 0
+rows = []
+for rho in (0.15, 0.3, 0.5, 0.7):
+    sd_dm = np.sqrt(rho + (1 - rho) / M)
+    for dzd in np.round(np.r_[0.0, np.arange(0.3, 1.81, 0.1)], 2):
+        r = np.array([sim_one(dzd * sd_dm, rho) for _ in range(N_SIM)])
+        rows.append(dict(n_datasets=len(LABS_P), n_labs=int(LABS_P.max() + 1), rho=rho, dz_dataset=dzd,
+                         dz_stream=round(dzd * sd_dm, 3), power_one_sided=r[:, 0].mean(),
+                         power_with_lodo_lolo=r[:, 1].mean(), power_two_sided=r[:, 2].mean()))
+PW = pd.DataFrame(rows); PW.to_csv(OUT / '37_power.csv', index=False)
+print('dz_dataset = 0 rows are the false-positive rates.')
+print(PW.pivot_table(index='dz_dataset', columns='rho', values=['power_one_sided', 'power_two_sided']).round(3).to_string())
+''')
 
 code(r'''
 meta = dict(notebook='37_design_checks', generated=time.strftime('%Y-%m-%d %H:%M:%S'), primary=PRIMARY,

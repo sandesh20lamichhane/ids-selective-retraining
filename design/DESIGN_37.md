@@ -198,7 +198,7 @@ consistent advantages.
 * 39: robustness.
 * 40: final statistical audit.
 
-## 9. Results of notebooks 37 and 37B, and one recorded departure
+## 9. Results of notebooks 37 and 37B
 
 * **Order of events.** The conflict thresholds (section 6) were committed in bef5c17 before notebook 37 ran.
   Sandesh had not yet confirmed them in words when he ran it. Notebook 37 (run 1) applied them unchanged. Primary
@@ -210,18 +210,21 @@ consistent advantages.
   * *LITNET-2020:* the twins differ in source address and ports, so they are different flows. Only 11
     informative features remain. Flood flows look like normal single-packet flows. This is a property of the
     data, and LITNET stays robustness-only, as the reading written before the run says.
-  * *HIKARI-2021:* every conflicting attack row has a twin in HIKARI's own "Benign" category. The twin is
-    identical on all 81 model features, including host and ports, and differs only in the record id (`uid`) and
-    the row number. So the published file contains the same flow twice under two labels.
-* **Departure from the written reading (HIKARI).** 37B's header said that if conflicting rows are the same
-  record, the attack label is kept and notebook 37 is rerun. Strictly, 37B's step 3 reported 0%, because `uid`
-  differs between the copies. In substance, though, the twins are the same record, so following the written
-  reading would put HIKARI back through notebook 37 with the attack label kept. **We depart from that reading
-  and keep HIKARI robustness-only.** The reason: the contradiction is in the published dataset itself, not in
-  our cleaning, so we cannot tell which label is correct. Choosing the attack label after seeing the conflict
-  result would be our own judgment, made post hoc. **[REVIEW]** If Sandesh prefers the written reading, HIKARI
-  goes back through notebook 37 with the attack label kept for duplicated records.
-* **Planned robustness run:** HIKARI with the attack label kept for the duplicated records (and the benign copies
-  removed), reported next to the primary result.
+  * *HIKARI-2021:* the conflicting attack rows have benign twins (mostly HIKARI's own "Benign" category) with
+    **identical model features** on all 81 features, host and ports included. The raw records are **not**
+    identical: they differ in the record id (`uid`) and the row number. 37B's step 3, the test written before
+    the run, found 0% identical records. Under that written reading, the twins are different records, so
+    HIKARI stays robustness-only **as the written rule says**. The evidence shows identical features. It does
+    not show identical underlying flows, and the paper will claim only identical features. No label is
+    reassigned (Sandesh, 2026-12-27).
 * **Side finding:** HIKARI's `originp` and `responp` (ports) are not on the identifier list, so they remain
   model features. They are removed for all HIKARI robustness runs.
+* **Power bug (found by Sandesh):** notebook 37's power cell had a lab mapping only for 8, 9 and 10 datasets.
+  With 6 datasets it silently treated each dataset as a separate lab. The power cell now takes the lab of each
+  primary dataset from the roles table, and it stops if a dataset has no lab. `power_sim_37b.py` raises an
+  error for an unmapped count. With the 4-lab structure, the simulated one-sided false-positive rate is
+  slightly above 5% (Sandesh: 5.4% over 100,000 simulations). The shared lab effect inflates it, and the paper
+  will report this.
+* **More datasets (Sandesh chose "screen 2-3 more", 2026-12-27):** candidates from new labs are screened in
+  notebook 37C by the same committed rule and thresholds, unchanged. They are added **after** notebook 37's
+  conflict check was seen, but **before any model comparison**, and the paper will say so.
