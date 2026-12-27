@@ -204,6 +204,10 @@ for name, file, lab, role, extra in DATASETS:
     fam, h = cache[name]['fam'], cache[name]['h']
     rng = np.random.default_rng(SEED)
     elig = F[(F.dataset == name) & F.role_eligible]
+    n_seen_ok = int((elig.rows >= SEEN_PER_STREAM).sum())
+    if not bool(R.loc[R.dataset == name, 'passes_rule'].iloc[0]) or len(elig) < MIN_FAMILIES or n_seen_ok < 1:
+        print(f'{name:24s} SKIPPED: fails the conflict rule ({len(elig)} eligible families); no streams built')
+        continue
     plan, short = allocate(dict(zip(elig.family, elig.rows)))
     # benign: saved order (time-sorted at cleaning where a time column exists); calibration = last 12,000;
     # stream s takes the first 67,000 rows of the s-th equal slice of the rest
@@ -271,9 +275,10 @@ for name, file, lab, role, extra in DATASETS:
     print(f'{name:24s} streams ok | families {len(elig)} | attack rows reused {attack_reuse} | shortfalls {short or "none"}')
 P = pd.DataFrame(plan_rows); O = pd.DataFrame(ov_rows)
 P.to_csv(OUT / '37_stream_plan.csv', index=False); O.to_csv(OUT / '37_stream_overlap.csv', index=False)
-print(P.to_string(index=False))
-print('\nTrain/evaluation overlap (mean over streams):')
-print(O.groupby('dataset', sort=False).mean(numeric_only=True).drop(columns='stream').round(3).to_string())
+print(P.to_string(index=False) if len(P) else 'no streams built')
+if len(O):
+    print('\nTrain/evaluation overlap (mean over streams):')
+    print(O.groupby('dataset', sort=False).mean(numeric_only=True).drop(columns='stream').round(3).to_string())
 ''')
 
 md('''## 4. Power of the planned test (same code as `design/power_sim_37b.py`)
