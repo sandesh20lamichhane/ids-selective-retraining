@@ -19,7 +19,7 @@ It takes less than a minute and writes its tables to `results/71/audit`. Every l
 
 A complete git history is needed (`git clone`, not a ZIP download), because some checks compare plans and code at earlier commits.
 
-Unit tests: `python -m pytest tests`
+Unit tests: `python -m pytest tests`. They fit many models on synthetic data and take well over ten minutes on 4 cores.
 
 ## Notebooks, results and checks
 

@@ -4,7 +4,9 @@ pandas==2.2.3
 scipy==1.16.3
 scikit-learn==1.6.1
 joblib==1.6.0
-# Needed as well. The runs did not record these versions.
+# Needed as well. The runs did not record these versions. Without bottleneck, pandas prints a warning for the median of an empty group and one test for
+# notebook 48 fails on that warning. The value (missing) is the same.
+bottleneck
 pyarrow
 threadpoolctl
 pytest
