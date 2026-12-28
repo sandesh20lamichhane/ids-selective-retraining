@@ -1,6 +1,6 @@
 # Notebook 70: results (exploratory)
 
-**Run by Sandesh on 2026-12-28, finished 14:36 UTC. Draft until reviewed by Sandesh.** Code commit f852add, plan `design/PLAN_70.md` frozen at ed1e1a7. Designed after notebooks 45-49 were read. Notebook 45 stays the primary analysis. All statements concern these eight datasets, streams, settings and budgets, and the random forest.
+**Run by Sandesh on 2026-12-28, finished 14:36 UTC. Reviewed and closed by Sandesh on 2026-12-28, with the reporting corrections listed in section 10.** Code commit f852add, plan `design/PLAN_70.md` frozen at ed1e1a7. Designed after notebooks 45-49 were read. Notebook 45 stays the primary analysis. All statements concern these eight datasets, streams, settings and budgets, and the random forest.
 
 Differences are comparator minus triggered in weighted error, (10 FN + FP) / 60,000. Above 0, triggered is better. Medians are over the eight datasets.
 
@@ -14,7 +14,7 @@ Differences are comparator minus triggered in weighted error, (10 FN + FP) / 60,
 
 1. **Triggers against a typical evenly spaced schedule with equal labels:** no evidence shown for T1 (p = 0.656) or for any of the six configurations (all Holm p = 1).
 2. **The schedules used so far were not typical.** (9, 19) and (4, 9, 14, 19, 24) have higher error than the mean of their shifted versions in 8 of 8 datasets, and the fixed schedule has lower error in 8 of 8. The 73% reduction of the fixed schedule becomes 59% for the mean of its own five positions.
-3. **Timing matters in this design.** With 2,500 labels the worst schedule has about 6 times the error of the best one (hindsight). The triggers show no evidence of finding the good times.
+3. **Timing matters in this design.** With 2,500 labels the worst schedule has 6.0 times the error of the best one (median of the eight ratios within datasets, 1.6 to 10.3; both chosen per stream in hindsight). The triggers show no evidence of finding the good times.
 4. **Gradual and recurring drift:** no evidence of a timing advantage in either pattern. T1 alarms in the pattern and in its control alike.
 5. **Memory:** no evidence shown in the sudden streams (p = 0.844). When attacks return, keeping all labels gave higher recall before new labels arrived in 8 of 8 (A) and 7 of 8 (B) datasets.
 
@@ -72,6 +72,7 @@ The matched schedules with one and four purchases were favourable or neutral (lo
 
 * The two schedules with 2,500 labels differ by 0.048 (median) in favour of the fixed one, in 8 of 8 datasets.
 * About 20% of the random schedules with five purchases had lower error than the fixed schedule, and 58% had lower error than the matched one (medians).
+* These ranks and position effects are measured for the random forest in the sudden streams only.
 * Every row is a reduction in all 8 datasets, so the benefit of 2,500 labels does not depend on the favourable position. Its size does.
 
 ## 4. 70A: alignment and label budget (descriptive)
@@ -97,13 +98,13 @@ The matched schedules with one and four purchases were favourable or neutral (lo
 
 * The mean over offsets falls with every step in all 8 datasets. Labels help. This says nothing about triggers.
 * The matched schedules do not fall steadily: the error rises from one to two purchases and from four to five, because of the positions in section 3.
-* Evenly spaced schedules had lower mean error than random ones at every budget in 8 of 8 datasets.
+* At 1,000 to 2,500 labels, the mean error over the evenly spaced positions was lower than the mean over the 20 sampled random schedules in 8 of 8 datasets. At 500 labels both use the same 29 windows and are identical.
 * The triggers at their actual spending: T1 0.192 with 338 labels, C2ST with R1 0.157 with 688 labels. Each has a different budget, so these are not comparisons of timing.
 * The arrivals are at windows 10 and 20 in every stream. Which positions are good is a property of this design and is not a recommendation for practice. The best and worst schedules are chosen in hindsight for each stream.
 
 ## 5. 70B: gradual and recurring drift
 
-**Matched periodic minus triggered, T1 (Holm over the two patterns):**
+**Matched periodic minus triggered, T1 (Holm over the two patterns).** The comparator here is the original matched schedule, not the offset mean of section 2.
 
 | Pattern | Median, relative | Lower / equal / higher error | p | Holm p |
 |---|---|---|---|---|
@@ -111,7 +112,7 @@ The matched schedules with one and four purchases were favourable or neutral (lo
 | Recurring | -0.7% | 2 / 2 / 4 | 0.719 | 1 |
 
 * **Six configurations:** all Holm p = 1 in both patterns. Medians, relative: gradual -0.4% to -9.1%, recurring 0.0% to -3.3%. No 10% benchmark is met.
-* **One harm flag: MMD with R1, gradual.** Higher error than the matched schedule in all 6 nonzero datasets, median -6.3%, two-sided p = 0.031, interval -0.024 to -0.00003. This p is not corrected. Holm over the six two-sided tests of the pattern gives 0.19, so it is reported as a potential disadvantage and not as established harm.
+* **One harm flag: MMD with R1, gradual.** Higher error than the matched schedule in all 6 nonzero datasets, median -6.3%, two-sided p = 0.031, interval -0.024 to -0.00003. This p is not corrected. A supplementary Holm adjustment over the six two-sided tests of the pattern, which was not planned, gives 0.1875. It is separate from the planned one-sided test of a benefit, whose Holm p is 1. The flag is therefore reported as a potential disadvantage and not as established harm.
 * Against the offset mean of the same number of purchases (no test), medians are between -1.5% and +0.6% (gradual) and between -4.8% and +3.8% (recurring).
 * T1 leave-out medians are between -3.2% and 0.0% (gradual) and between -2.5% and 0.0% (recurring).
 
@@ -129,7 +130,7 @@ The matched schedules with one and four purchases were favourable or neutral (lo
 * The strict alarm rule changes nothing in the gradual pattern and at most 3 of 160 events per trigger in the recurring one. No reading changes.
 * An alarm at a return is a change against the current reference and does not mean that the family was recognised. C2ST with R0 could not alarm in 11 streams.
 
-**Labels.** T1 against frozen: median reduction 1.0% (gradual) and 0.1% (recurring) with 338 labels. The fixed schedule against frozen: 77% and 76% with 2,500 labels, in 8 of 8 datasets. T1 has higher error than the fixed schedule in 8 of 8 datasets in both patterns, with far fewer labels. The fixed schedule keeps its favourable position here too.
+**Labels.** T1 against frozen: median reduction 1.0% (gradual) and 0.1% (recurring) with 338 labels. The fixed schedule against frozen: 77% and 76% with 2,500 labels, in 8 of 8 datasets. T1 has higher error than the fixed schedule in 8 of 8 datasets in both patterns, with far fewer labels. The other positions of the fixed schedule were not run in these two patterns, so nothing is known about how favourable its position is there.
 
 The gradual pattern changes speed and exposure together (550 B rows, 450 known rows added), so it does not isolate the speed of arrival. No statement is made that the patterns differ.
 
@@ -150,7 +151,7 @@ The gradual pattern changes speed and exposure together (550 B rows, 450 known r
 * **Keeping labels helped before new labels arrived, in this design.** The median paired gain in recall is 0.36 (A) and 0.33 (B). The exception is N-BaIoT at the return of B, where both arms have recall of about 1.00. After new labels arrive the arms are close.
 * About 25 purchased rows of the returning family stood behind this (a mean of 26 for A and 24 for B, against 0 in the other arm).
 * The arm that keeps everything also trains on more rows (12,500 against 11,500, then 13,000 against 11,500). This is the operational effect of keeping labels and not a pure effect of forgetting.
-* Section 5 of `design/PLAN_70.md` gives the reason for the two settings: in the sudden streams family A never returns, so losing its labels costs nothing there. The two results are not a test of a difference between the patterns.
+* Section 5 of `design/PLAN_70.md` gives the reason for the two settings: family A never returns in the sudden streams, so those streams cannot measure the effect of keeping its labels on recognising it when it returns. Dropping labels can still change errors on other traffic. The two results are not a test of a difference between the patterns.
 
 ## 7. Readings fixed in the plan (section 7)
 
@@ -172,7 +173,7 @@ The gradual pattern changes speed and exposure together (550 B rows, 450 known r
 
 * **No earlier result or conclusion about the triggers changes.** The unfavourable comparator worked in favour of the triggers in the streams with two and five purchases, and with a typical comparator there is still no evidence of an advantage. For one, three and four purchases the matched schedule was favourable or neutral, which worked against them.
 * T1 had the (9, 19) comparator in 4 streams. Its CICIDS2017 gain falls from +0.0243 to +0.0022 with the offset mean, and its Kitsune loss grows from -0.0150 to -0.0310.
-* The fixed schedule: every place that gives the 73% (notebooks 45 to 49) should also give the 59%. The 72% for gradient boosting in notebook 49 has no such counterpart, because 70A uses the random forest only.
+* The fixed schedule: every place that gives the 73% for the sudden streams and the random forest (notebooks 45 to 49) should also give the 59%. The 72% for gradient boosting in notebook 49 has no such counterpart, because 70A uses the random forest only.
 
 ## 9. Not to be claimed
 
@@ -181,3 +182,15 @@ The gradual pattern changes speed and exposure together (550 B rows, 450 known r
 * That buying at the start of a new family is a usable policy. The arrival is known only in hindsight.
 * That gradual or recurring drift is easier or harder than sudden drift, or that memory matters only when attacks return.
 * That 70B or 70C are new independent evidence. They use the rows of the same streams again.
+
+## 10. Closure and reporting corrections
+
+Closed by Sandesh on 2026-12-28 after a separate rerun of `audit/70_recheck.py` (27 of 27) and a recalculation from the window counts. No rerun of the experiment is needed. **No result file and no reading changed.** The first version of this report is commit 7f3c363. Corrected on 2026-12-28, each point checked against the saved files:
+
+| Section | Before | Now |
+|---|---|---|
+| 1 | "about 6 times the error" without the calculation | The median of the eight worst-to-best ratios is 5.97. The ratio of the two medians in the table of section 4 is 4.72, which is a different statistic |
+| 4 | Evenly spaced better than random "at every budget" | At 1,000 to 2,500 labels. At 500 labels the two are identical |
+| 5 | The fixed schedule "keeps its favourable position" in gradual and recurring drift | Removed. One of its five positions was run in those patterns, all five only in the sudden streams |
+| 5 | One Holm value for the harm flag | Marked as supplementary and kept apart from the planned one-sided test |
+| 6 | Losing the labels of family A "costs nothing" in the sudden streams | Those streams cannot measure it. The same sentence stands in section 5 of the frozen `design/PLAN_70.md`, which is not edited |
