@@ -1,6 +1,6 @@
 file,bytes,sha256,access
 .gitignore,59,c2d80bade9f9698ef3fec83262f314d9742c307b50822b35b792056305dbc867,"public, in the repository"
-DEVIATIONS.md,8567,05311f61036b072f88b3b755c2b675c00a8bf35f2115a9469ddc72211e3ee299,"public, in the repository"
+DEVIATIONS.md,8979,7bad316f059addbd546fe5d6154389751f249322cdabc8ec82233b5566bbdca9,"public, in the repository"
 LICENSE,1075,8ed2edebc5e2076a7ee9e4eb53f35aa8949ed53866e8a3dc1150b647f04e2159,"public, in the repository"
 README.md,3442,81764d297fdc64502053406921ec442135a098da1db2154a9b5d8f90021ec5f3,"public, in the repository"
 REPRODUCE.md,5590,737d03c0e2e29dcb1500e501aacec9206930cda62ae32e5a2cb6c2f3b9530aeb,"public, in the repository"
@@ -27,6 +27,7 @@ audit/70_restart_compare.py,1783,57a30196cde1fc88c7319113433e389b370c79f0ffe6ad1
 audit/70_restart_run.py,2572,f9708b9228ff43e3db2abe7a9224417be927f5cc10d7f89fc9b793187c3151be,"public, in the repository"
 audit/71_RESTART_TEST.md,2105,9a74f927ea8bfe4b004cdbf3c7eb6bf1327f4fea5a65eb3b81d77c543725d8da,"public, in the repository"
 audit/71_altered_copies.py,8833,373e73e657a5c854bc0cbc336a099118a0b0d835adfc00c6b903fd89cb3d1988,"public, in the repository"
+audit/71_attempted_count.py,7726,5af65566b37ee429e7bc576fc9ec5baaef27f3127c65baa87985d673ea5fc6f2,"public, in the repository"
 audit/71_audit.py,31882,a31e7bdea635345e2d07fb872cf7980c652e5159c6f8734d6f47419489b22f63,"public, in the repository"
 audit/71_manifest.py,1648,34019ed1fe1a726328b7cffec5bed81cab54b60efe4d8e1106ad74f865b86742,"public, in the repository"
 audit/71_recheck.py,6879,e0d3dc4a62a8af8e128ba722ff074be6c96f0e819967f128d2be14c3ec4ea7cc,"public, in the repository"
