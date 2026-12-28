@@ -1,0 +1,481 @@
+dataset,stream,version,policy,part,rows,attack_rows,attack_percent,tp,fn,recall,fp,tn,error_total,error,marked_rows,marked_alerted
+cicids2017,0,original labels,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,new scoring only,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,new labels,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,original labels,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,new scoring only,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,new labels,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,original labels,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,new scoring only,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,new labels,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,new scoring only,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,0,new labels,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cicids2017,1,original labels,frozen,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,new scoring only,frozen,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,new labels,frozen,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,original labels,triggered,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,new scoring only,triggered,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,new labels,triggered,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,original labels,periodic,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,new scoring only,periodic,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,new labels,periodic,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,new scoring only,periodic_fixed,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,1,new labels,periodic_fixed,windows 0-9,20000,1000,5.0,999,1,0.999,2,18998,12,0.0006,0,0
+cicids2017,2,original labels,frozen,windows 0-9,20000,1000,5.0,997,3,0.997,0,19000,30,0.0015,2,0
+cicids2017,2,new scoring only,frozen,windows 0-9,20000,998,4.99,997,1,0.998997995991984,0,19002,10,0.0005,2,0
+cicids2017,2,new labels,frozen,windows 0-9,20000,998,4.99,997,1,0.998997995991984,0,19002,10,0.0005,2,0
+cicids2017,2,original labels,triggered,windows 0-9,20000,1000,5.0,997,3,0.997,0,19000,30,0.0015,2,0
+cicids2017,2,new scoring only,triggered,windows 0-9,20000,998,4.99,997,1,0.998997995991984,0,19002,10,0.0005,2,0
+cicids2017,2,new labels,triggered,windows 0-9,20000,998,4.99,997,1,0.998997995991984,0,19002,10,0.0005,2,0
+cicids2017,2,original labels,periodic,windows 0-9,20000,1000,5.0,997,3,0.997,0,19000,30,0.0015,2,0
+cicids2017,2,new scoring only,periodic,windows 0-9,20000,998,4.99,997,1,0.998997995991984,0,19002,10,0.0005,2,0
+cicids2017,2,new labels,periodic,windows 0-9,20000,998,4.99,997,1,0.998997995991984,0,19002,10,0.0005,2,0
+cicids2017,2,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,997,3,0.997,0,19000,30,0.0015,2,0
+cicids2017,2,new scoring only,periodic_fixed,windows 0-9,20000,998,4.99,997,1,0.998997995991984,0,19002,10,0.0005,2,0
+cicids2017,2,new labels,periodic_fixed,windows 0-9,20000,998,4.99,997,1,0.998997995991984,0,19002,10,0.0005,2,0
+cicids2017,3,original labels,frozen,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,new scoring only,frozen,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,new labels,frozen,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,original labels,triggered,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,new scoring only,triggered,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,new labels,triggered,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,original labels,periodic,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,new scoring only,periodic,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,new labels,periodic,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,new scoring only,periodic_fixed,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,3,new labels,periodic_fixed,windows 0-9,20000,1000,5.0,998,2,0.998,3,18997,23,0.00115,0,0
+cicids2017,4,original labels,frozen,windows 0-9,20000,1000,5.0,999,1,0.999,0,19000,10,0.0005,2,1
+cicids2017,4,new scoring only,frozen,windows 0-9,20000,998,4.99,998,0,1.0,1,19001,1,5e-05,2,1
+cicids2017,4,new labels,frozen,windows 0-9,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,4,original labels,triggered,windows 0-9,20000,1000,5.0,999,1,0.999,0,19000,10,0.0005,2,1
+cicids2017,4,new scoring only,triggered,windows 0-9,20000,998,4.99,998,0,1.0,1,19001,1,5e-05,2,1
+cicids2017,4,new labels,triggered,windows 0-9,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,4,original labels,periodic,windows 0-9,20000,1000,5.0,999,1,0.999,0,19000,10,0.0005,2,1
+cicids2017,4,new scoring only,periodic,windows 0-9,20000,998,4.99,998,0,1.0,1,19001,1,5e-05,2,1
+cicids2017,4,new labels,periodic,windows 0-9,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,4,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,999,1,0.999,0,19000,10,0.0005,2,1
+cicids2017,4,new scoring only,periodic_fixed,windows 0-9,20000,998,4.99,998,0,1.0,1,19001,1,5e-05,2,1
+cicids2017,4,new labels,periodic_fixed,windows 0-9,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cse_cic_ids2018,0,original labels,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,new scoring only,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,new labels,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,original labels,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,new scoring only,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,new labels,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,original labels,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,new scoring only,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,new labels,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,new scoring only,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,0,new labels,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,1,original labels,frozen,windows 0-9,20000,1000,5.0,998,2,0.998,0,19000,20,0.001,1,0
+cse_cic_ids2018,1,new scoring only,frozen,windows 0-9,20000,999,4.995,998,1,0.998998998998999,0,19001,10,0.0005,1,0
+cse_cic_ids2018,1,new labels,frozen,windows 0-9,20000,999,4.995,998,1,0.998998998998999,0,19001,10,0.0005,1,0
+cse_cic_ids2018,1,original labels,triggered,windows 0-9,20000,1000,5.0,998,2,0.998,0,19000,20,0.001,1,0
+cse_cic_ids2018,1,new scoring only,triggered,windows 0-9,20000,999,4.995,998,1,0.998998998998999,0,19001,10,0.0005,1,0
+cse_cic_ids2018,1,new labels,triggered,windows 0-9,20000,999,4.995,998,1,0.998998998998999,0,19001,10,0.0005,1,0
+cse_cic_ids2018,1,original labels,periodic,windows 0-9,20000,1000,5.0,998,2,0.998,0,19000,20,0.001,1,0
+cse_cic_ids2018,1,new scoring only,periodic,windows 0-9,20000,999,4.995,998,1,0.998998998998999,0,19001,10,0.0005,1,0
+cse_cic_ids2018,1,new labels,periodic,windows 0-9,20000,999,4.995,998,1,0.998998998998999,0,19001,10,0.0005,1,0
+cse_cic_ids2018,1,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,998,2,0.998,0,19000,20,0.001,1,0
+cse_cic_ids2018,1,new scoring only,periodic_fixed,windows 0-9,20000,999,4.995,998,1,0.998998998998999,0,19001,10,0.0005,1,0
+cse_cic_ids2018,1,new labels,periodic_fixed,windows 0-9,20000,999,4.995,998,1,0.998998998998999,0,19001,10,0.0005,1,0
+cse_cic_ids2018,2,original labels,frozen,windows 0-9,20000,1000,5.0,999,1,0.999,0,19000,10,0.0005,15,15
+cse_cic_ids2018,2,new scoring only,frozen,windows 0-9,20000,985,4.925,984,1,0.9989847715736041,15,19000,25,0.00125,15,15
+cse_cic_ids2018,2,new labels,frozen,windows 0-9,20000,985,4.925,984,1,0.9989847715736041,2,19013,12,0.0006,15,2
+cse_cic_ids2018,2,original labels,triggered,windows 0-9,20000,1000,5.0,999,1,0.999,0,19000,10,0.0005,15,15
+cse_cic_ids2018,2,new scoring only,triggered,windows 0-9,20000,985,4.925,984,1,0.9989847715736041,15,19000,25,0.00125,15,15
+cse_cic_ids2018,2,new labels,triggered,windows 0-9,20000,985,4.925,984,1,0.9989847715736041,2,19013,12,0.0006,15,2
+cse_cic_ids2018,2,original labels,periodic,windows 0-9,20000,1000,5.0,999,1,0.999,0,19000,10,0.0005,15,15
+cse_cic_ids2018,2,new scoring only,periodic,windows 0-9,20000,985,4.925,984,1,0.9989847715736041,15,19000,25,0.00125,15,15
+cse_cic_ids2018,2,new labels,periodic,windows 0-9,20000,985,4.925,984,1,0.9989847715736041,2,19013,12,0.0006,15,2
+cse_cic_ids2018,2,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,999,1,0.999,0,19000,10,0.0005,15,15
+cse_cic_ids2018,2,new scoring only,periodic_fixed,windows 0-9,20000,985,4.925,984,1,0.9989847715736041,15,19000,25,0.00125,15,15
+cse_cic_ids2018,2,new labels,periodic_fixed,windows 0-9,20000,985,4.925,984,1,0.9989847715736041,2,19013,12,0.0006,15,2
+cse_cic_ids2018,3,original labels,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,new scoring only,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,new labels,frozen,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,original labels,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,new scoring only,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,new labels,triggered,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,original labels,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,new scoring only,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,new labels,periodic,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,new scoring only,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,3,new labels,periodic_fixed,windows 0-9,20000,1000,5.0,1000,0,1.0,0,19000,0,0.0,0,0
+cse_cic_ids2018,4,original labels,frozen,windows 0-9,20000,1000,5.0,995,5,0.995,4,18996,54,0.0027,5,5
+cse_cic_ids2018,4,new scoring only,frozen,windows 0-9,20000,995,4.975,990,5,0.9949748743718593,9,18996,59,0.00295,5,5
+cse_cic_ids2018,4,new labels,frozen,windows 0-9,20000,995,4.975,990,5,0.9949748743718593,2,19003,52,0.0026,5,2
+cse_cic_ids2018,4,original labels,triggered,windows 0-9,20000,1000,5.0,995,5,0.995,4,18996,54,0.0027,5,5
+cse_cic_ids2018,4,new scoring only,triggered,windows 0-9,20000,995,4.975,990,5,0.9949748743718593,9,18996,59,0.00295,5,5
+cse_cic_ids2018,4,new labels,triggered,windows 0-9,20000,995,4.975,990,5,0.9949748743718593,2,19003,52,0.0026,5,2
+cse_cic_ids2018,4,original labels,periodic,windows 0-9,20000,1000,5.0,995,5,0.995,4,18996,54,0.0027,5,5
+cse_cic_ids2018,4,new scoring only,periodic,windows 0-9,20000,995,4.975,990,5,0.9949748743718593,9,18996,59,0.00295,5,5
+cse_cic_ids2018,4,new labels,periodic,windows 0-9,20000,995,4.975,990,5,0.9949748743718593,2,19003,52,0.0026,5,2
+cse_cic_ids2018,4,original labels,periodic_fixed,windows 0-9,20000,1000,5.0,996,4,0.996,6,18994,46,0.0023,5,5
+cse_cic_ids2018,4,new scoring only,periodic_fixed,windows 0-9,20000,995,4.975,991,4,0.9959798994974874,11,18994,51,0.00255,5,5
+cse_cic_ids2018,4,new labels,periodic_fixed,windows 0-9,20000,995,4.975,991,4,0.9959798994974874,1,19004,41,0.00205,5,1
+cicids2017,0,original labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,new scoring only,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,new labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,original labels,triggered,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,new scoring only,triggered,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,new labels,triggered,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,original labels,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,new scoring only,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,new labels,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,0,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,897,103,0.897,1,18999,1031,0.05155,0,0
+cicids2017,0,new scoring only,periodic_fixed,windows 10-19,20000,1000,5.0,897,103,0.897,1,18999,1031,0.05155,0,0
+cicids2017,0,new labels,periodic_fixed,windows 10-19,20000,1000,5.0,897,103,0.897,1,18999,1031,0.05155,0,0
+cicids2017,1,original labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,1,new scoring only,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,1,new labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,1,original labels,triggered,windows 10-19,20000,1000,5.0,200,800,0.2,0,19000,8000,0.4,0,0
+cicids2017,1,new scoring only,triggered,windows 10-19,20000,1000,5.0,200,800,0.2,0,19000,8000,0.4,0,0
+cicids2017,1,new labels,triggered,windows 10-19,20000,1000,5.0,200,800,0.2,0,19000,8000,0.4,0,0
+cicids2017,1,original labels,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,1,new scoring only,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,1,new labels,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cicids2017,1,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,893,107,0.893,0,19000,1070,0.0535,0,0
+cicids2017,1,new scoring only,periodic_fixed,windows 10-19,20000,1000,5.0,893,107,0.893,0,19000,1070,0.0535,0,0
+cicids2017,1,new labels,periodic_fixed,windows 10-19,20000,1000,5.0,893,107,0.893,0,19000,1070,0.0535,0,0
+cicids2017,2,original labels,frozen,windows 10-19,20000,1000,5.0,577,423,0.577,1,18999,4231,0.21155,10,9
+cicids2017,2,new scoring only,frozen,windows 10-19,20000,990,4.95,568,422,0.5737373737373738,10,19000,4230,0.2115,10,9
+cicids2017,2,new labels,frozen,windows 10-19,20000,990,4.95,303,687,0.30606060606060603,1,19009,6871,0.34355,10,0
+cicids2017,2,original labels,triggered,windows 10-19,20000,1000,5.0,601,399,0.601,1,18999,3991,0.19955,10,9
+cicids2017,2,new scoring only,triggered,windows 10-19,20000,990,4.95,592,398,0.597979797979798,10,19000,3990,0.1995,10,9
+cicids2017,2,new labels,triggered,windows 10-19,20000,990,4.95,349,641,0.3525252525252525,1,19009,6411,0.32055,10,0
+cicids2017,2,original labels,periodic,windows 10-19,20000,1000,5.0,750,250,0.75,1,18999,2501,0.12505,10,8
+cicids2017,2,new scoring only,periodic,windows 10-19,20000,990,4.95,742,248,0.7494949494949495,9,19001,2489,0.12445,10,8
+cicids2017,2,new labels,periodic,windows 10-19,20000,990,4.95,640,350,0.6464646464646465,1,19009,3501,0.17505,10,0
+cicids2017,2,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,890,110,0.89,1,18999,1101,0.05505,10,9
+cicids2017,2,new scoring only,periodic_fixed,windows 10-19,20000,990,4.95,881,109,0.8898989898989899,10,19000,1100,0.055,10,9
+cicids2017,2,new labels,periodic_fixed,windows 10-19,20000,990,4.95,849,141,0.8575757575757575,1,19009,1411,0.07055,10,0
+cicids2017,3,original labels,frozen,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,672,0
+cicids2017,3,new scoring only,frozen,windows 10-19,20000,328,1.64,1,327,0.003048780487804878,1,19671,3271,0.16355,672,0
+cicids2017,3,new labels,frozen,windows 10-19,20000,328,1.64,1,327,0.003048780487804878,1,19671,3271,0.16355,672,0
+cicids2017,3,original labels,triggered,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,672,0
+cicids2017,3,new scoring only,triggered,windows 10-19,20000,328,1.64,1,327,0.003048780487804878,1,19671,3271,0.16355,672,0
+cicids2017,3,new labels,triggered,windows 10-19,20000,328,1.64,1,327,0.003048780487804878,1,19671,3271,0.16355,672,0
+cicids2017,3,original labels,periodic,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,672,0
+cicids2017,3,new scoring only,periodic,windows 10-19,20000,328,1.64,1,327,0.003048780487804878,1,19671,3271,0.16355,672,0
+cicids2017,3,new labels,periodic,windows 10-19,20000,328,1.64,1,327,0.003048780487804878,1,19671,3271,0.16355,672,0
+cicids2017,3,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,653,347,0.653,8,18992,3478,0.1739,672,464
+cicids2017,3,new scoring only,periodic_fixed,windows 10-19,20000,328,1.64,189,139,0.5762195121951219,472,19200,1862,0.0931,672,464
+cicids2017,3,new labels,periodic_fixed,windows 10-19,20000,328,1.64,188,140,0.573170731707317,1,19671,1401,0.07005,672,0
+cicids2017,4,original labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,5,0
+cicids2017,4,new scoring only,frozen,windows 10-19,20000,995,4.975,0,995,0.0,0,19005,9950,0.4975,5,0
+cicids2017,4,new labels,frozen,windows 10-19,20000,995,4.975,0,995,0.0,0,19005,9950,0.4975,5,0
+cicids2017,4,original labels,triggered,windows 10-19,20000,1000,5.0,796,204,0.796,0,19000,2040,0.102,5,0
+cicids2017,4,new scoring only,triggered,windows 10-19,20000,995,4.975,796,199,0.8,0,19005,1990,0.0995,5,0
+cicids2017,4,new labels,triggered,windows 10-19,20000,995,4.975,796,199,0.8,0,19005,1990,0.0995,5,0
+cicids2017,4,original labels,periodic,windows 10-19,20000,1000,5.0,498,502,0.498,0,19000,5020,0.251,5,0
+cicids2017,4,new scoring only,periodic,windows 10-19,20000,995,4.975,498,497,0.5005025125628141,0,19005,4970,0.2485,5,0
+cicids2017,4,new labels,periodic,windows 10-19,20000,995,4.975,498,497,0.5005025125628141,0,19005,4970,0.2485,5,0
+cicids2017,4,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,895,105,0.895,4,18996,1054,0.0527,5,0
+cicids2017,4,new scoring only,periodic_fixed,windows 10-19,20000,995,4.975,895,100,0.8994974874371859,4,19001,1004,0.0502,5,0
+cicids2017,4,new labels,periodic_fixed,windows 10-19,20000,995,4.975,895,100,0.8994974874371859,0,19005,1000,0.05,5,0
+cse_cic_ids2018,0,original labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,new scoring only,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,new labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,original labels,triggered,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,new scoring only,triggered,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,new labels,triggered,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,original labels,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,new scoring only,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,new labels,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,0,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,889,111,0.889,0,19000,1110,0.0555,0,0
+cse_cic_ids2018,0,new scoring only,periodic_fixed,windows 10-19,20000,1000,5.0,889,111,0.889,0,19000,1110,0.0555,0,0
+cse_cic_ids2018,0,new labels,periodic_fixed,windows 10-19,20000,1000,5.0,898,102,0.898,0,19000,1020,0.051,0,0
+cse_cic_ids2018,1,original labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,2,0
+cse_cic_ids2018,1,new scoring only,frozen,windows 10-19,20000,998,4.99,0,998,0.0,0,19002,9980,0.499,2,0
+cse_cic_ids2018,1,new labels,frozen,windows 10-19,20000,998,4.99,0,998,0.0,0,19002,9980,0.499,2,0
+cse_cic_ids2018,1,original labels,triggered,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,2,0
+cse_cic_ids2018,1,new scoring only,triggered,windows 10-19,20000,998,4.99,0,998,0.0,0,19002,9980,0.499,2,0
+cse_cic_ids2018,1,new labels,triggered,windows 10-19,20000,998,4.99,0,998,0.0,0,19002,9980,0.499,2,0
+cse_cic_ids2018,1,original labels,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,2,0
+cse_cic_ids2018,1,new scoring only,periodic,windows 10-19,20000,998,4.99,0,998,0.0,0,19002,9980,0.499,2,0
+cse_cic_ids2018,1,new labels,periodic,windows 10-19,20000,998,4.99,0,998,0.0,0,19002,9980,0.499,2,0
+cse_cic_ids2018,1,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,879,121,0.879,0,19000,1210,0.0605,2,0
+cse_cic_ids2018,1,new scoring only,periodic_fixed,windows 10-19,20000,998,4.99,879,119,0.8807615230460922,0,19002,1190,0.0595,2,0
+cse_cic_ids2018,1,new labels,periodic_fixed,windows 10-19,20000,998,4.99,879,119,0.8807615230460922,0,19002,1190,0.0595,2,0
+cse_cic_ids2018,2,original labels,frozen,windows 10-19,20000,1000,5.0,657,343,0.657,0,19000,3430,0.1715,1,0
+cse_cic_ids2018,2,new scoring only,frozen,windows 10-19,20000,999,4.995,657,342,0.6576576576576577,0,19001,3420,0.171,1,0
+cse_cic_ids2018,2,new labels,frozen,windows 10-19,20000,999,4.995,325,674,0.3253253253253253,0,19001,6740,0.337,1,0
+cse_cic_ids2018,2,original labels,triggered,windows 10-19,20000,1000,5.0,657,343,0.657,0,19000,3430,0.1715,1,0
+cse_cic_ids2018,2,new scoring only,triggered,windows 10-19,20000,999,4.995,657,342,0.6576576576576577,0,19001,3420,0.171,1,0
+cse_cic_ids2018,2,new labels,triggered,windows 10-19,20000,999,4.995,325,674,0.3253253253253253,0,19001,6740,0.337,1,0
+cse_cic_ids2018,2,original labels,periodic,windows 10-19,20000,1000,5.0,657,343,0.657,0,19000,3430,0.1715,1,0
+cse_cic_ids2018,2,new scoring only,periodic,windows 10-19,20000,999,4.995,657,342,0.6576576576576577,0,19001,3420,0.171,1,0
+cse_cic_ids2018,2,new labels,periodic,windows 10-19,20000,999,4.995,325,674,0.3253253253253253,0,19001,6740,0.337,1,0
+cse_cic_ids2018,2,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,956,44,0.956,0,19000,440,0.022,1,0
+cse_cic_ids2018,2,new scoring only,periodic_fixed,windows 10-19,20000,999,4.995,956,43,0.9569569569569569,0,19001,430,0.0215,1,0
+cse_cic_ids2018,2,new labels,periodic_fixed,windows 10-19,20000,999,4.995,923,76,0.923923923923924,0,19001,760,0.038,1,0
+cse_cic_ids2018,3,original labels,frozen,windows 10-19,20000,1000,5.0,514,486,0.514,0,19000,4860,0.243,7,0
+cse_cic_ids2018,3,new scoring only,frozen,windows 10-19,20000,993,4.965,514,479,0.5176233635448136,0,19007,4790,0.2395,7,0
+cse_cic_ids2018,3,new labels,frozen,windows 10-19,20000,993,4.965,529,464,0.5327291037260826,0,19007,4640,0.232,7,0
+cse_cic_ids2018,3,original labels,triggered,windows 10-19,20000,1000,5.0,514,486,0.514,0,19000,4860,0.243,7,0
+cse_cic_ids2018,3,new scoring only,triggered,windows 10-19,20000,993,4.965,514,479,0.5176233635448136,0,19007,4790,0.2395,7,0
+cse_cic_ids2018,3,new labels,triggered,windows 10-19,20000,993,4.965,529,464,0.5327291037260826,0,19007,4640,0.232,7,0
+cse_cic_ids2018,3,original labels,periodic,windows 10-19,20000,1000,5.0,514,486,0.514,0,19000,4860,0.243,7,0
+cse_cic_ids2018,3,new scoring only,periodic,windows 10-19,20000,993,4.965,514,479,0.5176233635448136,0,19007,4790,0.2395,7,0
+cse_cic_ids2018,3,new labels,periodic,windows 10-19,20000,993,4.965,529,464,0.5327291037260826,0,19007,4640,0.232,7,0
+cse_cic_ids2018,3,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,907,93,0.907,0,19000,930,0.0465,7,0
+cse_cic_ids2018,3,new scoring only,periodic_fixed,windows 10-19,20000,993,4.965,907,86,0.9133937562940584,0,19007,860,0.043,7,0
+cse_cic_ids2018,3,new labels,periodic_fixed,windows 10-19,20000,993,4.965,911,82,0.9174219536757301,0,19007,820,0.041,7,0
+cse_cic_ids2018,4,original labels,frozen,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,0,0
+cse_cic_ids2018,4,new scoring only,frozen,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,0,0
+cse_cic_ids2018,4,new labels,frozen,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,4,original labels,triggered,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,0,0
+cse_cic_ids2018,4,new scoring only,triggered,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,0,0
+cse_cic_ids2018,4,new labels,triggered,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,4,original labels,periodic,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,0,0
+cse_cic_ids2018,4,new scoring only,periodic,windows 10-19,20000,1000,5.0,1,999,0.001,1,18999,9991,0.49955,0,0
+cse_cic_ids2018,4,new labels,periodic,windows 10-19,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,4,original labels,periodic_fixed,windows 10-19,20000,1000,5.0,899,101,0.899,1,18999,1011,0.05055,0,0
+cse_cic_ids2018,4,new scoring only,periodic_fixed,windows 10-19,20000,1000,5.0,899,101,0.899,1,18999,1011,0.05055,0,0
+cse_cic_ids2018,4,new labels,periodic_fixed,windows 10-19,20000,1000,5.0,899,101,0.899,0,19000,1010,0.0505,0,0
+cicids2017,0,original labels,frozen,windows 20-29,20000,1000,5.0,998,2,0.998,0,19000,20,0.001,2,0
+cicids2017,0,new scoring only,frozen,windows 20-29,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,0,new labels,frozen,windows 20-29,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,0,original labels,triggered,windows 20-29,20000,1000,5.0,998,2,0.998,0,19000,20,0.001,2,0
+cicids2017,0,new scoring only,triggered,windows 20-29,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,0,new labels,triggered,windows 20-29,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,0,original labels,periodic,windows 20-29,20000,1000,5.0,998,2,0.998,0,19000,20,0.001,2,0
+cicids2017,0,new scoring only,periodic,windows 20-29,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,0,new labels,periodic,windows 20-29,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,0,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,998,2,0.998,0,19000,20,0.001,2,0
+cicids2017,0,new scoring only,periodic_fixed,windows 20-29,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,0,new labels,periodic_fixed,windows 20-29,20000,998,4.99,998,0,1.0,0,19002,0,0.0,2,0
+cicids2017,1,original labels,frozen,windows 20-29,20000,1000,5.0,658,342,0.658,31,18969,3451,0.17255,0,0
+cicids2017,1,new scoring only,frozen,windows 20-29,20000,1000,5.0,658,342,0.658,31,18969,3451,0.17255,0,0
+cicids2017,1,new labels,frozen,windows 20-29,20000,1000,5.0,658,342,0.658,31,18969,3451,0.17255,0,0
+cicids2017,1,original labels,triggered,windows 20-29,20000,1000,5.0,971,29,0.971,26,18974,316,0.0158,0,0
+cicids2017,1,new scoring only,triggered,windows 20-29,20000,1000,5.0,971,29,0.971,26,18974,316,0.0158,0,0
+cicids2017,1,new labels,triggered,windows 20-29,20000,1000,5.0,971,29,0.971,26,18974,316,0.0158,0,0
+cicids2017,1,original labels,periodic,windows 20-29,20000,1000,5.0,971,29,0.971,32,18968,322,0.0161,0,0
+cicids2017,1,new scoring only,periodic,windows 20-29,20000,1000,5.0,971,29,0.971,32,18968,322,0.0161,0,0
+cicids2017,1,new labels,periodic,windows 20-29,20000,1000,5.0,971,29,0.971,32,18968,322,0.0161,0,0
+cicids2017,1,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,881,119,0.881,8,18992,1198,0.0599,0,0
+cicids2017,1,new scoring only,periodic_fixed,windows 20-29,20000,1000,5.0,881,119,0.881,8,18992,1198,0.0599,0,0
+cicids2017,1,new labels,periodic_fixed,windows 20-29,20000,1000,5.0,881,119,0.881,8,18992,1198,0.0599,0,0
+cicids2017,2,original labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,335,0
+cicids2017,2,new scoring only,frozen,windows 20-29,20000,665,3.325,0,665,0.0,0,19335,6650,0.3325,335,0
+cicids2017,2,new labels,frozen,windows 20-29,20000,665,3.325,0,665,0.0,0,19335,6650,0.3325,335,0
+cicids2017,2,original labels,triggered,windows 20-29,20000,1000,5.0,718,282,0.718,0,19000,2820,0.141,335,272
+cicids2017,2,new scoring only,triggered,windows 20-29,20000,665,3.325,446,219,0.6706766917293233,272,19063,2462,0.1231,335,272
+cicids2017,2,new labels,triggered,windows 20-29,20000,665,3.325,436,229,0.6556390977443609,0,19335,2290,0.1145,335,0
+cicids2017,2,original labels,periodic,windows 20-29,20000,1000,5.0,709,291,0.709,0,19000,2910,0.1455,335,225
+cicids2017,2,new scoring only,periodic,windows 20-29,20000,665,3.325,484,181,0.7278195488721805,225,19110,2035,0.10175,335,225
+cicids2017,2,new labels,periodic,windows 20-29,20000,665,3.325,468,197,0.7037593984962406,0,19335,1970,0.0985,335,0
+cicids2017,2,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,604,396,0.604,0,19000,3960,0.198,335,216
+cicids2017,2,new scoring only,periodic_fixed,windows 20-29,20000,665,3.325,388,277,0.5834586466165413,216,19119,2986,0.1493,335,216
+cicids2017,2,new labels,periodic_fixed,windows 20-29,20000,665,3.325,382,283,0.5744360902255639,0,19335,2830,0.1415,335,0
+cicids2017,3,original labels,frozen,windows 20-29,20000,1000,5.0,681,319,0.681,0,19000,3190,0.1595,854,681
+cicids2017,3,new scoring only,frozen,windows 20-29,20000,146,0.73,0,146,0.0,681,19173,2141,0.10705,854,681
+cicids2017,3,new labels,frozen,windows 20-29,20000,146,0.73,0,146,0.0,681,19173,2141,0.10705,854,681
+cicids2017,3,original labels,triggered,windows 20-29,20000,1000,5.0,893,107,0.893,0,19000,1070,0.0535,854,797
+cicids2017,3,new scoring only,triggered,windows 20-29,20000,146,0.73,96,50,0.6575342465753424,797,19057,1297,0.06485,854,797
+cicids2017,3,new labels,triggered,windows 20-29,20000,146,0.73,94,52,0.6438356164383562,70,19784,590,0.0295,854,70
+cicids2017,3,original labels,periodic,windows 20-29,20000,1000,5.0,809,191,0.809,0,19000,1910,0.0955,854,809
+cicids2017,3,new scoring only,periodic,windows 20-29,20000,146,0.73,0,146,0.0,809,19045,2269,0.11345,854,809
+cicids2017,3,new labels,periodic,windows 20-29,20000,146,0.73,0,146,0.0,532,19322,1992,0.0996,854,532
+cicids2017,3,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,872,128,0.872,0,19000,1280,0.064,854,813
+cicids2017,3,new scoring only,periodic_fixed,windows 20-29,20000,146,0.73,59,87,0.4041095890410959,813,19041,1683,0.08415,854,813
+cicids2017,3,new labels,periodic_fixed,windows 20-29,20000,146,0.73,65,81,0.4452054794520548,148,19706,958,0.0479,854,148
+cicids2017,4,original labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,9,0
+cicids2017,4,new scoring only,frozen,windows 20-29,20000,991,4.955,0,991,0.0,0,19009,9910,0.4955,9,0
+cicids2017,4,new labels,frozen,windows 20-29,20000,991,4.955,0,991,0.0,0,19009,9910,0.4955,9,0
+cicids2017,4,original labels,triggered,windows 20-29,20000,1000,5.0,778,222,0.778,0,19000,2220,0.111,9,0
+cicids2017,4,new scoring only,triggered,windows 20-29,20000,991,4.955,778,213,0.7850655903128153,0,19009,2130,0.1065,9,0
+cicids2017,4,new labels,triggered,windows 20-29,20000,991,4.955,779,212,0.786074672048436,0,19009,2120,0.106,9,0
+cicids2017,4,original labels,periodic,windows 20-29,20000,1000,5.0,491,509,0.491,0,19000,5090,0.2545,9,0
+cicids2017,4,new scoring only,periodic,windows 20-29,20000,991,4.955,491,500,0.4954591321897074,0,19009,5000,0.25,9,0
+cicids2017,4,new labels,periodic,windows 20-29,20000,991,4.955,491,500,0.4954591321897074,0,19009,5000,0.25,9,0
+cicids2017,4,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,688,312,0.688,0,19000,3120,0.156,9,0
+cicids2017,4,new scoring only,periodic_fixed,windows 20-29,20000,991,4.955,688,303,0.6942482341069627,0,19009,3030,0.1515,9,0
+cicids2017,4,new labels,periodic_fixed,windows 20-29,20000,991,4.955,686,305,0.6922300706357215,0,19009,3050,0.1525,9,0
+cse_cic_ids2018,0,original labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,15,0
+cse_cic_ids2018,0,new scoring only,frozen,windows 20-29,20000,985,4.925,0,985,0.0,0,19015,9850,0.4925,15,0
+cse_cic_ids2018,0,new labels,frozen,windows 20-29,20000,985,4.925,0,985,0.0,0,19015,9850,0.4925,15,0
+cse_cic_ids2018,0,original labels,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,15,0
+cse_cic_ids2018,0,new scoring only,triggered,windows 20-29,20000,985,4.925,0,985,0.0,0,19015,9850,0.4925,15,0
+cse_cic_ids2018,0,new labels,triggered,windows 20-29,20000,985,4.925,0,985,0.0,0,19015,9850,0.4925,15,0
+cse_cic_ids2018,0,original labels,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,15,0
+cse_cic_ids2018,0,new scoring only,periodic,windows 20-29,20000,985,4.925,0,985,0.0,0,19015,9850,0.4925,15,0
+cse_cic_ids2018,0,new labels,periodic,windows 20-29,20000,985,4.925,0,985,0.0,0,19015,9850,0.4925,15,0
+cse_cic_ids2018,0,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,659,341,0.659,0,19000,3410,0.1705,15,4
+cse_cic_ids2018,0,new scoring only,periodic_fixed,windows 20-29,20000,985,4.925,655,330,0.6649746192893401,4,19011,3304,0.1652,15,4
+cse_cic_ids2018,0,new labels,periodic_fixed,windows 20-29,20000,985,4.925,657,328,0.667005076142132,3,19012,3283,0.16415,15,3
+cse_cic_ids2018,1,original labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,1,0
+cse_cic_ids2018,1,new scoring only,frozen,windows 20-29,20000,999,4.995,0,999,0.0,0,19001,9990,0.4995,1,0
+cse_cic_ids2018,1,new labels,frozen,windows 20-29,20000,999,4.995,0,999,0.0,0,19001,9990,0.4995,1,0
+cse_cic_ids2018,1,original labels,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,1,0
+cse_cic_ids2018,1,new scoring only,triggered,windows 20-29,20000,999,4.995,0,999,0.0,0,19001,9990,0.4995,1,0
+cse_cic_ids2018,1,new labels,triggered,windows 20-29,20000,999,4.995,0,999,0.0,0,19001,9990,0.4995,1,0
+cse_cic_ids2018,1,original labels,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,1,0
+cse_cic_ids2018,1,new scoring only,periodic,windows 20-29,20000,999,4.995,0,999,0.0,0,19001,9990,0.4995,1,0
+cse_cic_ids2018,1,new labels,periodic,windows 20-29,20000,999,4.995,0,999,0.0,0,19001,9990,0.4995,1,0
+cse_cic_ids2018,1,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,601,399,0.601,1,18999,3991,0.19955,1,0
+cse_cic_ids2018,1,new scoring only,periodic_fixed,windows 20-29,20000,999,4.995,601,398,0.6016016016016016,1,19000,3981,0.19905,1,0
+cse_cic_ids2018,1,new labels,periodic_fixed,windows 20-29,20000,999,4.995,601,398,0.6016016016016016,1,19000,3981,0.19905,1,0
+cse_cic_ids2018,2,original labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,2,18998,10002,0.5001,0,0
+cse_cic_ids2018,2,new scoring only,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,2,18998,10002,0.5001,0,0
+cse_cic_ids2018,2,new labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,2,original labels,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,2,18998,10002,0.5001,0,0
+cse_cic_ids2018,2,new scoring only,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,2,18998,10002,0.5001,0,0
+cse_cic_ids2018,2,new labels,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,2,original labels,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,2,18998,10002,0.5001,0,0
+cse_cic_ids2018,2,new scoring only,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,2,18998,10002,0.5001,0,0
+cse_cic_ids2018,2,new labels,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,2,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,687,313,0.687,2,18998,3132,0.1566,0,0
+cse_cic_ids2018,2,new scoring only,periodic_fixed,windows 20-29,20000,1000,5.0,687,313,0.687,2,18998,3132,0.1566,0,0
+cse_cic_ids2018,2,new labels,periodic_fixed,windows 20-29,20000,1000,5.0,686,314,0.686,0,19000,3140,0.157,0,0
+cse_cic_ids2018,3,original labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,new scoring only,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,new labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,original labels,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,new scoring only,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,new labels,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,original labels,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,new scoring only,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,new labels,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,3,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,595,405,0.595,0,19000,4050,0.2025,0,0
+cse_cic_ids2018,3,new scoring only,periodic_fixed,windows 20-29,20000,1000,5.0,595,405,0.595,0,19000,4050,0.2025,0,0
+cse_cic_ids2018,3,new labels,periodic_fixed,windows 20-29,20000,1000,5.0,590,410,0.59,0,19000,4100,0.205,0,0
+cse_cic_ids2018,4,original labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,5,18995,10005,0.50025,0,0
+cse_cic_ids2018,4,new scoring only,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,5,18995,10005,0.50025,0,0
+cse_cic_ids2018,4,new labels,frozen,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,4,original labels,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,5,18995,10005,0.50025,0,0
+cse_cic_ids2018,4,new scoring only,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,5,18995,10005,0.50025,0,0
+cse_cic_ids2018,4,new labels,triggered,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,4,original labels,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,5,18995,10005,0.50025,0,0
+cse_cic_ids2018,4,new scoring only,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,5,18995,10005,0.50025,0,0
+cse_cic_ids2018,4,new labels,periodic,windows 20-29,20000,1000,5.0,0,1000,0.0,0,19000,10000,0.5,0,0
+cse_cic_ids2018,4,original labels,periodic_fixed,windows 20-29,20000,1000,5.0,597,403,0.597,2,18998,4032,0.2016,0,0
+cse_cic_ids2018,4,new scoring only,periodic_fixed,windows 20-29,20000,1000,5.0,597,403,0.597,2,18998,4032,0.2016,0,0
+cse_cic_ids2018,4,new labels,periodic_fixed,windows 20-29,20000,1000,5.0,600,400,0.6,2,18998,4002,0.2001,0,0
+cicids2017,0,original labels,frozen,all,60000,3000,5.0,1998,1002,0.666,0,57000,10020,0.167,2,0
+cicids2017,0,new scoring only,frozen,all,60000,2998,4.996666666666667,1998,1000,0.6664442961974649,0,57002,10000,0.16666666666666666,2,0
+cicids2017,0,new labels,frozen,all,60000,2998,4.996666666666667,1998,1000,0.6664442961974649,0,57002,10000,0.16666666666666666,2,0
+cicids2017,0,original labels,triggered,all,60000,3000,5.0,1998,1002,0.666,0,57000,10020,0.167,2,0
+cicids2017,0,new scoring only,triggered,all,60000,2998,4.996666666666667,1998,1000,0.6664442961974649,0,57002,10000,0.16666666666666666,2,0
+cicids2017,0,new labels,triggered,all,60000,2998,4.996666666666667,1998,1000,0.6664442961974649,0,57002,10000,0.16666666666666666,2,0
+cicids2017,0,original labels,periodic,all,60000,3000,5.0,1998,1002,0.666,0,57000,10020,0.167,2,0
+cicids2017,0,new scoring only,periodic,all,60000,2998,4.996666666666667,1998,1000,0.6664442961974649,0,57002,10000,0.16666666666666666,2,0
+cicids2017,0,new labels,periodic,all,60000,2998,4.996666666666667,1998,1000,0.6664442961974649,0,57002,10000,0.16666666666666666,2,0
+cicids2017,0,original labels,periodic_fixed,all,60000,3000,5.0,2895,105,0.965,1,56999,1051,0.017516666666666666,2,0
+cicids2017,0,new scoring only,periodic_fixed,all,60000,2998,4.996666666666667,2895,103,0.9656437625083389,1,57001,1031,0.01718333333333333,2,0
+cicids2017,0,new labels,periodic_fixed,all,60000,2998,4.996666666666667,2895,103,0.9656437625083389,1,57001,1031,0.01718333333333333,2,0
+cicids2017,1,original labels,frozen,all,60000,3000,5.0,1657,1343,0.5523333333333333,33,56967,13463,0.22438333333333332,0,0
+cicids2017,1,new scoring only,frozen,all,60000,3000,5.0,1657,1343,0.5523333333333333,33,56967,13463,0.22438333333333332,0,0
+cicids2017,1,new labels,frozen,all,60000,3000,5.0,1657,1343,0.5523333333333333,33,56967,13463,0.22438333333333332,0,0
+cicids2017,1,original labels,triggered,all,60000,3000,5.0,2170,830,0.7233333333333334,28,56972,8328,0.1388,0,0
+cicids2017,1,new scoring only,triggered,all,60000,3000,5.0,2170,830,0.7233333333333334,28,56972,8328,0.1388,0,0
+cicids2017,1,new labels,triggered,all,60000,3000,5.0,2170,830,0.7233333333333334,28,56972,8328,0.1388,0,0
+cicids2017,1,original labels,periodic,all,60000,3000,5.0,1970,1030,0.6566666666666666,34,56966,10334,0.17223333333333332,0,0
+cicids2017,1,new scoring only,periodic,all,60000,3000,5.0,1970,1030,0.6566666666666666,34,56966,10334,0.17223333333333332,0,0
+cicids2017,1,new labels,periodic,all,60000,3000,5.0,1970,1030,0.6566666666666666,34,56966,10334,0.17223333333333332,0,0
+cicids2017,1,original labels,periodic_fixed,all,60000,3000,5.0,2773,227,0.9243333333333333,10,56990,2280,0.038,0,0
+cicids2017,1,new scoring only,periodic_fixed,all,60000,3000,5.0,2773,227,0.9243333333333333,10,56990,2280,0.038,0,0
+cicids2017,1,new labels,periodic_fixed,all,60000,3000,5.0,2773,227,0.9243333333333333,10,56990,2280,0.038,0,0
+cicids2017,2,original labels,frozen,all,60000,3000,5.0,1574,1426,0.5246666666666666,1,56999,14261,0.23768333333333333,347,9
+cicids2017,2,new scoring only,frozen,all,60000,2653,4.421666666666667,1565,1088,0.5898982284206559,10,57337,10890,0.1815,347,9
+cicids2017,2,new labels,frozen,all,60000,2653,4.421666666666667,1300,1353,0.4900113079532605,1,57346,13531,0.22551666666666667,347,0
+cicids2017,2,original labels,triggered,all,60000,3000,5.0,2316,684,0.772,1,56999,6841,0.11401666666666667,347,281
+cicids2017,2,new scoring only,triggered,all,60000,2653,4.421666666666667,2035,618,0.7670561628345269,282,57065,6462,0.1077,347,281
+cicids2017,2,new labels,triggered,all,60000,2653,4.421666666666667,1782,871,0.6716924236713155,1,57346,8711,0.14518333333333333,347,0
+cicids2017,2,original labels,periodic,all,60000,3000,5.0,2456,544,0.8186666666666667,1,56999,5441,0.09068333333333334,347,233
+cicids2017,2,new scoring only,periodic,all,60000,2653,4.421666666666667,2223,430,0.8379193366000753,234,57113,4534,0.07556666666666667,347,233
+cicids2017,2,new labels,periodic,all,60000,2653,4.421666666666667,2105,548,0.7934413871089333,1,57346,5481,0.09135,347,0
+cicids2017,2,original labels,periodic_fixed,all,60000,3000,5.0,2491,509,0.8303333333333334,1,56999,5091,0.08485,347,225
+cicids2017,2,new scoring only,periodic_fixed,all,60000,2653,4.421666666666667,2266,387,0.8541274029400678,226,57121,4096,0.06826666666666667,347,225
+cicids2017,2,new labels,periodic_fixed,all,60000,2653,4.421666666666667,2228,425,0.8398039954768187,1,57346,4251,0.07085,347,0
+cicids2017,3,original labels,frozen,all,60000,3000,5.0,1680,1320,0.56,4,56996,13204,0.22006666666666666,1526,681
+cicids2017,3,new scoring only,frozen,all,60000,1474,2.4566666666666666,999,475,0.6777476255088195,685,57841,5435,0.09058333333333334,1526,681
+cicids2017,3,new labels,frozen,all,60000,1474,2.4566666666666666,999,475,0.6777476255088195,685,57841,5435,0.09058333333333334,1526,681
+cicids2017,3,original labels,triggered,all,60000,3000,5.0,1892,1108,0.6306666666666667,4,56996,11084,0.18473333333333333,1526,797
+cicids2017,3,new scoring only,triggered,all,60000,1474,2.4566666666666666,1095,379,0.742876526458616,801,57725,4591,0.07651666666666666,1526,797
+cicids2017,3,new labels,triggered,all,60000,1474,2.4566666666666666,1093,381,0.7415196743554953,74,58452,3884,0.06473333333333334,1526,70
+cicids2017,3,original labels,periodic,all,60000,3000,5.0,1808,1192,0.6026666666666667,4,56996,11924,0.19873333333333335,1526,809
+cicids2017,3,new scoring only,periodic,all,60000,1474,2.4566666666666666,999,475,0.6777476255088195,813,57713,5563,0.09271666666666667,1526,809
+cicids2017,3,new labels,periodic,all,60000,1474,2.4566666666666666,999,475,0.6777476255088195,536,57990,5286,0.0881,1526,532
+cicids2017,3,original labels,periodic_fixed,all,60000,3000,5.0,2523,477,0.841,11,56989,4781,0.07968333333333333,1526,1277
+cicids2017,3,new scoring only,periodic_fixed,all,60000,1474,2.4566666666666666,1246,228,0.8453188602442334,1288,57238,3568,0.05946666666666667,1526,1277
+cicids2017,3,new labels,periodic_fixed,all,60000,1474,2.4566666666666666,1251,223,0.8487109905020352,152,58374,2382,0.0397,1526,148
+cicids2017,4,original labels,frozen,all,60000,3000,5.0,999,2001,0.333,0,57000,20010,0.3335,16,1
+cicids2017,4,new scoring only,frozen,all,60000,2984,4.973333333333334,998,1986,0.3344504021447721,1,57015,19861,0.3310166666666667,16,1
+cicids2017,4,new labels,frozen,all,60000,2984,4.973333333333334,998,1986,0.3344504021447721,0,57016,19860,0.331,16,0
+cicids2017,4,original labels,triggered,all,60000,3000,5.0,2573,427,0.8576666666666667,0,57000,4270,0.07116666666666667,16,1
+cicids2017,4,new scoring only,triggered,all,60000,2984,4.973333333333334,2572,412,0.8619302949061662,1,57015,4121,0.06868333333333333,16,1
+cicids2017,4,new labels,triggered,all,60000,2984,4.973333333333334,2573,411,0.8622654155495979,0,57016,4110,0.0685,16,0
+cicids2017,4,original labels,periodic,all,60000,3000,5.0,1988,1012,0.6626666666666666,0,57000,10120,0.16866666666666666,16,1
+cicids2017,4,new scoring only,periodic,all,60000,2984,4.973333333333334,1987,997,0.6658847184986595,1,57015,9971,0.16618333333333332,16,1
+cicids2017,4,new labels,periodic,all,60000,2984,4.973333333333334,1987,997,0.6658847184986595,0,57016,9970,0.16616666666666666,16,0
+cicids2017,4,original labels,periodic_fixed,all,60000,3000,5.0,2582,418,0.8606666666666667,4,56996,4184,0.06973333333333333,16,1
+cicids2017,4,new scoring only,periodic_fixed,all,60000,2984,4.973333333333334,2581,403,0.864946380697051,5,57011,4035,0.06725,16,1
+cicids2017,4,new labels,periodic_fixed,all,60000,2984,4.973333333333334,2579,405,0.8642761394101877,0,57016,4050,0.0675,16,0
+cse_cic_ids2018,0,original labels,frozen,all,60000,3000,5.0,1000,2000,0.3333333333333333,0,57000,20000,0.3333333333333333,15,0
+cse_cic_ids2018,0,new scoring only,frozen,all,60000,2985,4.975,1000,1985,0.33500837520938026,0,57015,19850,0.3308333333333333,15,0
+cse_cic_ids2018,0,new labels,frozen,all,60000,2985,4.975,1000,1985,0.33500837520938026,0,57015,19850,0.3308333333333333,15,0
+cse_cic_ids2018,0,original labels,triggered,all,60000,3000,5.0,1000,2000,0.3333333333333333,0,57000,20000,0.3333333333333333,15,0
+cse_cic_ids2018,0,new scoring only,triggered,all,60000,2985,4.975,1000,1985,0.33500837520938026,0,57015,19850,0.3308333333333333,15,0
+cse_cic_ids2018,0,new labels,triggered,all,60000,2985,4.975,1000,1985,0.33500837520938026,0,57015,19850,0.3308333333333333,15,0
+cse_cic_ids2018,0,original labels,periodic,all,60000,3000,5.0,1000,2000,0.3333333333333333,0,57000,20000,0.3333333333333333,15,0
+cse_cic_ids2018,0,new scoring only,periodic,all,60000,2985,4.975,1000,1985,0.33500837520938026,0,57015,19850,0.3308333333333333,15,0
+cse_cic_ids2018,0,new labels,periodic,all,60000,2985,4.975,1000,1985,0.33500837520938026,0,57015,19850,0.3308333333333333,15,0
+cse_cic_ids2018,0,original labels,periodic_fixed,all,60000,3000,5.0,2548,452,0.8493333333333334,0,57000,4520,0.07533333333333334,15,4
+cse_cic_ids2018,0,new scoring only,periodic_fixed,all,60000,2985,4.975,2544,441,0.8522613065326633,4,57011,4414,0.07356666666666667,15,4
+cse_cic_ids2018,0,new labels,periodic_fixed,all,60000,2985,4.975,2555,430,0.8559463986599665,3,57012,4303,0.07171666666666666,15,3
+cse_cic_ids2018,1,original labels,frozen,all,60000,3000,5.0,998,2002,0.33266666666666667,0,57000,20020,0.33366666666666667,4,0
+cse_cic_ids2018,1,new scoring only,frozen,all,60000,2996,4.993333333333333,998,1998,0.33311081441922563,0,57004,19980,0.333,4,0
+cse_cic_ids2018,1,new labels,frozen,all,60000,2996,4.993333333333333,998,1998,0.33311081441922563,0,57004,19980,0.333,4,0
+cse_cic_ids2018,1,original labels,triggered,all,60000,3000,5.0,998,2002,0.33266666666666667,0,57000,20020,0.33366666666666667,4,0
+cse_cic_ids2018,1,new scoring only,triggered,all,60000,2996,4.993333333333333,998,1998,0.33311081441922563,0,57004,19980,0.333,4,0
+cse_cic_ids2018,1,new labels,triggered,all,60000,2996,4.993333333333333,998,1998,0.33311081441922563,0,57004,19980,0.333,4,0
+cse_cic_ids2018,1,original labels,periodic,all,60000,3000,5.0,998,2002,0.33266666666666667,0,57000,20020,0.33366666666666667,4,0
+cse_cic_ids2018,1,new scoring only,periodic,all,60000,2996,4.993333333333333,998,1998,0.33311081441922563,0,57004,19980,0.333,4,0
+cse_cic_ids2018,1,new labels,periodic,all,60000,2996,4.993333333333333,998,1998,0.33311081441922563,0,57004,19980,0.333,4,0
+cse_cic_ids2018,1,original labels,periodic_fixed,all,60000,3000,5.0,2478,522,0.826,1,56999,5221,0.08701666666666667,4,0
+cse_cic_ids2018,1,new scoring only,periodic_fixed,all,60000,2996,4.993333333333333,2478,518,0.8271028037383178,1,57003,5181,0.08635,4,0
+cse_cic_ids2018,1,new labels,periodic_fixed,all,60000,2996,4.993333333333333,2478,518,0.8271028037383178,1,57003,5181,0.08635,4,0
+cse_cic_ids2018,2,original labels,frozen,all,60000,3000,5.0,1656,1344,0.552,2,56998,13442,0.22403333333333333,16,15
+cse_cic_ids2018,2,new scoring only,frozen,all,60000,2984,4.973333333333334,1641,1343,0.5499329758713136,17,56999,13447,0.22411666666666666,16,15
+cse_cic_ids2018,2,new labels,frozen,all,60000,2984,4.973333333333334,1309,1675,0.4386729222520107,2,57014,16752,0.2792,16,2
+cse_cic_ids2018,2,original labels,triggered,all,60000,3000,5.0,1656,1344,0.552,2,56998,13442,0.22403333333333333,16,15
+cse_cic_ids2018,2,new scoring only,triggered,all,60000,2984,4.973333333333334,1641,1343,0.5499329758713136,17,56999,13447,0.22411666666666666,16,15
+cse_cic_ids2018,2,new labels,triggered,all,60000,2984,4.973333333333334,1309,1675,0.4386729222520107,2,57014,16752,0.2792,16,2
+cse_cic_ids2018,2,original labels,periodic,all,60000,3000,5.0,1656,1344,0.552,2,56998,13442,0.22403333333333333,16,15
+cse_cic_ids2018,2,new scoring only,periodic,all,60000,2984,4.973333333333334,1641,1343,0.5499329758713136,17,56999,13447,0.22411666666666666,16,15
+cse_cic_ids2018,2,new labels,periodic,all,60000,2984,4.973333333333334,1309,1675,0.4386729222520107,2,57014,16752,0.2792,16,2
+cse_cic_ids2018,2,original labels,periodic_fixed,all,60000,3000,5.0,2642,358,0.8806666666666667,2,56998,3582,0.0597,16,15
+cse_cic_ids2018,2,new scoring only,periodic_fixed,all,60000,2984,4.973333333333334,2627,357,0.8803619302949062,17,56999,3587,0.059783333333333334,16,15
+cse_cic_ids2018,2,new labels,periodic_fixed,all,60000,2984,4.973333333333334,2593,391,0.8689678284182306,2,57014,3912,0.0652,16,2
+cse_cic_ids2018,3,original labels,frozen,all,60000,3000,5.0,1514,1486,0.5046666666666667,0,57000,14860,0.24766666666666667,7,0
+cse_cic_ids2018,3,new scoring only,frozen,all,60000,2993,4.988333333333333,1514,1479,0.5058469762779819,0,57007,14790,0.2465,7,0
+cse_cic_ids2018,3,new labels,frozen,all,60000,2993,4.988333333333333,1529,1464,0.5108586702305379,0,57007,14640,0.244,7,0
+cse_cic_ids2018,3,original labels,triggered,all,60000,3000,5.0,1514,1486,0.5046666666666667,0,57000,14860,0.24766666666666667,7,0
+cse_cic_ids2018,3,new scoring only,triggered,all,60000,2993,4.988333333333333,1514,1479,0.5058469762779819,0,57007,14790,0.2465,7,0
+cse_cic_ids2018,3,new labels,triggered,all,60000,2993,4.988333333333333,1529,1464,0.5108586702305379,0,57007,14640,0.244,7,0
+cse_cic_ids2018,3,original labels,periodic,all,60000,3000,5.0,1514,1486,0.5046666666666667,0,57000,14860,0.24766666666666667,7,0
+cse_cic_ids2018,3,new scoring only,periodic,all,60000,2993,4.988333333333333,1514,1479,0.5058469762779819,0,57007,14790,0.2465,7,0
+cse_cic_ids2018,3,new labels,periodic,all,60000,2993,4.988333333333333,1529,1464,0.5108586702305379,0,57007,14640,0.244,7,0
+cse_cic_ids2018,3,original labels,periodic_fixed,all,60000,3000,5.0,2502,498,0.834,0,57000,4980,0.083,7,0
+cse_cic_ids2018,3,new scoring only,periodic_fixed,all,60000,2993,4.988333333333333,2502,491,0.8359505512863348,0,57007,4910,0.08183333333333333,7,0
+cse_cic_ids2018,3,new labels,periodic_fixed,all,60000,2993,4.988333333333333,2501,492,0.8356164383561644,0,57007,4920,0.082,7,0
+cse_cic_ids2018,4,original labels,frozen,all,60000,3000,5.0,996,2004,0.332,10,56990,20050,0.33416666666666667,5,5
+cse_cic_ids2018,4,new scoring only,frozen,all,60000,2995,4.991666666666666,991,2004,0.33088480801335557,15,56990,20055,0.33425,5,5
+cse_cic_ids2018,4,new labels,frozen,all,60000,2995,4.991666666666666,990,2005,0.330550918196995,2,57003,20052,0.3342,5,2
+cse_cic_ids2018,4,original labels,triggered,all,60000,3000,5.0,996,2004,0.332,10,56990,20050,0.33416666666666667,5,5
+cse_cic_ids2018,4,new scoring only,triggered,all,60000,2995,4.991666666666666,991,2004,0.33088480801335557,15,56990,20055,0.33425,5,5
+cse_cic_ids2018,4,new labels,triggered,all,60000,2995,4.991666666666666,990,2005,0.330550918196995,2,57003,20052,0.3342,5,2
+cse_cic_ids2018,4,original labels,periodic,all,60000,3000,5.0,996,2004,0.332,10,56990,20050,0.33416666666666667,5,5
+cse_cic_ids2018,4,new scoring only,periodic,all,60000,2995,4.991666666666666,991,2004,0.33088480801335557,15,56990,20055,0.33425,5,5
+cse_cic_ids2018,4,new labels,periodic,all,60000,2995,4.991666666666666,990,2005,0.330550918196995,2,57003,20052,0.3342,5,2
+cse_cic_ids2018,4,original labels,periodic_fixed,all,60000,3000,5.0,2492,508,0.8306666666666667,9,56991,5089,0.08481666666666667,5,5
+cse_cic_ids2018,4,new scoring only,periodic_fixed,all,60000,2995,4.991666666666666,2487,508,0.8303839732888146,14,56991,5094,0.0849,5,5
+cse_cic_ids2018,4,new labels,periodic_fixed,all,60000,2995,4.991666666666666,2490,505,0.8313856427378965,3,57002,5053,0.08421666666666666,5,1

@@ -1,0 +1,19 @@
+dataset,stream,check,ok
+cicids2017,0,"no marked warm-up row: threshold, scores, alarms and purchases identical",True
+cicids2017,0,"frozen: no marked training row, counts as with new scoring only",True
+cicids2017,0,"triggered: no marked training row, counts as with new scoring only",True
+cicids2017,0,"periodic: no marked training row, counts as with new scoring only",True
+cicids2017,0,"periodic_fixed: no marked training row, counts as with new scoring only",True
+cicids2017,1,"no marked warm-up row: threshold, scores, alarms and purchases identical",True
+cicids2017,1,"frozen: no marked training row, counts as with new scoring only",True
+cicids2017,1,"triggered: no marked training row, counts as with new scoring only",True
+cicids2017,1,"periodic: no marked training row, counts as with new scoring only",True
+cicids2017,1,"periodic_fixed: no marked training row, counts as with new scoring only",True
+cicids2017,1,stream without any marked row: the original result is repeated,True
+cicids2017,3,"no marked warm-up row: threshold, scores, alarms and purchases identical",True
+cicids2017,3,"frozen: no marked training row, counts as with new scoring only",True
+cse_cic_ids2018,1,"no marked warm-up row: threshold, scores, alarms and purchases identical",True
+cse_cic_ids2018,1,"frozen: no marked training row, counts as with new scoring only",True
+cse_cic_ids2018,1,"triggered: no marked training row, counts as with new scoring only",True
+cse_cic_ids2018,1,"periodic: no marked training row, counts as with new scoring only",True
+cse_cic_ids2018,1,"periodic_fixed: no marked training row, counts as with new scoring only",True

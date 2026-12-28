@@ -89,3 +89,9 @@ Nearly all of them are in two streams of CICIDS2017. Stream 3 has 1,526 of 3,000
 * The two-sided harm flag is less protected. For H1 it cannot appear for any difference of CICIDS2017 (lowest two-sided p 0.094). For some exploratory detector configurations it could, and the one flag that exists (MMD with R1, gradual, unadjusted p 0.031) becomes 0.0625 without CICIDS2017.
 
 **Correction.** The first version of this note (commits f265914 and 8b7afe1, 2026-12-28) gave a one-sided p of 0.094 for H1 without both CIC datasets. That was the wrong tail: it tests that the trigger is worse. In the pre-registered direction the value is 0.9375. Sandesh found the error. The reading, no evidence of an advantage of the trigger, is the same. The value was calculated separately for this note, so no saved test table was affected, and the documents hold no other p-value of this kind.
+
+**Measured afterwards.** Sandesh then asked for one limited post hoc run with the other label (notebook 72, plan `design/PLAN_72.md` frozen at 07dfc29, run on 2026-12-28). In the 10 streams of the two CIC datasets, "Attempted" flows count as benign in training and evaluation. The original labels were reproduced exactly first. No alarm or purchase window moved.
+
+* CICIDS2017: matched periodic minus T1 is +0.0201 instead of +0.0243. No stream changed its direction, but stream 2 became worse for T1 and stream 3 better. CSE-CIC-IDS2018 stays at 0, because T1 buys nothing there.
+* H1 with these two values and the six unchanged datasets, descriptive only: one-sided p 0.844 (notebook 45: 0.719), median difference unchanged. No evidence of an advantage of the trigger, as before. With the other six datasets fixed, no two CIC values could have given support for H1 or a formal declaration of harm.
+* Notebooks 46 to 49 and 70 were not repeated. For the tests of notebooks 48, 49 and 70 the bounds above remain. Details: `results/72/RESULTS_72.md`.

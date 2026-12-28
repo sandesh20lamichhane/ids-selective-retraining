@@ -39,8 +39,9 @@ All notebooks run in Google Colab on a CPU and continue from the last finished p
 | 49 | Exploratory: second classifier | `design/PLAN_49.md` | 358a0f5 | `results/49` | `audit/49_recheck.py` | 6 min |
 | 70 | Exploratory: schedules, label budget, drift patterns, memory | `design/PLAN_70.md` | f852add | `results/70` | `audit/70_recheck.py results/70` | 127 min |
 | 71 | Final audit and full repeat of notebook 45 | `design/PLAN_71.md` | 1ecf6b9 | `results/71` | `audit/71_audit.py`, `audit/71_recheck.py`, `audit/71_report_numbers.py` | 110 min |
+| 72 | Post hoc sensitivity: "Attempted" flows as benign in the two CIC datasets | `design/PLAN_72.md` | 4751058 | `results/72` | `audit/72_recheck.py` (second part needs private checkpoints) | 8 min |
 
-The notebooks are built by `notebooks/build_nbNN.py`. Release tests on synthetic data are described in `audit/48_RESTART_TEST.md`, `49_RESTART_TEST.md`, `70_RESTART_TEST.md` and `71_RESTART_TEST.md`.
+The notebooks are built by `notebooks/build_nbNN.py`. Release tests on synthetic data are described in `audit/48_RESTART_TEST.md`, `49_RESTART_TEST.md`, `70_RESTART_TEST.md`, `71_RESTART_TEST.md` and `72_RESTART_TEST.md`.
 
 **Seeds.** Stream seed = 4500 + 10 × dataset number + stream. The random forest uses 100 trees, depth 12 and seed 42.
 
@@ -54,7 +55,7 @@ The numbers are shared with a companion study, so there are gaps here.
 |---|---|---|
 | 0 to 28 | Earlier work for both | ids-drift-localization; results of 16 to 22, 26 and 27 are copied to `legacy_results/` |
 | 29 to 34 and 50 to 69 | Drift localization | [ids-drift-localization](https://github.com/sandesh20lamichhane/ids-drift-localization) |
-| 35 to 49, 70 and 71 | Selective retraining | this repository |
+| 35 to 49, 70 to 72 | Selective retraining | this repository |
 
 Notebooks 36 to 42 were renumbered once. The old numbers are in `design/DESIGN_42.md`, section 10.
 

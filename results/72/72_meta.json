@@ -1,0 +1,94 @@
+{
+ "status": "post hoc sensitivity analysis; notebook 45 stays primary",
+ "code_commit": "47510586d1d9c7d2f53e74a7c39d9fb793c5a5ac",
+ "plan": "design/PLAN_72.md",
+ "plan_commit": "07dfc2936fdcdcb44c59f3a3172003c10ac9f786",
+ "plan_sha256": "e5d5fc95f51f5c8658c0224a4ffa9cea2806579946cc4707e5ca66e08d24a51b",
+ "prereg_commit": "d4d05f2d37a949fb6007e3377489e407a69835e6",
+ "nb45_code": "bd38e6d18089a5778fe470d83dd2418744413220",
+ "frozen_files": {
+  "src/paper2/runner.py": "a723ce7df058dd311b8d0d0d1bd3c1d4afd65a43326603ca67a33970adf12a90",
+  "src/paper2/triggers.py": "8ff2bdc3f97e563ae6c9f46f96469fe8eec57e91a90270891589265749c22404",
+  "src/paper2/stats.py": "3af7f0b476e07708d800eec9ecba0798deb1fe0d5cda304f38f23c0105e9156e",
+  "src/paper2/main45.py": "7e437e7e03127fd98cbaaad46794c23a1d9ee0dfc2c6c77f46cb7d777731fa99"
+ },
+ "seed_base": 4500,
+ "random_forest": {
+  "n_estimators": 100,
+  "max_depth": 12,
+  "random_state": 42,
+  "n_jobs": -1
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "scikit_learn": "1.6.1",
+  "joblib": "1.6.0",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cores": 8
+ },
+ "input_sha256": {
+  "clean/cicids2017.parquet": "8b0d3c78070346c9e6bce37b81078947b3f5bfbce8089c41d32c1869beef0e6e",
+  "streams/cicids2017.parquet": "63020a850361f64f4e1b60632bce55d5c217f134c78b3ee924bec256609c704b",
+  "clean/cse_cic_ids2018.parquet": "c0dfb8325d69a4a87f99cb5625c129b7e46001b84977afcf96869b4939cb3a7d",
+  "streams/cse_cic_ids2018.parquet": "e1a36fd6783a0d6baa0fbb027860937fd7ad1c83d2fa303a50875fa8cf0d295f"
+ },
+ "reproduction": {
+  "exactly equal": 70
+ },
+ "streams_with_moved_purchases": [],
+ "checks": {
+  "file hashes, cicids2017": true,
+  "counts of notebook 71, cicids2017": true,
+  "file hashes, cse_cic_ids2018": true,
+  "counts of notebook 71, cse_cic_ids2018": true,
+  "original labels reproduce notebook 45": true,
+  "what must stay the same stays the same": true,
+  "scoring identity in every window": true,
+  "H1 of notebook 45 recomputed": true
+ },
+ "seconds": {
+  "cicids2017 0": {
+   "original": 17.3,
+   "new": 17.2
+  },
+  "cicids2017 1": {
+   "original": 19.6,
+   "new": 19.8
+  },
+  "cicids2017 2": {
+   "original": 21.8,
+   "new": 20.8
+  },
+  "cicids2017 3": {
+   "original": 19.5,
+   "new": 19.8
+  },
+  "cicids2017 4": {
+   "original": 21.7,
+   "new": 21.4
+  },
+  "cse_cic_ids2018 0": {
+   "original": 18.2,
+   "new": 18.1
+  },
+  "cse_cic_ids2018 1": {
+   "original": 18.4,
+   "new": 18.3
+  },
+  "cse_cic_ids2018 2": {
+   "original": 18.5,
+   "new": 18.7
+  },
+  "cse_cic_ids2018 3": {
+   "original": 19.0,
+   "new": 18.1
+  },
+  "cse_cic_ids2018 4": {
+   "original": 18.2,
+   "new": 18.2
+  }
+ }
+}

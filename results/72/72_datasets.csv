@@ -1,0 +1,7 @@
+dataset,version,periodic_total,triggered_total,difference_total,difference,relative_percent,streams_trigger_better,streams_equal,streams_trigger_worse
+cicids2017,new labels,41071,35033,6038,0.020126666666666668,14.701370796912663,3,1,1
+cicids2017,new scoring only,40402,33502,6900,0.023,17.078362457304095,3,1,1
+cicids2017,original labels,47839,40543,7296,0.02432,15.251154915445557,3,1,1
+cse_cic_ids2018,new labels,91274,91274,0,0.0,0.0,0,5,0
+cse_cic_ids2018,new scoring only,88122,88122,0,0.0,0.0,0,5,0
+cse_cic_ids2018,original labels,88372,88372,0,0.0,0.0,0,5,0
