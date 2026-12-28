@@ -27,10 +27,12 @@ its calibration, at 2-10% prevalence, on these streams. No model was retrained.
 ## 2. Added check: could the new family have moved the score to the threshold?
 
 * In 53 of the 56 events of inactive streams, no: exchanging seen-family rows for new-family rows could not have raised
-  the score to tau in at least 9 of the 10 windows. This is a mathematical bound, not an estimate.
+  the score to tau in at least 9 of the 10 windows (all 10 windows in 52 events, 9 in one: CTU-13 stream 1, B). Over
+  single windows: 545 of 560. This is a mathematical bound, not an estimate.
+* Of these 56 events, 55 had no alarm. One had an alarm in window 29, too late to buy (TON_IoT stream 2, B).
 * Median gap to the threshold 0.084; median largest possible rise 0.017; median change that occurred −0.0004.
-* Within reach but not detected: CSE-CIC-IDS2018 stream 4 (B), Kitsune stream 2 (A), TON_IoT stream 2 (B; T1 fired in
-  window 29, too late to buy).
+* The other three events, where the bound does not settle it: CSE-CIC-IDS2018 stream 4 (B) and Kitsune stream 2 (A), no
+  alarm; TON_IoT stream 2 (B), the late alarm.
 * The bound concerns the exchange of families only. A change in the benign traffic can still move the score.
 
 ## 3. Persistence (all 80 events, T1's own threshold)
@@ -84,12 +86,12 @@ Degraded events (recall below 0.8 in at least 5 of 10 windows): 52 of 80. T1 det
 ## Active streams
 
 In 10 of the 12 active streams the score rose in the drift windows; the matched control shows a median 99% of that rise
-(range 55-107%). In the other two the median score did not rise. When T1 did act, benign traffic change was mostly what
-it reacted to.
+(range 55-107%). In the other two the median score did not rise. Most of the rise thus also appears without a new
+family. The controls keep known attacks as well as benign traffic, so they do not show that benign change alone caused the alarms.
 
 ## What the paper may say (exploratory)
 
-At 2-10% prevalence, a score averaged over all features against a threshold set by normal traffic variation leaves almost no
+At 2-10% prevalence, a score averaged over all features against T1's calibrated threshold leaves almost no
 room for a new attack family to trigger it. Waiting for two windows was not the main obstacle, and lower thresholds raise
 alarms about equally without a new family. Not shown: that another detector would do better, that adapting would have
 reduced cost, or the cause of inactivity in any single stream.
@@ -106,3 +108,10 @@ From the saved notebook 45 results, recomputed: `47_exploratory_inactive_vs_fixe
   the gain, nor how much fewer labels would achieve. The 28 streams come from 8 datasets and are not independent.
 * It adds to the statements above that adapting was not shown to help: with 2,500 labels on a fixed schedule it did, in these
   streams. Whether adapting at T1's missed windows would have helped is still not shown.
+
+## Corrections (2026-12-28, after Sandesh's review; no number was recomputed differently)
+
+* Section 2 separates events with no alarm (55) from the one late alarm, and 10 of 10 windows (52 events) from 9 of 10 (1 event).
+  The earlier text called the late alarm "not detected". All 56 events come from streams selected because T1 bought nothing.
+* The active-streams paragraph no longer says that benign change was mostly what T1 reacted to; the controls cannot show that.
+* "No evidence that ..." statements here are descriptive and do not show equivalence.
