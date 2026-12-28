@@ -54,7 +54,7 @@ It can learn, and the leaf size makes little difference, so the default stays. T
 4. Labels are equal between each triggered run and its matched schedule. Before the first purchase, every run equals the frozen run of the same classifier.
 5. One checkpoint per stream. After a stop, the notebook continues from the last finished stream, and refuses checkpoints made with other code, another plan or another scikit-learn version. The restart test on synthetic data is repeated before release.
 
-*Why not the fixed allowance of 30 rows from notebook 46.* Identical rows change class together: in a synthetic test one tied pattern had 40 copies in 60,000 rows. So 30 can be too small, and where no row is tied it would hide a real difference. In that
+*Why not the fixed allowance of 30 rows from notebook 46.* Identical rows change class together: in a synthetic test (`design/ties_49.py`) one tied pattern had 40 copies in 60,000 rows. So 30 can be too small, and where no row is tied it would hide a real difference. In that
 test 25 of 52 tied patterns changed class with the order of the trees, and no other row did. Purchases and training rows do not depend on predictions, so such a change stays in the window where it occurs. Gradient boosting adds its trees in a
 fixed order and gave identical probabilities with one and four threads on synthetic data.
 
