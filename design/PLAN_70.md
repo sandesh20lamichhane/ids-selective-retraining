@@ -1,6 +1,6 @@
 # Notebook 70: label budget, schedules, gradual and recurring drift, memory
 
-**Revision 1, 2026-12-28, for Sandesh's final approval. Not approved. Nothing has been built or run.** It answers the review of the draft (90fa4b2); section 10 lists the changes. The design is frozen only by Sandesh's approval. Notebook 49 is closed.
+**Approved by Sandesh on 2026-12-28 at commit ed1e1a7 (revision 1). The design is frozen.** This edit records the approval and changes only this paragraph. Nothing had been built or run at that time. Later changes are dated revisions. Section 10 lists the changes since the draft (90fa4b2). Notebook 49 is closed.
 
 **Exploratory.** Designed after notebooks 45-49 were read. Notebook 45 stays the primary analysis and is not changed. These are the last planned experiments; notebook 71 is the final audit.
 
