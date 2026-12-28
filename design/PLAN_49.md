@@ -1,6 +1,6 @@
 # Notebook 49: does the retraining result depend on the classifier?
 
-**Draft for Sandesh's review, 2026-12-28. Not approved. Nothing has been built or run on real data.** The design is frozen only by Sandesh's approval, and later changes are dated revisions.
+**Draft for Sandesh's review, 2026-12-28, second version (section 4, check 2: allowance for tied rows). Not approved. Nothing has been built or run on real data.** The design is frozen only by Sandesh's approval, and later changes are dated revisions.
 
 **Exploratory.** Designed after notebooks 45-48 were read. Notebook 45 stays the primary analysis, with its random forest, and is not changed.
 
@@ -46,10 +46,17 @@ It can learn, and the leaf size makes little difference, so the default stays. T
 ## 4. Checks before any result is shown
 
 1. Stream hashes, code hash, plan hash and package versions are recorded; the purchase windows are read from the verified files of notebooks 45 and 48.
-2. **The random forest is replayed on every distinct schedule** with the code of notebook 49. All its false negative and false positive totals must equal the saved ones. A difference stops the notebook.
+2. **The random forest is replayed on every distinct schedule** with the code of notebook 49. Its false negative and false positive totals are compared with the saved ones, with one allowance fixed now.
+   The forest adds the tree probabilities in parallel, in an order that can change between runs. A row whose attack probability is within 1e-9 of 0.5 can then change class through rounding alone. For each schedule, the false negatives may therefore
+   differ by at most the number of attack rows this close to 0.5, and the false positives by at most the number of such benign rows. Without such rows the totals must be identical. Any larger difference stops the notebook.
+   Every difference is listed with its number of tied rows, also when it is allowed. The random forest results shown in 49 are always the saved ones.
 3. For each schedule the row numbers purchased by both classifiers are compared and must be identical.
 4. Labels are equal between each triggered run and its matched schedule. Before the first purchase, every run equals the frozen run of the same classifier.
 5. One checkpoint per stream. After a stop, the notebook continues from the last finished stream, and refuses checkpoints made with other code, another plan or another scikit-learn version. The restart test on synthetic data is repeated before release.
+
+*Why not the fixed allowance of 30 rows from notebook 46.* Identical rows change class together: in a synthetic test one tied pattern had 40 copies in 60,000 rows. So 30 can be too small, and where no row is tied it would hide a real difference. In that
+test 25 of 52 tied patterns changed class with the order of the trees, and no other row did. Purchases and training rows do not depend on predictions, so such a change stays in the window where it occurs. Gradient boosting adds its trees in a
+fixed order and gave identical probabilities with one and four threads on synthetic data.
 
 ## 5. Outcomes
 
