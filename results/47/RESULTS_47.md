@@ -93,3 +93,16 @@ At 2-10% prevalence, a score averaged over all features against a threshold set 
 room for a new attack family to trigger it. Waiting for two windows was not the main obstacle, and lower thresholds raise
 alarms about equally without a new family. Not shown: that another detector would do better, that adapting would have
 reduced cost, or the cause of inactivity in any single stream.
+
+## Exploratory addition: fixed periodic retraining in the 28 inactive streams (found by Sandesh, 2026-12-28)
+
+From the saved notebook 45 results, recomputed: `47_exploratory_inactive_vs_fixed.csv`. Not in any plan.
+
+* Fixed periodic retraining had lower weighted error in **28 of 28** inactive streams; median relative reduction **73.47%**
+  (range 1.1% to 94.9%; CTU-13 smallest, stream median 4.3%).
+* **Labels differ: fixed periodic bought 2,500 per stream, T1 bought 0.** T1 equals the frozen model in these streams, so this compares
+  five retrains with none.
+* It shows that useful adaptation was possible there at a larger label cost. It does not show that periodic timing caused
+  the gain, nor how much fewer labels would achieve. The 28 streams come from 8 datasets and are not independent.
+* It adds to the statements above that adapting was not shown to help: with 2,500 labels on a fixed schedule it did, in these
+  streams. Whether adapting at T1's missed windows would have helped is still not shown.
