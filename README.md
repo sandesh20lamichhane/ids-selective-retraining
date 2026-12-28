@@ -25,7 +25,7 @@ The main experiment (notebook 45) was pre-registered and is the primary analysis
 | [`REPRODUCE.md`](REPRODUCE.md) | How to check and repeat the results, with every notebook, its plan, code commit, results and recheck |
 | [`DEVIATIONS.md`](DEVIATIONS.md) | Changes against the plans, later additions and corrections |
 | `preregistration/` | Pre-registration of notebook 45 (frozen) and its reporting addendum |
-| `design/` | Dataset and stream design, trigger diagnostics, power simulations, and the plans of notebooks 46 to 49, 70 and 71 |
+| `design/` | Dataset and stream design, trigger diagnostics, power simulations, and the plans of notebooks 46 to 49, 70 to 72 |
 | `notebooks/` | Notebooks 35 to 49, 70 and 71, each with the script that builds it |
 | `src/paper2/` | Triggers, detectors, policies, tests and the code of each notebook |
 | `results/` | Result tables and one report per notebook (`RESULTS_NN.md`) |
