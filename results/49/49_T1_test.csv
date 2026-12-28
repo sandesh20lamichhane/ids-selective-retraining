@@ -1,0 +1,2 @@
+test,alternative,n,m,zeros,p,p_two_sided,p_floor,median,hl,ci_low,ci_high,ci_reference_coverage,note,harm,median_relative_reduction,meets_10_percent,streams_without_purchase,unsw_nb15_full,ton_iot_full,cicids2017,cse_cic_ids2018,ctu_13,5g_nidd,kitsune,n_baiot
+T1,greater,8,7,1,0.53125,1.0,0.0078125,-2.5e-05,-1.25e-05,-0.019118333333333334,0.015463333333333334,0.9609375,,False,-0.00014959609055550016,False,28,-0.010956666666666667,-0.00219,0.02828,0.0,0.015463333333333334,-0.03818666666666667,0.009433333333333334,-5e-05
