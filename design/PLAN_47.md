@@ -9,6 +9,17 @@ Known before this plan was written: T1 bought no labels in 28 of 40 streams; the
 none at 2%, 5% and 10%; 15 of T1's 16 detections also occur in the matched controls; one of the 28 streams fired once but
 too late to buy. The per-window scores of the inactive streams had not been examined for these questions.
 
+**Revision 1 (2026-12-28, before any run and before any notebook 47 number was seen).** The first version was committed
+as cc3f7b3. Sandesh then asked for five measurements: threshold sensitivity, persistence, prevalence, missed adaptation
+and feature dilution. This version adds what was missing (score-to-threshold ratios and exceedance counts, Q6 missed
+adaptation, Q7 feature dilution, recalibration of the thresholds as a check), and replaces "useful alarm" with "alarm
+during degradation".
+
+**What the wording means.** An alarm during degradation is an alarm raised in a window where the frozen model's recall is
+below 0.8. It is only *potentially* useful: showing that it improves performance needs a retraining run, and this
+notebook runs none. Streams that stay inactive from 2% to 10% show that more prevalence was not enough under the tested
+calibration; they do not show the cause.
+
 ## 1. Data and what is computed
 
 * **No model is trained.** Saved results are used wherever they are enough: T1 thresholds, fires, scores and the frozen
@@ -17,9 +28,13 @@ too late to buy. The per-window scores of the inactive streams had not been exam
   `triggers.py`: each window against the warm-up benign rows, for the real stream, its matched control (same benign
   rows; novel-family rows replaced by unused seen-family rows, PREREG_45 section 5a) and, at 5%, the window's benign rows
   alone.
-* **Reproduction check, every stream.** The replayed T1 scores must equal notebook 45's within 1e-9 and the fires must be
-  identical, for the real stream and the control; at 2% and 10% the fires must equal notebook 46's. Otherwise the
-  notebook stops.
+* Notebook 46 saved thresholds, fires and purchases at 2% and 10% but not the per-window scores, so those scores are
+  recomputed too.
+* **Reproduction check, every stream, before its numbers are used.** At 5%: recalibrated threshold and replayed scores
+  equal to notebook 45's within 1e-9, fires and purchases identical, control fires identical. At 2% and 10%: recalibrated
+  threshold equal to notebook 46's within 1e-9, fires and purchases identical. Otherwise the notebook stops.
+* **Every counterfactual setting is a full replay of the trigger**, because each fire moves the reference to the window
+  just seen. Counting isolated exceedances would give a wrong answer.
 * The unit shown is the stream or the event (40 streams, 80 events: family A at window 10, B at 20, ten windows each),
   always with counts per dataset, because streams of one dataset are not independent.
 * T1 only. All thresholds other than T1's own are **diagnostic counterfactuals**. None is a proposal, none is linked to
@@ -41,7 +56,8 @@ Each inactive stream gets the first category that applies, once for the real str
 | score | none of these: the score never rises clearly above the stream's own quiet level |
 
 "Threshold" uses the stream's own quiet windows, which the deployed trigger does not know, so it shows what a perfectly
-placed threshold could have caught. If the control falls in the same category, the rise is not specific to the new
+placed threshold could have caught. For every inactive stream the table also gives tau, the highest quiet and drift
+scores, the ratio of the highest drift score to tau, and the number of quiet and drift windows above tau. If the control falls in the same category, the rise is not specific to the new
 family, and the reading must say so.
 
 ### Q3 continued. Could the new family have moved the score enough at all?
@@ -58,23 +74,27 @@ family, and the reading must say so.
 
 ### Q2. Why the same 25 streams are inactive at 2%, 5% and 10%
 
-* Per stream and level: tau, median quiet score, median drift score, highest drift score, and headroom = tau − highest
-  drift score.
+* Per stream and level, for the same 37 streams: tau (recalibrated at each level), median quiet score, median drift score,
+  highest drift score, its ratio to tau, windows above tau, and headroom = tau − highest drift score.
 * From 2% to 10%, the change in tau and the change in the median drift score. Reading per stream: "threshold kept pace"
   if tau rises by at least as much as the median drift score, otherwise "score gained on the threshold". No reading is
   based on the matched controls here, since they exist only at 5%.
 
-### Q4. Did the two-window rule block useful alarms? Both sides are reported
+### Q4. What did the two-window rule block, and what did it prevent?
 
 * T1 is replayed at the same tau with persistence 1 instead of 2, on the real stream and on the control.
-* **Blocked:** events detected with persistence 1 but not 2, split into real only (specific to the new family) and also
-  in the control at the same event.
-* **Prevented:** false alarms the rule removes, namely extra fires in quiet windows (per 100) and extra events "detected"
-  in the controls, where no new family exists.
-* Reading: the rule suppressed useful alarms only to the extent that the real-only events gained exceed the control-only
-  events gained. If both rise together, persistence 1 only makes the trigger fire more often.
+* **The two rules do not have matched false-alarm rates.** `triggers.calibrate` sets tau from single-window scores (the
+  larger of the highest disjoint calibration window and the 0.999 quantile of 200 random ones). It does not take the
+  two-window rule into account; that rule is an extra protection on top. So persistence 1 must fire at least as readily,
+  and the comparison is not one of two equally strict rules.
+* For each rule: events detected and missed (of 80), events whose first alarm comes in a degraded window (alarm during
+  degradation), alarms in quiet windows per 100, and events "detected" in the controls, where no new family exists.
+* **Blocked:** events detected with persistence 1 but not 2, split into real only (specific to the new family) and also in
+  the control. **Prevented:** the extra quiet fires and the extra control events.
+* Reading: the rule suppressed family-specific alarms only if the real-only events gained exceed the control-only events
+  gained. If both rise together, persistence 1 only makes the trigger fire more often.
 * The same counts at tau × 0.9, 0.8, 0.7, 0.6 and 0.5, each with persistence 1 and 2, show whether any lower threshold
-  separates real from control. No setting will be selected from this table.
+  separates real from control. **No threshold or rule will be selected from this table.**
 
 ### Q5. Did the classifier degrade without detectable marginal drift? (80 events)
 
@@ -89,12 +109,35 @@ family, and the reading must say so.
   Degraded, signal absent = degradation without marginal drift that these KS values can show. This does not rule out
   joint (multivariate) drift, which notebook 48 is meant to examine.
 
+### Q6. Missed adaptation (all 40 streams, 5% prevalence)
+
+* A **degraded episode** is a run of consecutive windows with frozen recall below 0.8. It is **unanswered** if T1 bought no
+  labels from its first window to window 28.
+* Reported: number and length of episodes, answered or not, delay to the first purchase, and the number of degraded windows
+  with no purchase at or after them, per stream and dataset, for inactive and active streams.
+* Degradation is that of the frozen model. In an inactive stream that is the deployed model; in an active stream the
+  model changes after a purchase, so there it only marks when help was first needed.
+* An unanswered episode is a missed chance to adapt, not proof that adapting would have helped.
+
+### Q7. Feature dilution (events of the inactive streams; all 80 events also shown)
+
+* Three summaries of the same per-feature KS values against the warm-up reference: mean (T1), top-k (T2's k) and
+  maximum. All three are treated alike: an event "rises" if two windows in a row exceed that summary's own highest quiet
+  value in that stream.
+* Reported for each summary: events that rise in real only, in control only, in both; the median ratio of the event's
+  highest value to the quiet maximum; the median real − control difference.
+* Reading: dilution is supported if top-k or the maximum has a larger real-only minus control-only count than the mean.
+  Otherwise, focusing on the most shifted features does not make these events more visible.
+* These use each stream's own quiet windows and are not deployable triggers.
+
 ### Active streams, for comparison
 
 For the 12 active streams: the share of the rise in median score from quiet to drift windows that the control shows too.
 A share near 1 means that benign traffic change, not the new family, moved the score.
 
 ## 3. Limits stated in advance
+
+* Diagnostic only. No winning threshold, persistence or summary is chosen from these results.
 
 * The controls exist because the experiment knows the labels. These are explanations, not something a deployed trigger
   could compute.
@@ -104,6 +147,6 @@ A share near 1 means that benign traffic change, not the new family, moved the s
 ## 4. Outputs and run time
 
 * `results/47/`: `47_inactive_streams.csv`, `47_events.csv`, `47_windows.csv`, `47_prevalence.csv`,
-  `47_persistence_threshold.csv`, `47_active_streams.csv`, `47_meta.json`; one checkpoint per stream, so the notebook
+  `47_persistence_threshold.csv`, `47_episodes.csv`, `47_dilution.csv`, `47_active_streams.csv`, `47_meta.json`; one checkpoint per stream, so the notebook
   resumes.
 * No model training. Run time is estimated at hand-over from tests on synthetic data.
