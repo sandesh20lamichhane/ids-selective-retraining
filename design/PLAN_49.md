@@ -1,6 +1,6 @@
 # Notebook 49: does the retraining result depend on the classifier?
 
-**Final version for freezing, 2026-12-28 (third version). Not frozen yet. Nothing has been run on real data.** The design is frozen only by Sandesh's approval, and later changes are dated revisions.
+**Approved by Sandesh on 2026-12-28 at commit a0c9ce8. The design is frozen.** This edit records the approval and changes only this paragraph. Nothing had been run on real data at that time. Later changes are dated revisions.
 
 Changes requested by Sandesh after reading the second version (commit f28f10a), all made here: feasible ranges in the random forest check (section 4), the reading of a significant result (section 6) and the paired difference in absolute error (section 5),
 and the attainable limits of the schedule sensitivity (section 5). Everything else was approved in principle and is unchanged.
