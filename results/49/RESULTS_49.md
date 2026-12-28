@@ -1,6 +1,6 @@
 # Notebook 49: results (exploratory)
 
-**Run by Sandesh on 2026-12-28, finished 09:16 UTC. Awaiting Sandesh's review.** Code commit 358a0f5, plan `design/PLAN_49.md` frozen at a0c9ce8. Designed after notebooks 45-48 were read. Notebook 45 stays the primary analysis. All statements concern
+**Run by Sandesh on 2026-12-28, finished 09:16 UTC. Reviewed and closed by Sandesh on 2026-12-28.** Code commit 358a0f5, plan `design/PLAN_49.md` frozen at a0c9ce8. Designed after notebooks 45-48 were read. Notebook 45 stays the primary analysis. All statements concern
 these eight datasets, streams, settings and budgets, and two classifiers.
 
 ## 0. The run
@@ -90,3 +90,9 @@ Matched periodic minus triggered, weighted error (10 FN + FP) / 60,000. Above 0,
 * That the timing advantage is the same for both classifiers, or that the classifier does not matter. No test was made, and single datasets differ.
 * That the result holds for all classifiers. Two were studied, both based on trees.
 * That 49 is an independent confirmation. It uses the same streams, alarms and purchased rows as notebooks 45 and 48, so it cannot repair the small number of active T1 streams.
+
+## 8. Closure
+
+Closed by Sandesh on 2026-12-28 after an independent recalculation of the tests and tables from the saved counts. No result was changed and no rerun is needed. One descriptive observation from that review, checked here:
+
+* C2ST with R1 has the same direction with both classifiers in every dataset (4 lower, 1 equal, 3 higher; median +2.48% and +2.60%). The streams, alarms, labels and purchased rows are shared, so the two results are correlated and are not independent replications.
