@@ -17,7 +17,7 @@ its calibration, at 2-10% prevalence, on these streams. No model was retrained.
 ## 1. Threshold sensitivity (28 inactive streams)
 
 * The highest drift-window score was a median 0.59 of the threshold (range 0.13-1.88). It reached 90% of the threshold
-  in 3 streams and stayed below half in 10. No quiet window exceeded it.
+  in 3 streams and stayed below half in 12. No quiet window exceeded it.
 * Categories (rules in the plan): threshold 18, score 8, persistence 1, late 1. Of the 25 streams inactive at 2%, 5% and
   10%: threshold 17, score 7, persistence 1.
 * "Threshold" means that the score rose above the stream's own quiet maximum but never reached tau. In 17 of these 18
