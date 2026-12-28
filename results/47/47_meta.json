@@ -1,0 +1,182 @@
+{
+ "code_commit": "dd75a764b2dc2c7c721dd2ba4bc9f78db33e5f6e",
+ "prereg_commit": "d4d05f2d37a949fb6007e3377489e407a69835e6",
+ "plan": "design/PLAN_47.md",
+ "status": "exploratory, designed after notebooks 45 and 46",
+ "inactive": 28,
+ "always_inactive": [
+  [
+   "5g_nidd",
+   1
+  ],
+  [
+   "5g_nidd",
+   2
+  ],
+  [
+   "5g_nidd",
+   4
+  ],
+  [
+   "cicids2017",
+   0
+  ],
+  [
+   "cse_cic_ids2018",
+   0
+  ],
+  [
+   "cse_cic_ids2018",
+   1
+  ],
+  [
+   "cse_cic_ids2018",
+   2
+  ],
+  [
+   "cse_cic_ids2018",
+   3
+  ],
+  [
+   "cse_cic_ids2018",
+   4
+  ],
+  [
+   "ctu_13",
+   1
+  ],
+  [
+   "ctu_13",
+   2
+  ],
+  [
+   "ctu_13",
+   3
+  ],
+  [
+   "kitsune",
+   0
+  ],
+  [
+   "kitsune",
+   2
+  ],
+  [
+   "kitsune",
+   3
+  ],
+  [
+   "kitsune",
+   4
+  ],
+  [
+   "n_baiot",
+   1
+  ],
+  [
+   "n_baiot",
+   2
+  ],
+  [
+   "n_baiot",
+   3
+  ],
+  [
+   "n_baiot",
+   4
+  ],
+  [
+   "ton_iot_full",
+   1
+  ],
+  [
+   "ton_iot_full",
+   4
+  ],
+  [
+   "unsw_nb15_full",
+   0
+  ],
+  [
+   "unsw_nb15_full",
+   1
+  ],
+  [
+   "unsw_nb15_full",
+   2
+  ]
+ ],
+ "persistence": {
+  "real_gained": 2,
+  "control_gained": 3,
+  "real_gained_specific": 0,
+  "real_gained_also_control": 2,
+  "control_gained_only": 1,
+  "extra_quiet_fires": 1,
+  "extra_quiet_fires_per_100": 0.25,
+  "reading": "no evidence that family-specific alarms were suppressed"
+ },
+ "dilution": {
+  "inactive streams": "dilution supported",
+  "all 40 streams": "dilution supported"
+ },
+ "max_score_error": 0.0,
+ "seconds": {
+  "unsw_nb15_full": [
+   11.2,
+   12.3,
+   10.9,
+   12.2,
+   11.9
+  ],
+  "ton_iot_full": [
+   12.7,
+   12.3,
+   11.8,
+   12.1,
+   12.1
+  ],
+  "cicids2017": [
+   14.8,
+   16.8,
+   18.3,
+   17.1,
+   17.2
+  ],
+  "cse_cic_ids2018": [
+   15.7,
+   15.6,
+   15.7,
+   15.5,
+   18.0
+  ],
+  "ctu_13": [
+   2.6,
+   2.7,
+   2.3,
+   2.8,
+   2.9
+  ],
+  "5g_nidd": [
+   18.6,
+   13.8,
+   13.7,
+   14.5,
+   17.2
+  ],
+  "kitsune": [
+   28.8,
+   30.7,
+   24.7,
+   25.2,
+   24.4
+  ],
+  "n_baiot": [
+   25.1,
+   24.4,
+   25.6,
+   23.8,
+   25.0
+  ]
+ }
+}
