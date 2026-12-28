@@ -70,7 +70,22 @@ Found on 2026-12-28, after notebook 71 was closed, while the providers' pages we
 
 The corrected releases of CICIDS2017 and CSE-CIC-IDS2018 mark flows of an attack that show no malicious behaviour as "Attempted". Their [authors](https://intrusion-detection.distrinet-research.be/CNS2022/Dataset_Download.html) leave the treatment to the user and recommend the label benign when in doubt. This project counts these flows as attacks of the same family. That was decided in June 2026, before any experiment of this study, but no plan or report of this repository says so.
 
-* CICIDS2017: 11,979 of 517,410 attack rows of the converted data, before notebook 36 thinned the large families. On Wednesday they are 3,368 of 5,108 rows of slowhttptest, 1,847 of 5,706 of slowloris, 581 of 159,049 of hulk and 80 of 7,647 of goldeneye. Slowhttptest and slowloris occur as new attacks (streams 3 and 2). The other days have 39 (Tuesday), 1,997 (Thursday) and 4,067 (Friday); their split by family was not recorded.
-* CSE-CIC-IDS2018: 72,652 of 831,100 attack rows of the converted data. Of these, 49,172 are from 14 February and 21,439 from 16 February 2018. FTP brute force has 49,172 and 21,417 rows on these days, so nearly all of them appear to belong to this family, and brute force is not in the streams. 15 February has 1,880 (DoS); all other days together have 161.
-* The cleaned files do not keep the mark, so the number inside the streams is not known yet. `audit/71_attempted_count.py` counts it from the author's private files: counts only, no training and no change to a result. No experiment was repeated with the other label, so the effect is unknown.
-* H1 without both datasets (the saved leave-one-laboratory-out result): median difference -0.0082, still no significant advantage of the trigger (one-sided p 0.094, calculated for this note).
+**How many rows.** The converted day files keep the mark, the cleaned files do not. `audit/71_attempted_count.py` followed every cleaned row back to its converted row and counted. Sandesh ran it on 2026-12-28 at commit 8b7afe1; the counts are in `results/71/attempted/`.
+
+| | CICIDS2017 | CSE-CIC-IDS2018 |
+|---|---|---|
+| Converted data, before large families were thinned | 11,979 of 517,410 attack rows | 72,652 of 831,100, of which 70,589 are FTP brute force, which is not in the streams |
+| Warm-up of the five streams | 7 of 5,000 | 23 of 5,000 |
+| Evaluation windows of the five streams | 1,891 of 15,000 (12.6%) | 47 of 15,000 (0.3%) |
+| Attack labels bought by T1 | 68 of 317 | none bought |
+
+Nearly all of them are in two streams of CICIDS2017. Stream 3 has 1,526 of 3,000 (672 of 1,000 rows of slowhttptest and 854 of 1,000 of botnet, its two new attacks). Stream 2 has 347 of 3,000 (335 of 1,000 of slowloris). Streams 0, 1 and 4 have 18 of 9,000.
+
+**What this can change.** `audit/71_attempted_bounds.py` uses saved results only and trains nothing. No experiment was repeated with the other label, so the effect on the size of the differences is not measured.
+
+* H1, in the pre-registered direction (the trigger is better): for any difference that CICIDS2017 could have, the exact one-sided p lies between 0.719 and 0.969. The saved value, 0.719, is the lowest of these.
+* H1 without CICIDS2017: p 0.9375, median difference -0.0015. Without both CIC datasets: p 0.9375, median -0.0082. With only the streams 0, 1 and 4 of CICIDS2017: p 0.719.
+* 47 tests of notebooks 45, 48, 49 and 70 were checked in the same way. For any difference of CICIDS2017, the lowest p of a test outside a Holm family is 0.469 and the lowest value after Holm is 0.1875. If both CIC datasets could take any difference, these are 0.1875 and 0.141. No test can become significant in its planned direction.
+* The two-sided harm flag is less protected. For H1 it cannot appear for any difference of CICIDS2017 (lowest two-sided p 0.094). For some exploratory detector configurations it could, and the one flag that exists (MMD with R1, gradual, unadjusted p 0.031) becomes 0.0625 without CICIDS2017.
+
+**Correction.** The first version of this note (commits f265914 and 8b7afe1, 2026-12-28) gave a one-sided p of 0.094 for H1 without both CIC datasets. That was the wrong tail: it tests that the trigger is worse. In the pre-registered direction the value is 0.9375. Sandesh found the error. The reading, no evidence of an advantage of the trigger, is the same. The value was calculated separately for this note, so no saved test table was affected, and the documents hold no other p-value of this kind.

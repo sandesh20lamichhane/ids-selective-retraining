@@ -1,0 +1,39 @@
+dataset,day,attack_category,family,converted_rows,attempted
+cicids2017,tuesday,FTP-Patator,ftp-patator,3984,12
+cicids2017,tuesday,SSH-Patator,ssh-patator,2988,27
+cicids2017,wednesday,DoS GoldenEye,dos goldeneye,7647,80
+cicids2017,wednesday,DoS Hulk,dos hulk,159049,581
+cicids2017,wednesday,DoS Slowhttptest,dos slowhttptest,5108,3368
+cicids2017,wednesday,DoS Slowloris,dos slowloris,5706,1847
+cicids2017,wednesday,Heartbleed,heartbleed,11,0
+cicids2017,thursday,Infiltration,infiltration,81,45
+cicids2017,thursday,Infiltration - Portscan,infiltration - portscan,71767,0
+cicids2017,thursday,Web Attack - Brute Force,web attack - brute force,1365,1292
+cicids2017,thursday,Web Attack - SQL Injection,web attack - sql injection,18,5
+cicids2017,thursday,Web Attack - XSS,web attack - xss,673,655
+cicids2017,friday,Botnet,botnet,4803,4067
+cicids2017,friday,DDoS,ddos,95144,0
+cicids2017,friday,Portscan,portscan,159066,0
+cse_cic_ids2018,wed_14_02,FTP-BruteForce,bruteforce,49172,49172
+cse_cic_ids2018,wed_14_02,SSH-BruteForce,bruteforce,23955,0
+cse_cic_ids2018,thu_15_02,DoS GoldenEye,dos,7447,1220
+cse_cic_ids2018,thu_15_02,DoS Slowloris,dos,2986,660
+cse_cic_ids2018,fri_16_02,DoS Hulk,dos,366005,22
+cse_cic_ids2018,fri_16_02,FTP-BruteForce,bruteforce,21417,21417
+cse_cic_ids2018,tue_20_02,DDoS-LOIC-HTTP,ddos,71679,0
+cse_cic_ids2018,tue_20_02,DDoS-LOIC-UDP,ddos,217,23
+cse_cic_ids2018,wed_21_02,DDoS-HOIC,ddos,233166,0
+cse_cic_ids2018,wed_21_02,DDoS-LOIC-UDP,ddos,410,40
+cse_cic_ids2018,thu_22_02,Web Attack - Brute Force,web,36,18
+cse_cic_ids2018,thu_22_02,Web Attack - SQL,web,5,1
+cse_cic_ids2018,thu_22_02,Web Attack - XSS,web,11,1
+cse_cic_ids2018,fri_23_02,Web Attack - Brute Force,web,31,17
+cse_cic_ids2018,fri_23_02,Web Attack - SQL,web,8,4
+cse_cic_ids2018,fri_23_02,Web Attack - XSS,web,19,1
+cse_cic_ids2018,wed_28_02,Infiltration - Communication Victim Attacker,infiltration,10,0
+cse_cic_ids2018,wed_28_02,Infiltration - Dropbox Download,infiltration,14,2
+cse_cic_ids2018,wed_28_02,Infiltration - NMAP Portscan,infiltration,11358,0
+cse_cic_ids2018,thu_01_03,Infiltration - Communication Victim Attacker,infiltration,37,0
+cse_cic_ids2018,thu_01_03,Infiltration - Dropbox Download,infiltration,12,2
+cse_cic_ids2018,thu_01_03,Infiltration - NMAP Portscan,infiltration,9075,0
+cse_cic_ids2018,fri_02_03,Botnet Ares,bot,34030,52

@@ -1,0 +1,22 @@
+dataset,family,converted_rows,converted_attempted,cleaned_rows,cleaned_attempted
+cicids2017,botnet,4803,4067,4803,4067
+cicids2017,ddos,95144,0,67960,0
+cicids2017,dos goldeneye,7647,80,7647,80
+cicids2017,dos hulk,159049,581,113607,407
+cicids2017,dos slowhttptest,5108,3368,5108,3368
+cicids2017,dos slowloris,5706,1847,5706,1847
+cicids2017,ftp-patator,3984,12,3984,12
+cicids2017,heartbleed,11,0,11,0
+cicids2017,infiltration,81,45,81,45
+cicids2017,infiltration - portscan,71767,0,51262,0
+cicids2017,portscan,159066,0,113620,0
+cicids2017,ssh-patator,2988,27,2988,27
+cicids2017,web attack - brute force,1365,1292,1365,1292
+cicids2017,web attack - sql injection,18,5,18,5
+cicids2017,web attack - xss,673,655,673,655
+cse_cic_ids2018,bot,34030,52,25126,40
+cse_cic_ids2018,bruteforce,94544,70589,69807,52154
+cse_cic_ids2018,ddos,305472,63,163839,37
+cse_cic_ids2018,dos,376438,1902,118457,1394
+cse_cic_ids2018,infiltration,20506,4,20000,3
+cse_cic_ids2018,web,110,42,110,42

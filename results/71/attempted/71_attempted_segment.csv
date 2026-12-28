@@ -1,0 +1,41 @@
+dataset,stream,part,family,attack_rows,attempted
+cicids2017,0,warm-up,ddos,1000,0
+cicids2017,0,windows 0-9,ddos,1000,0
+cicids2017,0,windows 10-19,portscan,1000,0
+cicids2017,0,windows 20-29,dos hulk,1000,2
+cicids2017,1,warm-up,portscan,1000,0
+cicids2017,1,windows 0-9,portscan,1000,0
+cicids2017,1,windows 10-19,ddos,1000,0
+cicids2017,1,windows 20-29,infiltration - portscan,1000,0
+cicids2017,2,warm-up,dos hulk,1000,4
+cicids2017,2,windows 0-9,dos hulk,1000,2
+cicids2017,2,windows 10-19,dos goldeneye,1000,10
+cicids2017,2,windows 20-29,dos slowloris,1000,335
+cicids2017,3,warm-up,portscan,1000,0
+cicids2017,3,windows 0-9,portscan,1000,0
+cicids2017,3,windows 10-19,dos slowhttptest,1000,672
+cicids2017,3,windows 20-29,botnet,1000,854
+cicids2017,4,warm-up,dos hulk,1000,3
+cicids2017,4,windows 0-9,dos hulk,1000,2
+cicids2017,4,windows 10-19,ftp-patator,1000,5
+cicids2017,4,windows 20-29,ssh-patator,1000,9
+cse_cic_ids2018,0,warm-up,bot,1000,1
+cse_cic_ids2018,0,windows 0-9,bot,1000,0
+cse_cic_ids2018,0,windows 10-19,ddos,1000,0
+cse_cic_ids2018,0,windows 20-29,dos,1000,15
+cse_cic_ids2018,1,warm-up,ddos,1000,0
+cse_cic_ids2018,1,windows 0-9,ddos,1000,1
+cse_cic_ids2018,1,windows 10-19,bot,1000,2
+cse_cic_ids2018,1,windows 20-29,infiltration,1000,1
+cse_cic_ids2018,2,warm-up,dos,1000,9
+cse_cic_ids2018,2,windows 0-9,dos,1000,15
+cse_cic_ids2018,2,windows 10-19,ddos,1000,1
+cse_cic_ids2018,2,windows 20-29,bot,1000,0
+cse_cic_ids2018,3,warm-up,ddos,1000,1
+cse_cic_ids2018,3,windows 0-9,ddos,1000,0
+cse_cic_ids2018,3,windows 10-19,dos,1000,7
+cse_cic_ids2018,3,windows 20-29,infiltration,1000,0
+cse_cic_ids2018,4,warm-up,dos,1000,12
+cse_cic_ids2018,4,windows 0-9,dos,1000,5
+cse_cic_ids2018,4,windows 10-19,ddos,1000,0
+cse_cic_ids2018,4,windows 20-29,infiltration,1000,0
