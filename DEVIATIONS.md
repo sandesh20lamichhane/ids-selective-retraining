@@ -60,5 +60,6 @@ The plan was followed. The full repeat of notebook 45 was exact and the stop rul
 |---|---|---|
 | Two check scripts stopped with an error of their own after their comparisons had passed (`audit/46_recheck.py`, `audit/47_recheck.py`). Both corrected | Yes | No result changed. The original output with the two failures is kept. The corrected scripts pass |
 | Because of this, no single run passed every check. The run in Colab passed 40 of 42, and the run after the correction passed 38 with 5 that could not be checked there and had passed in Colab | Yes | Stated in the report |
+| Two statements of the report corrected in the closing review: the number of ledger rows, and the unit of the tests | Yes | Wording, listed in section 8 of the report |
 | `audit/71_recheck.py` and `audit/71_report_numbers.py` were written after the run | Yes | Additional checks, all passed |
 | Small tables and the meta file of notebooks 42 and 45 added to `results/42` and `results/45` | Yes | Copies of the original files, for checks that were unavailable before |

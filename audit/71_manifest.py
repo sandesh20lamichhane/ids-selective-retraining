@@ -17,5 +17,5 @@ for meta in [ROOT / 'results/49/49_meta.json', ROOT / 'results/70/70_meta.json',
         name = name.replace('/checkpoints/', '/')  # notebook 71 writes the folder, 49 and 70 do not
         if outside.setdefault(name, h) != h: sys.exit(f'{name} has two different hashes, the second in {meta.name}')
 for name, h in sorted(outside.items()):
-    kind = 'dataset, not redistributed' if name.startswith('clean/') else 'stream indices, under review' if name.startswith('streams/') else 'private binary checkpoint' if name.endswith('.pkl') else 'outside the repository'
+    kind = 'dataset, not redistributed' if name.startswith('clean/') else 'stream indices and labels, private' if name.startswith('streams/') else 'private binary checkpoint' if name.endswith('.pkl') else 'outside the repository'
     out.writerow([name, '', h, kind])

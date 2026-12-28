@@ -63,7 +63,7 @@ Notebooks 36 to 42 were renumbered once. The old numbers are in `design/DESIGN_4
 | Files | Why | What to do |
 |---|---|---|
 | Datasets, original and cleaned | Not redistributed | Get them from the providers and run notebooks 36 to 42. The SHA-256 of the cleaned files are recorded by notebooks 45 and 71 |
-| Stream indices and labels (notebook 42) | Under review for each dataset | Notebook 42 builds them again from the cleaned files, and their hashes can be compared. Another version of pyarrow can write the same rows with another hash |
+| Row numbers and labels of the streams (notebook 42) | Withheld until the permission to redistribute them is confirmed. Row numbers alone could reveal labels, because their order follows from the published code and seeds | Notebook 42 builds them again from the cleaned files, and their hashes can be compared. Another version of pyarrow can write the same rows with another hash |
 | Binary checkpoints per stream | Kept privately by the author | The CSV files hold what the tests need. The few checks that need checkpoints are listed as unavailable |
 
 A hash shows that a file is the same. It does not replace the file.

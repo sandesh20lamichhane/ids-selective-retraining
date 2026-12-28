@@ -1,6 +1,6 @@
 # Notebook 71: final audit, results
 
-**Run by Sandesh on 2026-12-28, 16:23 to 18:12 UTC, in one session on 8 cores. Not closed yet.** Code commit 1ecf6b9, plan `design/PLAN_71.md` frozen at fe3c609. An audit of notebooks 42 to 49 and 70. It adds no experiment, dataset, detector or test, and the repeat is not new evidence: same data, same streams, same seeds. Notebook 45 stays the primary analysis with its original result files.
+**Run by Sandesh on 2026-12-28, 16:23 to 18:12 UTC, in one session on 8 cores. Reviewed and closed by Sandesh on 2026-12-28, with the two wording corrections listed in section 8.** Code commit 1ecf6b9, plan `design/PLAN_71.md` frozen at fe3c609. An audit of notebooks 42 to 49 and 70. It adds no experiment, dataset, detector or test, and the repeat is not new evidence: same data, same streams, same seeds. Notebook 45 stays the primary analysis with its original result files.
 
 ## 1. Main results
 
@@ -50,14 +50,14 @@ All 11 tables with tests, sensitivity and diagnostics are equal in every cell. T
 | Evaluation rows that repeat an earlier vector of the stream's evaluation | 11.4% | 42.9% | 3.0% | 4.9% | 45.9% | 78.4% | 0.0% | 4.1% |
 | Evaluation rows whose vector occurs in another stream | 3.7% | 27.4% | 7.0% | 14.1% | 54.8% | 71.8% | 0.0% | 4.8% |
 
-"Disjoint" therefore means disjoint rows and not disjoint content. In 5G-NIDD, CTU-13 and TON_IoT the five streams share many vectors, which is one more reason why the dataset, and not the stream, is the unit of every test.
+"Disjoint" therefore means disjoint rows and not disjoint content. In 5G-NIDD, CTU-13 and TON_IoT the five streams share many vectors, which is one more reason why the dataset, and not the stream, is the unit of the primary inference.
 
 ## 4. Recomputation of all saved results
 
 `audit/71_audit.py`, run on a fresh copy of the repository in Colab, once alone and once with the result folders on Drive:
 
 * The rechecks of notebooks 45 (34 checks), 48 (19), 49 (21) and 70 (27) passed. For 46 and 47 see section 5.
-* 70 tests in the ledger. Every p-value is one that its nonzero differences allow, and every Holm value was recomputed inside its own family. The smallest adjusted value is 0.375. No planned test is below 0.05 in its planned direction, except the descriptive relevance rows of notebook 45.
+* The ledger has 71 rows: 70 tests and one supplementary value, the harm flag of MMD with R1 in notebook 70. The unit is the dataset in 68 rows, the stream in two robustness comparisons of notebook 46 (UNSW-NB15 with TTL, CIC-IoT-2023) and the laboratory in one sensitivity analysis of notebook 45. Every p-value is one that its nonzero differences allow, and every Holm value was recomputed inside its own family. The smallest adjusted value in the planned families is 0.375. The supplementary one is 0.1875. No planned test is below 0.05 in its planned direction, except the descriptive relevance rows of notebook 45.
 * Every zero difference has a reason: 1,291 zero stream differences in 51 comparisons, most of them because no labels were bought.
 * Labels are equal in all 920 pairs that are called matched, no run buys more than 2,500 labels, and purchase window plus label delay is at most 28.
 * The notebooks agree with each other wherever the conditions are the same, for example 5,160 windows of 49 and 70 and 348 runs of 45 and 70.
@@ -94,3 +94,15 @@ The files in this folder are the original output of the notebook, including the 
 ## 7. Files
 
 `71_meta.json` (commits, hashes, versions, checks, verdict), `repeat45/` (the repeat and its comparison), `71_row_checks.csv`, `71_equal_vectors.csv`, `71_missing_summary.csv`, `71_missing_by_feature.csv.gz`, `71_future_data.csv`, `audit_with_drive_files/` and `audit_repository_only/` with their printed output, `environment_71.txt`.
+
+## 8. Closure and wording corrections
+
+Closed by Sandesh on 2026-12-28 after a separate recalculation of the exact p-value of H1 (0.71875) and a review of this report, both corrected scripts and the result tables. The check of the private files of notebook 47 was not repeated independently. No experiment and no model training is needed again. The first version of this report is commit b7d4719. **No result file and no reading changed.**
+
+| Section | Before | Now |
+|---|---|---|
+| 3 | The dataset is "the unit of every test" | The unit of the primary inference. Two rows of the ledger use streams and one uses laboratories |
+| 4 | "70 tests in the ledger" | 70 tests and one supplementary value, 71 rows |
+| 4 | "The smallest adjusted value is 0.375" | That holds for the planned families. The supplementary value is 0.1875 |
+
+**Stream files.** Sandesh decided on 2026-12-28 that row numbers, labels and binary checkpoints stay private until the permission to redistribute them is confirmed. Row numbers alone could reveal labels: the warm-up lists 10,000 benign rows before 1,000 attack rows, the order inside each window follows from a published seed, and the attack families of every stream are in `results/42/42_stream_plan.csv`.
