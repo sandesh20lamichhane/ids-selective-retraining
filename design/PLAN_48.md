@@ -195,7 +195,7 @@ is not by itself a fault of the detector. Differences between KS and MMD or C2ST
 
 One setting per detector, one window size, one attack share, sudden arrivals, testbed data replayed under control, eight datasets already examined in earlier
 notebooks. A 2,000-row reference is less sensitive than T1's 10,000. After an alarm the reference is one window, which represents benign traffic
-poorly when it varies: in the simulation, threshold exceedances in quiet windows then rose from about 18% to 53-58% for every KS and MMD version.
+poorly when it varies: in the simulation, threshold exceedances in quiet windows then rose from 17-21% to 53-63% across the KS and MMD versions.
 T1 has the same reset rule and also moves from 10,000 to 2,000 rows; this is disclosed, and T1 is not changed.
 
 ## References
