@@ -1,6 +1,9 @@
 # Notebook 49: does the retraining result depend on the classifier?
 
-**Draft for Sandesh's review, 2026-12-28, second version (section 4, check 2: allowance for tied rows). Not approved. Nothing has been built or run on real data.** The design is frozen only by Sandesh's approval, and later changes are dated revisions.
+**Final version for freezing, 2026-12-28 (third version). Not frozen yet. Nothing has been run on real data.** The design is frozen only by Sandesh's approval, and later changes are dated revisions.
+
+Changes requested by Sandesh after reading the second version (commit f28f10a), all made here: feasible ranges in the random forest check (section 4), the reading of a significant result (section 6) and the paired difference in absolute error (section 5),
+and the attainable limits of the schedule sensitivity (section 5). Everything else was approved in principle and is unchanged.
 
 **Exploratory.** Designed after notebooks 45-48 were read. Notebook 45 stays the primary analysis, with its random forest, and is not changed.
 
@@ -46,16 +49,20 @@ It can learn, and the leaf size makes little difference, so the default stays. T
 ## 4. Checks before any result is shown
 
 1. Stream hashes, code hash, plan hash and package versions are recorded; the purchase windows are read from the verified files of notebooks 45 and 48.
-2. **The random forest is replayed on every distinct schedule** with the code of notebook 49. Its false negative and false positive totals are compared with the saved ones, with one allowance fixed now.
-   The forest adds the tree probabilities in parallel, in an order that can change between runs. A row whose attack probability is within 1e-9 of 0.5 can then change class through rounding alone. For each schedule, the false negatives may therefore
-   differ by at most the number of attack rows this close to 0.5, and the false positives by at most the number of such benign rows. Without such rows the totals must be identical. Any larger difference stops the notebook.
-   Every difference is listed with its number of tied rows, also when it is allowed. The random forest results shown in 49 are always the saved ones.
+2. **The random forest is replayed on every distinct schedule** with the code of notebook 49, and its errors are compared with the saved ones.
+   * *Why they can differ.* The forest adds the tree probabilities in parallel, in an order that can change between runs. A row whose attack probability is within 1e-9 of 0.5 (borderline) can then change class through rounding alone.
+   * *Feasible range.* Smallest number of false negatives = attack rows predicted benign that are not borderline; largest = the same plus all borderline attack rows. For false positives the same with benign rows predicted as attacks. Every saved
+     total has to lie within its range. Rows that are not borderline add nothing to the width, so without borderline rows the totals must be identical.
+   * *Separately by part of the stream:* quiet windows (0-9), the two arrival windows (10 and 20) and the other drift windows. The saved records allow this for false negatives and false positives of every schedule. For the frozen run they
+     allow it window by window.
+   * A total outside its range stops the notebook. Every difference is listed with its range, also when it is allowed. The random forest results shown in 49 are always the saved ones.
+   * This is a **consistency check**. The original predictions of single rows were not saved, and totals cannot show which predictions changed.
 3. For each schedule the row numbers purchased by both classifiers are compared and must be identical.
 4. Labels are equal between each triggered run and its matched schedule. Before the first purchase, every run equals the frozen run of the same classifier.
 5. One checkpoint per stream. After a stop, the notebook continues from the last finished stream, and refuses checkpoints made with other code, another plan or another scikit-learn version. The restart test on synthetic data is repeated before release.
 
-*Why not the fixed allowance of 30 rows from notebook 46.* Identical rows change class together: in a synthetic test (`design/ties_49.py`) one tied pattern had 40 copies in 60,000 rows. So 30 can be too small, and where no row is tied it would hide a real difference. In that
-test 25 of 52 tied patterns changed class with the order of the trees, and no other row did. Purchases and training rows do not depend on predictions, so such a change stays in the window where it occurs. Gradient boosting adds its trees in a
+*Why not the fixed allowance of 30 rows from notebook 46.* Identical rows change class together: in a synthetic test (`design/ties_49.py`) one borderline pattern had 40 copies in 60,000 rows. So 30 can be too small, and where no row is borderline it would hide a real
+difference. In that test 25 of 52 borderline patterns changed class with the order of the trees, and no other row did. Purchases and training rows do not depend on predictions, so such a change stays in the window where it occurs. Gradient boosting adds its trees in a
 fixed order and gave identical probabilities with one and four threads on synthetic data.
 
 ## 5. Outcomes
@@ -66,20 +73,38 @@ Error = (10 FN + FP) / 60,000 rows, averaged over the five streams of a dataset.
   separately from significance.
 * **Planned secondary:** the same for the six configurations, Holm over six. Only `p_holm` is interpreted.
 * **Descriptive, always with labels beside the errors:** triggered against frozen and against the fixed schedule.
-* **Side by side with the random forest:** relative reduction per dataset for both classifiers and their difference, without a test. Error of both frozen models. How many of the 80 events are degraded (recall below 0.8 in at least 5 of 10 windows) for each
-  classifier and for both; 52 with the random forest.
+* **Side by side with the random forest, descriptive:** the timing advantage (matched periodic minus triggered) of both classifiers per dataset, and their paired difference, gradient boosting minus random forest, **in absolute weighted error** and for the relative
+  reduction. All eight values, median and range, for T1 and the six configurations. No test. The absolute scale matters because a relative reduction also changes with the error of the comparator.
+* Error of both frozen models. How many of the 80 events are degraded (recall below 0.8 in at least 5 of 10 windows) for each classifier and for both; 52 with the random forest.
 * Balanced accuracy, recall, false alarms per 10,000 benign rows, misses per 1,000 attacks, error after window 10, fit time.
 
-**Sensitivity, planned now because notebook 48 showed how fragile a median over eight datasets is:** every leave-one-dataset-out and leave-one-lab-out median, reported all together; and the result with the difference set to 0 in streams whose matched schedule is
-(9, 19), one window before each arrival. This concerns 4 T1 streams, and 2 to 8 streams per configuration. Setting them to 0 is a check and not a correction; notebook 70 tests the schedules themselves.
+**Sensitivity, planned now because notebook 48 showed how fragile a median over eight datasets is:** every leave-one-dataset-out and leave-one-lab-out median, reported all together.
+
+**Schedule sensitivity, descriptive only.** The result is also shown with the difference set to 0 in streams whose matched schedule is (9, 19), one window before each arrival. All 40 streams and 8 datasets stay in the denominator. No p-value is reported for it, because
+few datasets can then differ from zero. The saved schedules fix the largest possible number of nonzero datasets for any classifier:
+
+| Trigger | Streams with (9, 19) | Nonzero datasets possible, as run | With (9, 19) set to 0 | Smallest p after that, one-sided / two-sided |
+|---|---|---|---|---|
+| T1 | 4 | 7 | 5 | 0.03125 / 0.0625 |
+| KS, R0 | 4 | 7 | 5 | 0.03125 / 0.0625 |
+| KS, R1 | 3 | 7 | 5 | 0.03125 / 0.0625 |
+| MMD, R0 | 3 | 6 | 5 | 0.03125 / 0.0625 |
+| MMD, R1 | 3 | 6 | 5 | 0.03125 / 0.0625 |
+| C2ST, R0 | 2 | 4 | 4 | 0.0625 / 0.125 |
+| C2ST, R1 | 8 | 7 | 6 | 0.015625 / 0.03125 |
+
+A dataset counts as possible when the trigger and its matched schedule bought in different windows in at least one stream. For C2ST with R1 all 8 datasets have purchases, but in CSE-CIC-IDS2018 the only purchase is in window 14 and so is the matched one, so its difference is
+always zero. The floors are before Holm; for the six configurations the first Holm step multiplies them by 6. Setting differences to zero does not estimate what other schedules would have given. Notebook 70 investigates that.
 
 ## 6. Readings fixed in advance
 
 | Outcome | Reading |
 |---|---|
 | T1: p of 0.05 or more, no harm, median reduction below 10% | No evidence of a timing advantage with this second classifier either. Not equivalence, and two classifiers are not all classifiers |
-| T1: p below 0.05 | The result depends on the classifier. Both are reported, notebook 45 stays primary, and fresh data are needed for any claim of benefit |
-| A configuration of notebook 48 passes Holm | The same, as a secondary finding |
+| T1: p below 0.05 | A timing advantage was observed for gradient boosting under the tested conditions. Whether the timing advantage differs between classifiers remains unresolved without a direct paired comparison. The paired differences of section 5 are shown beside it, without a test. Notebook 45 stays primary, and a claim of benefit needs fresh data |
+| Significant with one classifier and not with the other | Not evidence of a difference between the classifiers |
+| A configuration of notebook 48 passes Holm | The same as for T1, as a secondary finding |
+| Harm: two-sided p below 0.05 and the whole interval below 0 | Triggered retraining had higher error than its matched schedule with gradient boosting, under the tested conditions |
 | Gradient boosting has lower error under every policy | A statement about the classifier and not about timing |
 | Fewer events are degraded with gradient boosting | How much the new families hurt depends on the classifier |
 | The fixed schedule lowers the error of gradient boosting in fewer than 5 of 8 datasets | This classifier gains too little from the labels for 49 to say much about timing |
