@@ -71,7 +71,7 @@ Matched periodic minus triggered, weighted error (10 FN + FP) / 60,000. Above 0,
 
 * **Gradient boosting does learn from the labels:** the fixed schedule lowers its error in all 8 datasets, so the check fixed in the plan (at least 5 of 8) is passed and 49 can speak about timing.
 * The gains over frozen come with more labels, and the fixed schedule spends far more. These rows do not show better or worse timing.
-* In UNSW-NB15 several triggered runs with gradient boosting had slightly higher error than frozen (T1 by 0.00003, C2ST with R1 by 0.0025).
+* In UNSW-NB15 several triggered runs with gradient boosting had slightly higher error than frozen (T1 by 0.00001, C2ST with R1 by 0.0025).
 
 ## 6. Readings fixed in the plan (section 6)
 
