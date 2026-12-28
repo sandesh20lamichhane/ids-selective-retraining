@@ -149,7 +149,7 @@ if len(sys.argv) > 1:
                 return super().find_class(module, name)
             raise pickle.UnpicklingError(f'{module}.{name} not allowed')
     done, bad = 0, []
-    for f in sorted(Path(sys.argv[1]).glob('*.pkl')):
+    for f in sorted(Path(sys.argv[1]).glob('*_[0-4].pkl')):  # the folder also holds small files per prevalence, *_p02.pkl and *_p10.pkl
         ds, s = f.stem.rsplit('_', 1); s = int(s)
         r = Plain(open(f, 'rb')).load(); done += 1
         kr, kc = r['ks_real'], r['ks_control']; g = W[(W.dataset == ds) & (W.stream == s)]

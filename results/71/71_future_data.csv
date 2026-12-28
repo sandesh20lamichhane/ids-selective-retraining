@@ -1,0 +1,61 @@
+dataset,stream,chosen_for,replaced_after_window,run,ok,differences,largest_difference,changed_later
+unsw_nb15_full,0,none,9,"T1: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,9,T1:frozen,True,0,,True
+unsw_nb15_full,0,none,9,T1:triggered,True,0,,True
+unsw_nb15_full,0,none,9,T1:periodic_fixed,True,0,,True
+unsw_nb15_full,0,none,9,T1:triggered_replace,True,0,,True
+unsw_nb15_full,0,none,9,T1:full_cumulative,True,0,,True
+unsw_nb15_full,0,none,9,"T2: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,9,T2:triggered,True,0,,True
+unsw_nb15_full,0,none,9,"T0: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,9,T0:triggered,True,0,,True
+unsw_nb15_full,0,none,14,"T1: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,14,T1:frozen,True,0,,True
+unsw_nb15_full,0,none,14,T1:triggered,True,0,,True
+unsw_nb15_full,0,none,14,T1:periodic_fixed,True,0,,True
+unsw_nb15_full,0,none,14,T1:triggered_replace,True,0,,True
+unsw_nb15_full,0,none,14,T1:full_cumulative,True,0,,True
+unsw_nb15_full,0,none,14,"T2: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,14,T2:triggered,True,0,,True
+unsw_nb15_full,0,none,14,"T0: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,14,T0:triggered,True,0,,True
+unsw_nb15_full,0,none,24,"T1: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,24,T1:frozen,True,0,,True
+unsw_nb15_full,0,none,24,T1:triggered,True,0,,True
+unsw_nb15_full,0,none,24,T1:periodic_fixed,True,0,,True
+unsw_nb15_full,0,none,24,T1:triggered_replace,True,0,,True
+unsw_nb15_full,0,none,24,T1:full_cumulative,True,0,,True
+unsw_nb15_full,0,none,24,"T2: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,24,T2:triggered,True,0,,True
+unsw_nb15_full,0,none,24,"T0: scores, threshold, alarms, purchases",True,0,0.0,True
+unsw_nb15_full,0,none,24,T0:triggered,True,0,,True
+cicids2017,4,purchases,9,"T1: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,9,T1:frozen,True,0,,True
+cicids2017,4,purchases,9,T1:triggered,True,0,,True
+cicids2017,4,purchases,9,T1:periodic_fixed,True,0,,True
+cicids2017,4,purchases,9,T1:triggered_replace,True,0,,True
+cicids2017,4,purchases,9,T1:full_cumulative,True,0,,True
+cicids2017,4,purchases,9,"T2: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,9,T2:triggered,True,0,,True
+cicids2017,4,purchases,9,"T0: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,9,T0:triggered,True,0,,True
+cicids2017,4,purchases,14,"T1: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,14,T1:frozen,True,0,,True
+cicids2017,4,purchases,14,T1:triggered,True,0,,True
+cicids2017,4,purchases,14,T1:periodic_fixed,True,0,,True
+cicids2017,4,purchases,14,T1:triggered_replace,True,0,,True
+cicids2017,4,purchases,14,T1:full_cumulative,True,0,,True
+cicids2017,4,purchases,14,"T2: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,14,T2:triggered,True,0,,True
+cicids2017,4,purchases,14,"T0: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,14,T0:triggered,True,0,,True
+cicids2017,4,purchases,24,"T1: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,24,T1:frozen,True,0,,True
+cicids2017,4,purchases,24,T1:triggered,True,0,,True
+cicids2017,4,purchases,24,T1:periodic_fixed,True,0,,True
+cicids2017,4,purchases,24,T1:triggered_replace,True,0,,True
+cicids2017,4,purchases,24,T1:full_cumulative,True,0,,True
+cicids2017,4,purchases,24,"T2: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,24,T2:triggered,True,0,,True
+cicids2017,4,purchases,24,"T0: scores, threshold, alarms, purchases",True,0,0.0,True
+cicids2017,4,purchases,24,T0:triggered,True,0,,True

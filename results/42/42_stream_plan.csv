@@ -1,0 +1,46 @@
+dataset,stream,seen,novel_A,novel_B,benign_rows
+unsw_nb15_full,0,fuzzers,generic,exploits,0-78503
+unsw_nb15_full,1,generic,fuzzers,dos,275681-342680
+unsw_nb15_full,2,generic,reconnaissance,analysis,535334-602333
+unsw_nb15_full,3,generic,backdoor,shellcode,829876-921290
+unsw_nb15_full,4,exploits,generic,fuzzers,1174939-1258332
+ton_iot_full,0,password,ddos,dos,0-289655
+ton_iot_full,1,ddos,password,xss,372545-548046
+ton_iot_full,2,ddos,backdoor,injection,569556-935077
+ton_iot_full,3,dos,ddos,mitm,948102-1159469
+ton_iot_full,4,ddos,dos,password,1196738-1469895
+cicids2017,0,ddos,portscan,dos hulk,0-66999
+cicids2017,1,portscan,ddos,infiltration - portscan,223683-290693
+cicids2017,2,dos hulk,dos goldeneye,dos slowloris,452276-641306
+cicids2017,3,portscan,dos slowhttptest,botnet,806287-877158
+cicids2017,4,dos hulk,ftp-patator,ssh-patator,1076949-1155563
+cse_cic_ids2018,0,bot,ddos,dos,0-66999
+cse_cic_ids2018,1,ddos,bot,infiltration,273021-347766
+cse_cic_ids2018,2,dos,ddos,bot,626482-746600
+cse_cic_ids2018,3,ddos,dos,infiltration,1009430-1076481
+cse_cic_ids2018,4,dos,ddos,infiltration,1228649-1306729
+ctu_13,0,virut,neris,rbot,0-245277
+ctu_13,1,neris,virut,murlo,249336-354505
+ctu_13,2,neris,menti,nsis.ay,356393-448497
+ctu_13,3,rbot,neris,virut,451202-528547
+ctu_13,4,neris,rbot,murlo,530449-606618
+5g_nidd,0,tcpconnectscan,httpflood,slowratedos,0-271059
+5g_nidd,1,httpflood,tcpconnectscan,synscan,297211-364217
+5g_nidd,2,httpflood,udpscan,synflood,390368-457375
+5g_nidd,3,slowratedos,httpflood,icmpflood,483526-555584
+5g_nidd,4,httpflood,slowratedos,tcpconnectscan,657853-1074562
+cic_iot_2023_flood_only,0,ddos-icmp_fragmentation,ddos-ack_fragmentation,ddos-icmp_flood,0-66999
+cic_iot_2023_flood_only,1,ddos-rstfinflood,ddos-icmp_fragmentation,ddos-pshack_flood,72014-139013
+cic_iot_2023_flood_only,2,ddos-synonymousip_flood,ddos-rstfinflood,ddos-syn_flood,144028-211027
+cic_iot_2023_flood_only,3,ddos-udp_flood,ddos-synonymousip_flood,ddos-tcp_flood,216042-283041
+cic_iot_2023_flood_only,4,dos-syn_flood,ddos-udp_flood,ddos-udp_fragmentation,288056-355055
+kitsune,0,fuzzing,active wiretap,arp mitm,0-66999
+kitsune,1,ssdp flood,fuzzing,mirai,263247-426419
+kitsune,2,active wiretap,ssdp flood,video injection,622667-785839
+kitsune,3,arp mitm,ssl renegotiation,os scan,928038-1091210
+kitsune,4,mirai,active wiretap,syn dos,1250689-1317688
+n_baiot,0,gafgyt_scan,gafgyt_combo,gafgyt_junk,0-344799
+n_baiot,1,gafgyt_udp,gafgyt_scan,gafgyt_tcp,422373-489372
+n_baiot,2,gafgyt_combo,gafgyt_udp,mirai_ack,497331-703730
+n_baiot,3,gafgyt_junk,mirai_scan,mirai_syn,711689-917563
+n_baiot,4,gafgyt_tcp,mirai_udp,mirai_udpplain,925522-1200656

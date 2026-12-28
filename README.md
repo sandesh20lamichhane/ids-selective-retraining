@@ -16,7 +16,7 @@ This repository grew out of the adaptation notebooks (16-22, 26, 27) of
 
 The main experiment (notebook 45) was pre-registered and is the primary analysis. Notebook 46 holds its robustness checks. Notebooks 47, 48, 49 and 70 are exploratory: they were designed after earlier results had been read. Notebook 71 is the final audit and adds no experiment.
 
-**Main result.** On eight datasets there was no evidence that retraining at drift alarms gives a lower cost-weighted error than retraining on a budget-matched periodic schedule (one-sided p = 0.719, median relative reduction -0.25%). This is not evidence that the two are equal. Details are in `results/45/RESULTS_45.md`.
+**Main result.** On eight datasets there was no evidence that retraining at drift alarms gives a lower cost-weighted error than retraining on a budget-matched periodic schedule (one-sided p = 0.719, median relative reduction -0.25%). This is not evidence that the two are equal. Details are in `results/45/RESULTS_45.md`. A full repeat of this experiment in notebook 71 gave exactly the same results (`results/71/RESULTS_71.md`).
 
 ## Contents
 

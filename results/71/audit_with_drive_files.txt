@@ -1,0 +1,121 @@
+
+== 1. Independent rechecks
+pass        recheck of notebook 45  [34 checks passed, 0 failed]
+FAIL        recheck of notebook 46  [24 of 24 comparisons]
+FAIL        recheck of notebook 47  [19 checks passed, 0 failed]
+pass        recheck of notebook 48  [19 checks passed, 0 failed]
+pass        recheck of notebook 49  [21 checks passed, 0 failed]
+pass        recheck of notebook 70  [27 checks passed, 0 failed]
+
+== 2. Every p-value: family, unit, attainable values, Holm
+pass        the Holm families have the sizes that were frozen  [8 families, 43 tests]
+pass        Holm values recomputed inside each family, none across notebooks  [smallest adjusted value 0.375]
+pass        every table with p-values is in the ledger  [87 values in 14 tables, 70 tests in the ledger]
+pass        smallest possible p follows from the number of nonzero values
+pass        every p is a value that its nonzero differences allow
+pass        p and the number of nonzero values follow from the saved dataset differences, ties included  [41 tests with saved differences; the others are recomputed in their recheck]
+pass        no test uses more than eight values, and none counts streams, schedules or classifiers as datasets  [two robustness rows of notebook 46 use the 5 streams of one dataset and are labelled so]
+ notebook                                               test      status  nonzero        p  p_two_sided  p_holm
+       45 S1 non-inferiority BA(triggered) - BA(full) + 0.01   secondary        8 0.996094     0.015625     1.0
+       45                               S2 fixed - triggered   secondary        8 1.000000     0.007812     1.0
+       45                     T0: dataset mean Spearman vs 0 descriptive        8 0.007812     0.007812     NaN
+       45                     T1: dataset mean Spearman vs 0 descriptive        8 0.007812     0.007812     NaN
+       45                     T2: dataset mean Spearman vs 0 descriptive        8 0.007812     0.007812     NaN
+       70                                 70B gradual MMD_R1 exploratory        6 1.000000     0.031250     1.0
+pass        no planned test is below 0.05 in its planned direction, except the descriptive relevance rows of 45  [6 rows with a one-sided or two-sided value below 0.05]
+pass        supplementary value of the harm flag (MMD with R1, gradual)  [two-sided 0.03125, supplementary Holm 0.1875]
+
+== 3. Labels, equal budgets and the purchase deadline
+pass        45, 48, 49, 70 (no delay): at most five purchases, 2,500 labels, last purchase in window 28  [2360 runs, 2783 schedules]
+pass        every comparison called matched has equal labels, and the matched schedule follows from the number of purchases  [920 pairs]
+pass        46: labels are purchases times the batch, at most 2,500, equal for the trigger and its matched schedule
+pass        46, triggered: retraining window = purchase window + label delay  [244 runs; purchases also follow from the saved alarms]
+pass        46, periodic: schedule built again from its formula, retraining window = purchase window + label delay  [244 runs]
+pass        46: purchase window + label delay is at most 28  [latest purchase window by delay: 0: 28, 1: 25, 3: 25]
+
+== 4. Zero differences in all comparisons of two policies. 1: no labels, 2: identical runs, 3: other training data and equal error, 4: cancellation
+ notebook                                               test  n  nonzero  streams  can_differ  zero_streams  reason_1  reason_2  reason_3  reason_unknown  datasets_by_cancellation
+       45                    H1 periodic(T1) - triggered(T1)  8        6       40          12            29        28         0         1               0                         0
+       45                               S2 fixed - triggered  8        8       40          40             0         0         0         0               0                         0
+       45                              S3 random - triggered  8        6       40          12            29        28         0         1               0                         0
+       45                            S4 replace - accumulate  8        4       40           8            35        28         4         3               0                         0
+       45                    S5 periodic(T2) - triggered(T2)  8        5       40          11            29        29         0         0               0                         0
+       45           Robustness: periodic(T0) - triggered(T0)  8        6       40          12            29        28         0         1               0                         0
+       45 S1 non-inferiority BA(triggered) - BA(full) + 0.01  8        8       40          40             0         0         0         0               0                         0
+       46                                          R3_delay1  8        6       40          12            29        28         0         1               0                         0
+       46                                          R4_delay3  8        6       40          12            29        28         0         1               0                         0
+       46                                       R5_labels250  8        6       40          12            29        28         0         1               0                         0
+       46                                      R6_labels1000  8        6       40          12            30        28         0         2               0                         0
+       46                                   R7 prevalence 2%  8        7       37          10            27        27         0         0               0                         0
+       46                                   R7 prevalence 5%  8        6       37          11            27        26         0         1               0                         0
+       46                                  R7 prevalence 10%  8        6       37          12            26        25         0         1               0                         0
+       46                                   R8 UNSW with TTL  1        1        5           2             3         3         0         0               0                         0
+       46                              R9 CIC-IoT-2023 flood  1        1        5           4             1         1         0         0               0                         0
+       48                                          48B KS_R0  8        6       40          12            29        28         0         1               0                         0
+       48                                          48B KS_R1  8        6       40          12            29        28         0         1               0                         0
+       48                                         48B MMD_R0  8        6       40          11            29        29         0         0               0                         0
+       48                                         48B MMD_R1  8        6       40          11            29        29         0         0               0                         0
+       48                                        48B C2ST_R0  8        4       40          10            30        30         0         0               0                         0
+       48                                        48B C2ST_R1  8        7       40          21            19        18         1         0               0                         0
+       49                                                 T1  8        7       40          12            28        28         0         0               0                         0
+       49                                              KS_R0  8        7       40          12            28        28         0         0               0                         0
+       49                                              KS_R1  8        7       40          12            28        28         0         0               0                         0
+       49                                             MMD_R0  8        6       40          11            29        29         0         0               0                         0
+       49                                             MMD_R1  8        6       40          11            29        29         0         0               0                         0
+       49                                            C2ST_R0  8        4       40          10            30        30         0         0               0                         0
+       49                                            C2ST_R1  8        7       40          21            19        18         1         0               0                         0
+       70                                             70A T1  8        7       40          12            28        28         0         0               0                         0
+       70                                          70A KS_R0  8        7       40          12            28        28         0         0               0                         0
+       70                                          70A KS_R1  8        7       40          12            28        28         0         0               0                         0
+       70                                         70A MMD_R0  8        6       40          11            29        29         0         0               0                         0
+       70                                         70A MMD_R1  8        6       40          11            29        29         0         0               0                         0
+       70                                        70A C2ST_R0  8        4       40          10            30        30         0         0               0                         0
+       70                                        70A C2ST_R1  8        8       40          22            18        18         0         0               0                         0
+       70                                     70B gradual T1  8        6       40          11            30        28         1         1               0                         0
+       70                                  70B gradual KS_R0  8        6       40          12            29        28         0         1               0                         0
+       70                                  70B gradual KS_R1  8        6       40          12            29        28         0         1               0                         0
+       70                                 70B gradual MMD_R0  8        6       40          11            29        29         0         0               0                         0
+       70                                 70B gradual MMD_R1  8        6       40          11            29        29         0         0               0                         0
+       70                                70B gradual C2ST_R0  8        4       40          10            30        30         0         0               0                         0
+       70                                70B gradual C2ST_R1  8        8       40          22            18        18         0         0               0                         0
+       70                                   70B recurring T1  8        6       40          12            29        28         0         1               0                         0
+       70                                70B recurring KS_R0  8        6       40          12            29        28         0         1               0                         0
+       70                                70B recurring KS_R1  8        6       40          12            29        28         0         1               0                         0
+       70                               70B recurring MMD_R0  8        6       40          11            29        29         0         0               0                         0
+       70                               70B recurring MMD_R1  8        6       40          11            29        29         0         0               0                         0
+       70                              70B recurring C2ST_R0  8        4       40          10            30        30         0         0               0                         0
+       70                              70B recurring C2ST_R1  8        7       40          21            20        18         1         1               0                         0
+       70                       70C newest only - everything  8        8       40          40             4         0         0         4               0                         0
+pass        every zero has a reason, the nonzero counts agree with the tests, and runs with the same data have the same error  [51 comparisons, 1291 zero stream differences, 0 datasets by cancellation]
+
+== 5. Agreement between notebooks, only where rows, classifier, preprocessing, policy, detector, reference and pattern are the same
+pass        45 and 49, random forest: frozen, T1, matched, fixed  [160 runs equal]
+pass        48 and 49, random forest: six configurations and their matched schedules  [480 runs equal]
+pass        45 and 70: every accumulating schedule of 45 that 70 ran again, S3, S5 and T0 runs included  [348 runs equal]
+pass        48 and 70: every schedule  [640 runs equal]
+pass        49 and 70: random forest counts of every window  [5160 windows]
+pass        45 and 46: 5% prevalence streams  [111 runs equal]
+pass        45 and 46: runs without a purchase under other delays and batch sizes  [384 runs equal]
+pass        47 and 70: recall of the frozen model in every window  [1200 windows]
+pass        47 and 70B: T1 scores in the quiet windows, and thresholds  [largest difference 0.0e+00]
+pass        48A and 70B: scores of the six configurations in the quiet windows, and thresholds  [largest difference C2ST_R0 0e+00, C2ST_R1 0e+00, KS_R0 0e+00, KS_R1 0e+00, MMD_R0 0e+00, MMD_R1 0e+00]
+Not compared, because the conditions differ on purpose: gradient boosting in 49; the references R0 and R1 with T1 in 48; drift windows of the gradual and recurring patterns in 70B; newest-only memory in 70C; other delays, batch sizes, prevalences and datasets in 46 after a purchase.
+
+== 6. Commits, plans and hashes
+pass        45: the released notebook pins the code that the run recorded  [plan: approved text and text at approval are equal]
+pass        45: the plan is unchanged since the approval was recorded
+pass        48: the released notebook pins the code that the run recorded, and the saved plan hash is the plan at that commit  [plan: 1 file changed, 17 insertions(+), 3 deletions(-)]
+pass        48: the plan is unchanged since the approval was recorded
+pass        49: the released notebook pins the code that the run recorded, and the saved plan hash is the plan at that commit  [plan: 1 file changed, 1 insertion(+), 1 deletion(-)]
+pass        49: the plan is unchanged since the approval was recorded
+pass        70: the released notebook pins the code that the run recorded, and the saved plan hash is the plan at that commit  [plan: 1 file changed, 1 insertion(+), 1 deletion(-)]
+pass        70: the plan is unchanged since the approval was recorded
+pass        runner.py, triggers.py, stats.py and main45.py are unchanged since notebook 45 ran
+
+== 7. Result files in the repository against their originals on Drive
+           file                      result                     detail
+45/45_tests.csv identical, columns left out lodo_medians, lolo_medians
+pass        no copy in the repository differs from its original  [identical file: 89, no original found: 7, identical, columns left out: 1]
+
+40 passed, 2 failed, 0 unavailable (not counted as passed). Tables in /content/drive/MyDrive/PhD_IDS_research/paper2_selective_retraining/results/71/audit_with_drive_files
+True

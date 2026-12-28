@@ -1,0 +1,5 @@
+test,alternative,n,m,zeros,p,p_two_sided,p_floor,median,hl,ci_low,ci_high,ci_reference_coverage,note
+H1 on unseen rows/windows,greater,8,6,2,0.71875,0.6875,0.015625,-0.0012096332785987958,-0.0016514089059232356,-0.021891894941294576,0.01236442587686798,0.9609375,"sensitivity, no claim alone"
+H1 on noonset rows/windows,greater,8,6,2,0.65625,0.84375,0.015625,-0.0007339285714285715,-0.0011008928571428571,-0.018701785714285716,0.013314285714285714,0.9609375,"sensitivity, no claim alone"
+H1 on drift rows/windows,greater,8,6,2,0.65625,0.84375,0.015625,-0.001105,-0.0016575,-0.0277325,0.01824,0.9609375,"sensitivity, no claim alone"
+H1 at lab level (5 lab means),greater,5,5,0,0.59375,1.0,0.03125,-0.007488333333333333,-0.0035433333333333332,,,,"direction check, floor 1/32"

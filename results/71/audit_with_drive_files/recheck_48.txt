@@ -1,0 +1,25 @@
+PASS 40 stream records, one code commit and one plan
+PASS full settings: 6 disjoint and 200 random calibration windows, 30 windows, 6 defined configurations in every stream
+PASS thresholds from the 206 saved calibration scores
+PASS alarms, exceedances and purchases follow the two-window rule
+PASS before the first alarm the operating score is the fixed-reference score
+PASS real and control agree in every quiet window
+PASS window score file equals the records
+PASS 560 event rows: detections, delays, degraded, oracle, threshold-free values
+PASS KS and MMD: the family-swap bound holds in every window; window status counts
+  events below the gap in all 10 windows, by configuration: {'KS_R0': 55, 'KS_R1': 56, 'MMD_R0': 58, 'MMD_R1': 58}
+PASS C2ST family part within 0.05 in every window
+PASS T1 counts of notebook 45: 15 both, 1 real only, 0 control only, 64 neither
+PASS 48A lead measure, exact p-values and Holm
+PASS threshold-free measure by dataset, mean, median
+PASS alarm and exceedance rates
+PASS errors are whole counts over 60,000 rows; 640 policy rows
+PASS triggered purchases are the alarms; the periodic schedule buys the same number of labels
+PASS notebook 45 runs unchanged
+PASS 48B lead measure, relative change, exact p-values and Holm
+PASS comparisons with frozen, the fixed schedule and T1
+19 of 19 checks passed
+
+C2ST_R1 events (real only, control only, both) by dataset: {'unsw_nb15_full': (0, 0, 2), 'ton_iot_full': (1, 1, 1), 'cicids2017': (0, 0, 7), 'cse_cic_ids2018': (1, 0, 0), 'ctu_13': (0, 0, 5), '5g_nidd': (1, 0, 3), 'kitsune': (10, 0, 0), 'n_baiot': (4, 0, 0)}
+leave one lab out, 48A: {'Ben-Gurion': 0.0, 'CIC': 0.05, 'CTU': 0.1, 'Oulu': 0.0, 'UNSW Canberra': 0.1} | 48B: {'Ben-Gurion': 0.0036, 'CIC': 0.0105, 'CTU': 0.0, 'Oulu': 0.0, 'UNSW Canberra': 0.0036}
+48B against T1: [-0.0019, 0.0696, -0.0235, 0.0167, -0.0248, 0.0844, 0.3071, 0.0366] | labels by dataset, C2ST_R1 and T1: [(100, 400), (300, 100), (1600, 1200), (100, 0), (1200, 500), (800, 100), (1000, 200), (400, 200)]

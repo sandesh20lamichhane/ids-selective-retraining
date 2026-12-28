@@ -1,0 +1,4 @@
+trigger,both,neither,real only
+T0,15,64,1
+T1,15,64,1
+T2,16,64,0

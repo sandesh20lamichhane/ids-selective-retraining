@@ -1,0 +1,35 @@
+ok    40 streams x 30 windows
+ok    no missing values
+ok    80 events, 960 replay rows, 111 prevalence rows
+ok    inactive streams = notebook 45 streams without a purchase  28
+ok    fires match notebook 45
+ok    purchases match notebook 45
+ok    categories  {'threshold': 18, 'score': 8, 'persistence': 1, 'late': 1}
+ok    control categories  late stream left out: its control fires are only in the raw checkpoint
+ok    ratios and exceedance counts  median 0.591, range 0.127 to 1.876
+ok    bound holds in every window
+ok    out of reach  53 of 56 inactive events
+      not out of reach: [['cse_cic_ids2018', 4, 'B', 4], ['kitsune', 2, 'A', 5], ['ton_iot_full', 2, 'B', 7]]
+ok    degraded events  52 of 80; inactive 32 of 56
+ok    persistence and threshold table
+ok    replay at T1's own setting = T1's fires
+      real events by dataset at 0.5: {1: {'5g_nidd': 4, 'cicids2017': 9, 'cse_cic_ids2018': 1, 'ctu_13': 6, 'kitsune': 7, 'n_baiot': 4, 'ton_iot_full': 5, 'unsw_nb15_full': 3}, 2: {'5g_nidd': 4, 'cicids2017': 8, 'cse_cic_ids2018': 1, 'ctu_13': 6, 'kitsune': 7, 'n_baiot': 4, 'ton_iot_full': 4, 'unsw_nb15_full': 3}}
+      real events by dataset at 1.0: {1: {'5g_nidd': 0, 'cicids2017': 8, 'cse_cic_ids2018': 0, 'ctu_13': 4, 'kitsune': 0, 'n_baiot': 1, 'ton_iot_full': 2, 'unsw_nb15_full': 3}, 2: {'5g_nidd': 0, 'cicids2017': 7, 'cse_cic_ids2018': 0, 'ctu_13': 3, 'kitsune': 0, 'n_baiot': 1, 'ton_iot_full': 2, 'unsw_nb15_full': 3}}
+ok    degraded episodes  41; unanswered 29, in 26 streams
+ok    degraded windows with no later purchase  413 of 530
+      inactive streams: 23 episodes in 22 of 28 streams; 323 windows
+      degraded windows before window 10: 12
+ok    prevalence changes and readings  {'score gained on the threshold': 18, 'threshold kept pace': 7}
+      always inactive, highest drift score / tau: {0.02: 0.557, 0.05: 0.559, 0.1: 0.563} streams above 1: {0.02: 1, 0.05: 1, 0.1: 1}
+      streams that bought: {0.02: 10, 0.05: 11, 0.1: 12}
+ok    5% level = the 5% window file  37 streams
+      dilution, inactive (real only, control only, both): {'max': (6, 3, 21), 'mean': (2, 3, 28), 'topk': (3, 2, 24)}
+      dilution, all: {'max': (7, 4, 37), 'mean': (4, 3, 43), 'topk': (3, 2, 40)}
+      real-only maximum events: [['unsw_nb15_full', 1, 'A'], ['unsw_nb15_full', 1, 'B'], ['cse_cic_ids2018', 0, 'B'], ['kitsune', 3, 'A'], ['kitsune', 4, 'A'], ['kitsune', 4, 'B']]
+      control-only maximum events: [['cse_cic_ids2018', 1, 'B'], ['cse_cic_ids2018', 3, 'B'], ['5g_nidd', 1, 'A']]
+ok    mean summary = the window file
+Traceback (most recent call last):
+  File "/content/ids-selective-retraining/audit/47_recheck.py", line 153, in <module>
+    ds, s = f.stem.rsplit('_', 1); s = int(s)
+                                       ~~~^^^
+ValueError: invalid literal for int() with base 10: 'p02'

@@ -1,0 +1,50 @@
+===== preregistration/PREREG_45.md: approved text d4d05f2 against the text at the approval commit d4d05f2
+no difference
+
+===== design/PLAN_48.md: approved text 4a35298 against the text at the approval commit 0f79d1e
+diff --git a/design/PLAN_48.md b/design/PLAN_48.md
+index 214f1c2..3fc94d0 100644
+--- a/design/PLAN_48.md
++++ b/design/PLAN_48.md
+@@ -3 +3,4 @@
+-**Revision 2, 2026-12-28, for Sandesh's approval.** The first draft is commit 896de97 and revision 1 is e3ac653. Sandesh kept the
++**Revision 2, approved by Sandesh on 2026-12-28 at commit 4a35298. The design is frozen.** Two reporting notes from the approval review were
++added with the approval (section 13). They change no detector, reference, threshold, test or outcome.
++
++Revision history: the first draft is commit 896de97 and revision 1 is e3ac653. Sandesh kept the
+@@ -5 +8 @@
+-real data.** The notebook was built and tested on synthetic data only. The commit that records the approval becomes the plan of record; later
++real data.** The notebook was built and tested on synthetic data only. The commit that records the approval is the plan of record; later
+@@ -179 +182,2 @@ is not by itself a fault of the detector. Differences between KS and MMD or C2ST
+-  the second, down to 1 at the last. Smallest adjusted p at each step:
++  the second, down to 1 at the last. Step-specific lower bounds before the running maximum (not final adjusted
++  p-values, see section 13):
+@@ -232,0 +237,10 @@ T1 has the same reset rule and also moves from 10,000 to 2,000 rows; this is dis
++## 13. Reporting notes added with the approval (2026-12-28)
++
++1. **Holm (section 8).** Every column of the table in section 8 is a *step-specific lower bound before the running maximum*. It is not a final adjusted p-value and may be
++   unattainable once the earlier steps are counted. Example: six raw values of 1/256 give 6/256 at every step, although the bound of the last step is 1/256. Only the final
++   adjusted p-value (`p_holm`) is interpreted. The bounds are printed in a separate table.
++2. **Threshold-free measure (sections 3 and 6).** It is exported by dataset: for each configuration all eight dataset values, their equal-weight mean, their median, the median
++   without each lab, the share of ties and the number of events behind each value. Undefined events are left out and counted.
++3. **Missing values.** A summary with nothing to summarise is reported as missing, never as 0. A test without a defined dataset is "not available" and
++   still counts among the six in Holm. In the first test runs, empty-mean warnings came from leaving out the only lab of a configuration that had been made undefined on purpose.
++
+
+===== design/PLAN_49.md: approved text a0c9ce8 against the text at the approval commit 358a0f5
+diff --git a/design/PLAN_49.md b/design/PLAN_49.md
+index d24668e..1ae8da1 100644
+--- a/design/PLAN_49.md
++++ b/design/PLAN_49.md
+@@ -3 +3 @@
+-**Final version for freezing, 2026-12-28 (third version). Not frozen yet. Nothing has been run on real data.** The design is frozen only by Sandesh's approval, and later changes are dated revisions.
++**Approved by Sandesh on 2026-12-28 at commit a0c9ce8. The design is frozen.** This edit records the approval and changes only this paragraph. Nothing had been run on real data at that time. Later changes are dated revisions.
+
+===== design/PLAN_70.md: approved text ed1e1a7 against the text at the approval commit f852add
+diff --git a/design/PLAN_70.md b/design/PLAN_70.md
+index 33ce9c2..4cf8710 100644
+--- a/design/PLAN_70.md
++++ b/design/PLAN_70.md
+@@ -3 +3 @@
+-**Revision 1, 2026-12-28, for Sandesh's final approval. Not approved. Nothing has been built or run.** It answers the review of the draft (90fa4b2); section 10 lists the changes. The design is frozen only by Sandesh's approval. Notebook 49 is closed.
++**Approved by Sandesh on 2026-12-28 at commit ed1e1a7 (revision 1). The design is frozen.** This edit records the approval and changes only this paragraph. Nothing had been built or run at that time. Later changes are dated revisions. Section 10 lists the changes since the draft (90fa4b2). Notebook 49 is closed.

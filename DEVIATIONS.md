@@ -52,6 +52,13 @@ No hypothesis, test, margin, seed, trigger or stream of notebook 45 was changed 
 | 70 | Five wording corrections, listed in section 10 of `results/70/RESULTS_70.md` | Yes | No result file and no reading changed |
 | 70 | The frozen `PLAN_70.md` (section 5) says that losing the labels of family A costs nothing in the sudden streams. Those streams cannot measure it | Yes | Corrected in the report. The plan is not edited |
 
-## 5. Notebook 71
+## 5. Notebook 71 (final audit)
 
-To be completed after the run.
+The plan was followed. The full repeat of notebook 45 was exact and the stop rule did not apply (`results/71/RESULTS_71.md`).
+
+| What | Results already read? | Effect |
+|---|---|---|
+| Two check scripts stopped with an error of their own after their comparisons had passed (`audit/46_recheck.py`, `audit/47_recheck.py`). Both corrected | Yes | No result changed. The original output with the two failures is kept. The corrected scripts pass |
+| Because of this, no single run passed every check. The run in Colab passed 40 of 42, and the run after the correction passed 38 with 5 that could not be checked there and had passed in Colab | Yes | Stated in the report |
+| `audit/71_recheck.py` and `audit/71_report_numbers.py` were written after the run | Yes | Additional checks, all passed |
+| Small tables and the meta file of notebooks 42 and 45 added to `results/42` and `results/45` | Yes | Copies of the original files, for checks that were unavailable before |

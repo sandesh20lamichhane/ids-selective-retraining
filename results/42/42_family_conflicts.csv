@@ -1,0 +1,127 @@
+dataset,family,rows,distinct_vectors,conflict_with_benign,shared_with_other_family
+unsw_nb15_full,reconnaissance,13987,9753,0.0005,0.1587
+unsw_nb15_full,exploits,26293,17116,0.0012,0.3704
+unsw_nb15_full,dos,16353,5115,0.0018,0.7729
+unsw_nb15_full,generic,127250,16140,0.0001,0.0095
+unsw_nb15_full,shellcode,1511,1458,0.0033,0.0066
+unsw_nb15_full,fuzzers,20000,17272,0.0295,0.116
+unsw_nb15_full,worms,174,171,0.0,0.0575
+unsw_nb15_full,backdoor,2329,1589,0.0021,0.851
+unsw_nb15_full,analysis,2677,1650,0.0004,0.7815
+ton_iot_full,scanning,295506,33585,0.3617,0.456
+ton_iot_full,dos,147753,7843,0.0,0.9318
+ton_iot_full,injection,73876,73278,0.0024,0.0196
+ton_iot_full,ddos,258568,165610,0.0466,0.1402
+ton_iot_full,password,110814,83096,0.1064,0.1187
+ton_iot_full,xss,110814,94412,0.0081,0.0423
+ton_iot_full,ransomware,36938,264,0.8813,0.7149
+ton_iot_full,backdoor,73876,3521,0.005,0.9763
+ton_iot_full,mitm,1052,1039,0.0048,0.0067
+cicids2017,ftp-patator,3984,3984,0.0,0.0
+cicids2017,ssh-patator,2988,2988,0.0,0.0
+cicids2017,dos slowloris,5706,5703,0.0,0.0
+cicids2017,dos slowhttptest,5108,5108,0.0,0.0
+cicids2017,dos hulk,113607,113607,0.0,0.0
+cicids2017,dos goldeneye,7647,7647,0.0,0.0
+cicids2017,heartbleed,11,11,0.0,0.0
+cicids2017,web attack - brute force,1365,1365,0.0,0.0
+cicids2017,infiltration,81,81,0.0,0.1852
+cicids2017,infiltration - portscan,51262,4957,0.0003,0.206
+cicids2017,web attack - xss,673,673,0.0,0.0
+cicids2017,web attack - sql injection,18,18,0.0,0.0
+cicids2017,botnet,4803,1934,0.0,0.0208
+cicids2017,portscan,113620,1305,0.0093,0.4565
+cicids2017,ddos,67960,67960,0.0,0.0
+cse_cic_ids2018,bruteforce,69807,17701,0.3374,0.0
+cse_cic_ids2018,dos,118457,118456,0.0,0.0
+cse_cic_ids2018,ddos,163839,163839,0.0,0.0
+cse_cic_ids2018,web,110,110,0.0,0.0
+cse_cic_ids2018,infiltration,20000,3628,0.0018,0.0
+cse_cic_ids2018,bot,25126,25124,0.0,0.0
+hikari_2021,bruteforce-xml,5145,5145,1.0,0.0
+hikari_2021,bruteforce,5884,5884,0.9524,0.0
+hikari_2021,probing,23388,23388,1.0,0.0
+hikari_2021,xmrigcc cryptominer,3279,3111,0.0622,0.0
+cidds_001,portScan,20000,173,0.383,0.9514
+cidds_001,dos,141861,383,0.0002,0.0001
+cidds_001,pingScan,6090,457,0.0442,0.7576
+cidds_001,bruteForce,4992,516,0.7238,0.5907
+ctu_13,neris,246889,190346,0.0129,0.188
+ctu_13,rbot,143918,24601,0.0,0.1101
+ctu_13,nsis.ay,2168,1995,0.0134,0.0789
+ctu_13,virut,40904,21036,0.0016,0.1642
+ctu_13,menti,4630,2666,0.0002,0.5816
+ctu_13,sogou,63,63,0.0159,0.0476
+ctu_13,murlo,6127,1395,0.0002,0.7681
+litnet_2020,tcp_w32_w,20000,94,0.9998,0.999
+litnet_2020,udp_0,477,266,0.3606,0.0
+litnet_2020,http_f,20000,2474,0.8293,0.4607
+litnet_2020,icmp_smf,20000,5843,0.0092,0.002
+litnet_2020,icmp_f,11628,1232,0.7212,0.0028
+litnet_2020,tcp_land,20000,148,0.9993,0.996
+litnet_2020,udp_reaper_w,1176,31,0.9898,0.0026
+litnet_2020,tcp_red_w,396214,13428,0.9437,0.0029
+litnet_2020,tcp_udp_win_p,6232,51,0.9909,0.0
+litnet_2020,smtp_b,747,593,0.2249,0.0843
+litnet_2020,tcp_syn_f,498546,148,0.9984,0.9857
+litnet_2020,udp_f,29528,749,0.9776,0.0
+5g_nidd,synscan,20043,124,0.0,0.0004
+5g_nidd,tcpconnectscan,20052,209,0.0,0.0003
+5g_nidd,udpscan,15906,329,0.0,0.0005
+5g_nidd,icmpflood,1155,619,0.0,0.0
+5g_nidd,udpflood,457340,76179,0.7672,0.0
+5g_nidd,synflood,9721,8349,0.0,0.0
+5g_nidd,httpflood,140812,131183,0.0,0.0001
+5g_nidd,slowratedos,73124,72945,0.0,0.0002
+cic_iot_2023_flood_only,ddos-ack_fragmentation,50820,50780,0.0,0.0
+cic_iot_2023_flood_only,ddos-http_flood,20000,20000,0.0,0.0002
+cic_iot_2023_flood_only,ddos-icmp_flood,50820,37060,0.0,0.0
+cic_iot_2023_flood_only,ddos-icmp_fragmentation,50820,50782,0.0,0.0
+cic_iot_2023_flood_only,ddos-pshack_flood,50820,37772,0.0,0.0
+cic_iot_2023_flood_only,ddos-rstfinflood,50820,36517,0.0,0.0
+cic_iot_2023_flood_only,ddos-syn_flood,50820,33779,0.0,0.5029
+cic_iot_2023_flood_only,ddos-slowloris,20000,20000,0.0,0.0
+cic_iot_2023_flood_only,ddos-synonymousip_flood,50820,36348,0.0,0.4163
+cic_iot_2023_flood_only,ddos-tcp_flood,50820,34710,0.0,0.3879
+cic_iot_2023_flood_only,ddos-udp_flood,50820,33173,0.0,0.2708
+cic_iot_2023_flood_only,ddos-udp_fragmentation,50820,50758,0.0,0.0
+cic_iot_2023_flood_only,dos-http_flood,24346,24284,0.0,0.0002
+cic_iot_2023_flood_only,dos-syn_flood,50820,39622,0.0,0.3737
+cic_iot_2023_flood_only,dos-tcp_flood,50820,35356,0.0,0.4069
+cic_iot_2023_flood_only,dos-udp_flood,50820,43261,0.0,0.1896
+cic_iot_2023_flood_only,mirai-greeth_flood,50820,50465,0.0,0.0
+cic_iot_2023_flood_only,mirai-greip_flood,50820,50605,0.0,0.0
+cic_iot_2023_flood_only,mirai-udpplain,50820,50037,0.0,0.0
+edge_iiotset,mitm,1214,116,0.6763,0.6763
+edge_iiotset,uploading,25437,29,0.7153,0.8927
+edge_iiotset,ransomware,10925,32,0.9472,0.9999
+edge_iiotset,sql_injection,34609,178,0.8288,0.8287
+edge_iiotset,ddos_http,33735,180,0.9832,0.6957
+edge_iiotset,ddos_tcp,33837,3,0.0,0.4181
+edge_iiotset,password,33899,17,0.8234,0.8664
+edge_iiotset,port_scanning,20000,5,0.5571,1.0
+edge_iiotset,vulnerability_scanner,33870,995,0.1523,0.1591
+edge_iiotset,backdoor,20000,137,0.95,0.9348
+edge_iiotset,xss,15915,47,0.8413,0.8406
+edge_iiotset,fingerprinting,1001,5,0.8651,1.0
+edge_iiotset,ddos_udp,82170,1,1.0,1.0
+edge_iiotset,ddos_icmp,78701,2,1.0,1.0
+kitsune,active wiretap,96173,96173,0.0,0.0
+kitsune,arp mitm,96173,96173,0.0,0.0
+kitsune,fuzzing,96173,96173,0.0,0.0
+kitsune,mirai,96173,96173,0.0,0.0
+kitsune,os scan,42124,42123,0.0,0.0
+kitsune,ssdp flood,96173,96173,0.0,0.0
+kitsune,ssl renegotiation,59404,59404,0.0,0.0
+kitsune,syn dos,7038,7038,0.0,0.0
+kitsune,video injection,65718,65718,0.0,0.0
+n_baiot,mirai_ack,97405,87557,0.0,0.0
+n_baiot,mirai_scan,97405,82261,0.0,0.0
+n_baiot,mirai_syn,97405,88491,0.0,0.0
+n_baiot,mirai_udp,97405,91834,0.0,0.0
+n_baiot,mirai_udpplain,97405,85499,0.0,0.0
+n_baiot,gafgyt_combo,125235,54521,0.0,0.0
+n_baiot,gafgyt_junk,125235,30575,0.0,0.0
+n_baiot,gafgyt_scan,125235,30148,0.0,0.0
+n_baiot,gafgyt_tcp,125235,77,0.0,0.0225
+n_baiot,gafgyt_udp,125235,81,0.0,0.9989

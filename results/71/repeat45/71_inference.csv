@@ -1,0 +1,8 @@
+test,p_saved,p_repeat,p_two_sided_saved,p_two_sided_repeat,holm_saved,holm_repeat,median_saved,median_repeat,same_p,same_conclusion,changed
+H1 periodic(T1) - triggered(T1),0.71875,0.71875,0.6875,0.6875,,,-0.0007366666666666,-0.0007366666666666667,True,True,
+S1 non-inferiority BA(triggered) - BA(full) + 0.01,0.99609375,0.99609375,0.015625,0.015625,1.0,1.0,-0.1528517543859649,-0.15285175438596496,True,True,
+S2 fixed - triggered,1.0,1.0,0.0078125,0.0078125,1.0,1.0,-0.1431366666666666,-0.14313666666666666,True,True,
+S3 random - triggered,0.5,0.5,1.0,1.0,1.0,1.0,-1.8333333333333333e-05,-1.8333333333333333e-05,True,True,
+S4 replace - accumulate,0.625,0.625,0.625,0.625,1.0,1.0,0.0,0.0,True,True,
+S5 periodic(T2) - triggered(T2),0.6875,0.6875,0.8125,0.8125,1.0,1.0,0.0,0.0,True,True,
+Robustness: periodic(T0) - triggered(T0),0.84375,0.84375,0.4375,0.4375,,,-0.0007366666666666,-0.0007366666666666667,True,True,

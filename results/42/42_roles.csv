@@ -1,0 +1,14 @@
+dataset,lab,design_role,eligible_families,excluded_families,remaining_attack_conflict,passes_rule,final_role
+unsw_nb15_full,UNSW Canberra,primary,8,,0.0032,True,primary
+ton_iot_full,UNSW Canberra,primary,7,scanning|ransomware,0.0326,True,primary
+cicids2017,CIC,primary,11,,0.0028,True,primary
+cse_cic_ids2018,CIC,primary,4,bruteforce,0.0001,True,primary
+hikari_2021,HIKARI,primary,1,bruteforce-xml|bruteforce|probing,0.0622,False,robustness (failed conflict rule)
+cidds_001,Coburg,primary,2,portScan|bruteForce,0.002,False,robustness (failed conflict rule)
+ctu_13,CTU,primary,6,,0.0074,True,primary
+litnet_2020,Kaunas,primary,1,tcp_w32_w|http_f|icmp_f|tcp_land|udp_reaper_w|tcp_red_w|tcp_udp_win_p|tcp_syn_f|udp_f,0.0092,False,robustness (failed conflict rule)
+5g_nidd,Oulu,primary,7,udpflood,0.0,True,primary
+cic_iot_2023_flood_only,CIC,robustness,19,,0.0,True,robustness
+edge_iiotset,Edge (Ferrag),robustness,2,mitm|uploading|ransomware|sql_injection|ddos_http|password|port_scanning|backdoor|xss|fingerprinting|ddos_udp|ddos_icmp,0.0762,False,robustness
+kitsune,Ben-Gurion,candidate (nb41),9,,0.0,True,primary
+n_baiot,Ben-Gurion,candidate (nb41),10,,0.0,True,primary

@@ -1,0 +1,29 @@
+ok   every window has 2,000 rows, 5% attacks and is stored once
+ok   30 windows per run
+ok   no purchase after window 28 and at most 5 purchases
+ok   all planned schedules are present in all 40 streams
+ok   frozen runs: false alarms equal in all patterns; misses follow the moved rows
+ok   every run equals frozen up to its first purchase
+ok   500 rows in every purchase
+ok   a schedule buys the same number of attack rows in every pattern
+ok   arriving family and its purchased rows
+ok   sudden and recurring purchases hold only the family of their window
+ok   alarms and purchases follow from the saved scores
+ok   70A: T1 against the offset mean
+ok   70A: six configurations, Holm over six
+ok   70B: T1, two patterns
+ok   70B: six configurations, gradual
+ok   70B: six configurations, recurring
+ok   70B: families of 2, 6 and 6 tests
+ok   70A: comparison with the random schedules and its sampling error
+ok   70A: named schedules, offset means, ranks, best and worst
+ok   70A: schedules with 2,500 labels
+ok   70A: label budget curve
+ok   70A: single purchases
+ok   70B: alarms per event under both rules
+ok   70C: sudden streams, two-sided test
+ok   70C: both arms equal up to window 10
+ok   70C: recall and error by period
+ok   metadata: plan and code commits
+
+27 of 27 checks passed

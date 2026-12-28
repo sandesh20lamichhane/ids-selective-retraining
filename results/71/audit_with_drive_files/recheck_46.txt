@@ -1,0 +1,18 @@
+R1 cost ratio 1:1                n8 m6 p=0.718750 p2=0.687500 medrel=-0.0007 tests match True exact diffs match True
+R2 cost ratio 100:1              n8 m6 p=0.656250 p2=0.843750 medrel=-0.0036 tests match True exact diffs match True
+R3_delay1                        n8 m6 p=0.578125 p2=1.000000 medrel=-0.0026 tests match True exact diffs match True
+R4_delay3                        n8 m6 p=0.500000 p2=1.000000 medrel=-0.0027 tests match True exact diffs match True
+R5_labels250                     n8 m6 p=0.718750 p2=0.687500 medrel=+0.0000 tests match True exact diffs match True
+R6_labels1000                    n8 m6 p=0.656250 p2=0.843750 medrel=-0.0017 tests match True exact diffs match True
+R7 prevalence 2%                 n8 m7 p=0.710938 p2=0.687500 medrel=-0.0009 tests match True exact diffs match True
+R7 prevalence 5%                 n8 m6 p=0.718750 p2=0.687500 medrel=-0.0031 tests match True exact diffs match True
+R7 prevalence 10%                n8 m6 p=0.578125 p2=1.000000 medrel=+0.0000 tests match True exact diffs match True
+R8 UNSW with TTL (8 datasets)    n8 m6 p=0.656250 p2=0.843750 medrel=-0.0025 tests match True exact diffs match True
+R8 UNSW with TTL, streams        n5 m2 p=1.000000 p2=0.500000 medrel=+0.0000 tests match True exact diffs match True
+R9 CIC-IoT-2023 flood, streams   n5 m4 p=0.687500 p2=0.875000 medrel=-0.2030 tests match True exact diffs match True
+R7 5% = nb45 111 0.0
+Traceback (most recent call last):
+  File "/content/ids-selective-retraining/audit/46_recheck.py", line 47, in <module>
+    a=O[(O.analysis==n)&(O.policy=='T1:frozen')].merge(q,on=['dataset','stream','policy']); print(n,'frozen max |diff| rows vs nb45',((a.all_cost_x-a.all_cost_y).abs()*60000).max().round(6))
+                                                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'float' object has no attribute 'round'

@@ -1,0 +1,23 @@
+ok   172 schedules for each classifier in 40 streams, 30 windows each
+ok   every window: 100 attacks and 1,900 benign rows; 500 labels exactly in the purchase windows
+ok   counts inside their feasible ranges
+ok   schedules with the same purchases so far have the same counts
+     borderline rows over all distinct model and window pairs: {'gradient boosting': 0, 'random forest': 5258}
+ok   purchase windows equal those derived from the alarms of notebooks 45 and 48
+ok   labels equal between every trigger and its matched schedule
+ok   random forest replay equals the committed results of notebooks 45 and 48 (misses, false alarms, drift error)
+ok   no difference listed in the notebook
+ok   policy table equals the window counts, both classifiers
+ok   T1: differences, exact p-values, interval, median, benchmark, harm
+ok   six configurations: the same
+ok   T1 one-sided p equals scipy
+ok   Holm over the six
+ok   both classifiers side by side, absolute and relative, with the paired difference
+ok   random forest rows equal H1 of notebook 45 and the tests of 48B
+ok   all leave-one-dataset-out and leave-one-lab-out medians
+ok   schedule sensitivity and attainable limits
+ok   attainable limits equal the table of PLAN_49
+ok   against frozen and the fixed schedule, with labels
+ok   degraded events: 52 random forest, 53 gradient boosting, 49 both
+ok   metadata: plan hash, frozen settings, 80 input records, readings
+all checks passed

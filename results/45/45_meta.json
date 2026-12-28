@@ -1,0 +1,253 @@
+{
+ "code_commit": "bd38e6d18089a5778fe470d83dd2418744413220",
+ "prereg_commit": "d4d05f2d37a949fb6007e3377489e407a69835e6",
+ "clean_sha256": {
+  "unsw_nb15_full": "1336d9ec1ff7ac2af9e79c11bee3ed2ea5e0a0667df194497cf0269684ddf8cc",
+  "ton_iot_full": "a5b70ede815b1611fec04ebc6dfea43ef4f158f9ccaebcfb4d71e74e71698d19",
+  "cicids2017": "8b0d3c78070346c9e6bce37b81078947b3f5bfbce8089c41d32c1869beef0e6e",
+  "cse_cic_ids2018": "c0dfb8325d69a4a87f99cb5625c129b7e46001b84977afcf96869b4939cb3a7d",
+  "ctu_13": "878359aef2114d722f613fc6908096f1b8f083c16bf87a87e56c088d47025037",
+  "5g_nidd": "8ecc24aeeb17ff40473782f9412550fb047b550144cd4c400972e44adfa768b0",
+  "kitsune": "ec369e895813d30ff04768ace553255e96b67b03bf85e52bf02272cea4399a9d",
+  "n_baiot": "d6aec468b6336f487be801bca4cc58b086bbcfed43d0b16ac94d09bfd6582842"
+ },
+ "stream_sha256_prefix": {
+  "unsw_nb15_full": "6c3d5b30149a85c4",
+  "ton_iot_full": "5fc6d2c91e17a3d7",
+  "cicids2017": "63020a850361f64f",
+  "cse_cic_ids2018": "e1a36fd6783a0d6b",
+  "ctu_13": "f1a75d55e0bcfd5b",
+  "5g_nidd": "0cd66fa5933b74c3",
+  "kitsune": "58e41e4b634dcde7",
+  "n_baiot": "59b71a801e514660"
+ },
+ "seed_base": 4500,
+ "info": {
+  "unsw_nb15_full": {
+   "lab": "UNSW Canberra",
+   "features": 90,
+   "control_skipped": {},
+   "seen_family": {
+    "0": "fuzzers",
+    "1": "generic",
+    "2": "generic",
+    "3": "generic",
+    "4": "exploits"
+   },
+   "nan_cells_stream_rows": 0
+  },
+  "ton_iot_full": {
+   "lab": "UNSW Canberra",
+   "features": 124,
+   "control_skipped": {},
+   "seen_family": {
+    "0": "password",
+    "1": "ddos",
+    "2": "ddos",
+    "3": "dos",
+    "4": "ddos"
+   },
+   "nan_cells_stream_rows": 0
+  },
+  "cicids2017": {
+   "lab": "CIC",
+   "features": 82,
+   "control_skipped": {},
+   "seen_family": {
+    "0": "ddos",
+    "1": "portscan",
+    "2": "dos hulk",
+    "3": "portscan",
+    "4": "dos hulk"
+   },
+   "nan_cells_stream_rows": 0
+  },
+  "cse_cic_ids2018": {
+   "lab": "CIC",
+   "features": 81,
+   "control_skipped": {},
+   "seen_family": {
+    "0": "bot",
+    "1": "ddos",
+    "2": "dos",
+    "3": "ddos",
+    "4": "dos"
+   },
+   "nan_cells_stream_rows": 0
+  },
+  "ctu_13": {
+   "lab": "CTU",
+   "features": 19,
+   "control_skipped": {},
+   "seen_family": {
+    "0": "virut",
+    "1": "neris",
+    "2": "neris",
+    "3": "rbot",
+    "4": "neris"
+   },
+   "nan_cells_stream_rows": 0
+  },
+  "5g_nidd": {
+   "lab": "Oulu",
+   "features": 145,
+   "control_skipped": {},
+   "seen_family": {
+    "0": "tcpconnectscan",
+    "1": "httpflood",
+    "2": "httpflood",
+    "3": "slowratedos",
+    "4": "httpflood"
+   },
+   "nan_cells_stream_rows": 0
+  },
+  "kitsune": {
+   "lab": "Ben-Gurion",
+   "features": 115,
+   "control_skipped": {},
+   "seen_family": {
+    "0": "fuzzing",
+    "1": "ssdp flood",
+    "2": "active wiretap",
+    "3": "arp mitm",
+    "4": "mirai"
+   },
+   "nan_cells_stream_rows": 0
+  },
+  "n_baiot": {
+   "lab": "Ben-Gurion",
+   "features": 115,
+   "control_skipped": {},
+   "seen_family": {
+    "0": "gafgyt_scan",
+    "1": "gafgyt_udp",
+    "2": "gafgyt_combo",
+    "3": "gafgyt_junk",
+    "4": "gafgyt_tcp"
+   },
+   "nan_cells_stream_rows": 0
+  }
+ },
+ "seconds_per_stream": {
+  "unsw_nb15_full": [
+   71.4,
+   70.6,
+   71.4,
+   72.1,
+   71.8
+  ],
+  "ton_iot_full": [
+   70.5,
+   84.4,
+   83.2,
+   77.5,
+   73.4
+  ],
+  "cicids2017": [
+   93.8,
+   131.8,
+   154.0,
+   150.5,
+   133.3
+  ],
+  "cse_cic_ids2018": [
+   111.2,
+   107.9,
+   103.7,
+   108.2,
+   111.0
+  ],
+  "ctu_13": [
+   59.4,
+   46.4,
+   44.6,
+   49.0,
+   55.4
+  ],
+  "5g_nidd": [
+   80.9,
+   73.3,
+   74.6,
+   74.1,
+   76.1
+  ],
+  "kitsune": [
+   163.1,
+   159.6,
+   118.3,
+   221.7,
+   169.9
+  ],
+  "n_baiot": [
+   104.6,
+   154.3,
+   142.1,
+   121.8,
+   148.0
+  ]
+ },
+ "unseen_share": {
+  "unsw_nb15_full": [
+   0.9981,
+   0.9974,
+   0.9961,
+   0.9465,
+   0.9736
+  ],
+  "ton_iot_full": [
+   0.609,
+   0.9803,
+   0.8239,
+   0.7429,
+   0.7377
+  ],
+  "cicids2017": [
+   0.9911,
+   0.973,
+   0.9921,
+   0.9746,
+   0.9905
+  ],
+  "cse_cic_ids2018": [
+   0.9782,
+   0.9781,
+   0.9795,
+   0.9787,
+   0.9795
+  ],
+  "ctu_13": [
+   0.7371,
+   0.4382,
+   0.3317,
+   0.8265,
+   0.8003
+  ],
+  "5g_nidd": [
+   0.7637,
+   0.5522,
+   0.4572,
+   0.5995,
+   0.3391
+  ],
+  "kitsune": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "n_baiot": [
+   0.9306,
+   0.983,
+   0.974,
+   0.9995,
+   0.9833
+  ]
+ },
+ "h1": {
+  "p": 0.71875,
+  "supported": false,
+  "harm": false,
+  "practical_threshold_met": false
+ }
+}

@@ -44,7 +44,7 @@ c=counts(O[O.analysis=='R9 CIC-IoT-2023 flood'],.05);check('R9 CIC-IoT-2023 floo
 a=O[O.analysis=='R7 prevalence 5%'].merge(q,on=['dataset','stream','policy']);print('R7 5% = nb45', len(a),(a.all_cost_x-a.all_cost_y).abs().max())
 # frozen unchanged by delay / labels
 for n in ['R3_delay1','R4_delay3','R5_labels250','R6_labels1000']:
-    a=O[(O.analysis==n)&(O.policy=='T1:frozen')].merge(q,on=['dataset','stream','policy']); print(n,'frozen max |diff| rows vs nb45',((a.all_cost_x-a.all_cost_y).abs()*60000).max().round(6))
+    a=O[(O.analysis==n)&(O.policy=='T1:frozen')].merge(q,on=['dataset','stream','policy']); print(n,'frozen max |diff| rows vs nb45',round(float(((a.all_cost_x-a.all_cost_y).abs()*60000).max()),6))
 t=O[O.policy=='T1:triggered']
 q['analysis']='nb45'
 print(pd.concat([t,q[q.policy=='T1:triggered']]).groupby('analysis').agg(streams=('labels','size'),bought=('labels',lambda x:(x>0).sum()),labels=('labels','mean'),purch=('retrains','sum'),quiet=('quiet_false_fires','sum'),ba=('all_bal_acc','mean')).round(3).to_string())

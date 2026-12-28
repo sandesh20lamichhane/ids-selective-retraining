@@ -1,0 +1,42 @@
+{
+ "notebook": "42_design_checks",
+ "generated": "2026-12-27 05:23:53",
+ "primary": [
+  "unsw_nb15_full",
+  "ton_iot_full",
+  "cicids2017",
+  "cse_cic_ids2018",
+  "ctu_13",
+  "5g_nidd",
+  "kitsune",
+  "n_baiot"
+ ],
+ "n_primary": 8,
+ "n_labs": 5,
+ "rule": {
+  "family_conflict_max": 0.2,
+  "dataset_conflict_max": 0.05,
+  "min_families": 3
+ },
+ "stream": {
+  "window": 2000,
+  "prevalence": 0.05,
+  "quiet": 10,
+  "drift": 20,
+  "warm_benign": 10000,
+  "warm_seen": 1000,
+  "streams": 5,
+  "calibration_benign": 12000
+ },
+ "files": {
+  "5g_nidd.parquet": "0cd66fa5933b74c3",
+  "cic_iot_2023_flood_only.parquet": "2286726fadc4ac85",
+  "cicids2017.parquet": "63020a850361f64f",
+  "cse_cic_ids2018.parquet": "e1a36fd6783a0d6b",
+  "ctu_13.parquet": "f1a75d55e0bcfd5b",
+  "kitsune.parquet": "58e41e4b634dcde7",
+  "n_baiot.parquet": "59b71a801e514660",
+  "ton_iot_full.parquet": "5fc6d2c91e17a3d7",
+  "unsw_nb15_full.parquet": "6c3d5b30149a85c4"
+ }
+}

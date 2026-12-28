@@ -1,0 +1,218 @@
+{
+ "code_commit": "1ecf6b941d835810b8989265cd056a9dd875d9b2",
+ "plan_commit": "fe3c6096b9b9d5827a2b973e7c0eb786e708e11e",
+ "plan": "design/PLAN_71.md",
+ "plan_sha256": "933b460baeaa5ce5ba059d63468a1e400a546da7779304652cfc4b6b1a493d62",
+ "prereg_commit": "d4d05f2d37a949fb6007e3377489e407a69835e6",
+ "nb45_code": "bd38e6d18089a5778fe470d83dd2418744413220",
+ "frozen_files": {
+  "src/paper2/runner.py": "a723ce7df058dd311b8d0d0d1bd3c1d4afd65a43326603ca67a33970adf12a90",
+  "src/paper2/triggers.py": "8ff2bdc3f97e563ae6c9f46f96469fe8eec57e91a90270891589265749c22404",
+  "src/paper2/stats.py": "3af7f0b476e07708d800eec9ecba0798deb1fe0d5cda304f38f23c0105e9156e",
+  "src/paper2/main45.py": "7e437e7e03127fd98cbaaad46794c23a1d9ee0dfc2c6c77f46cb7d777731fa99"
+ },
+ "seeds": {
+  "base": 4500,
+  "rule": "base + 10 * dataset number + stream"
+ },
+ "random_forest": {
+  "n_estimators": 100,
+  "max_depth": 12,
+  "random_state": 42,
+  "n_jobs": -1
+ },
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scipy": "1.16.3",
+  "scikit_learn": "1.6.1",
+  "joblib": "1.6.0",
+  "system": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cores": 8
+ },
+ "input_sha256": {
+  "clean/unsw_nb15_full.parquet": "1336d9ec1ff7ac2af9e79c11bee3ed2ea5e0a0667df194497cf0269684ddf8cc",
+  "streams/unsw_nb15_full.parquet": "6c3d5b30149a85c434e4eb9c06741d045304bbe629fdab54498e4a058b4b098b",
+  "45/checkpoints/unsw_nb15_full_0.pkl": "27ee8f1d1e8fb31ce11bfccfc2e277c47710577c61ea5928e6f55b27cf83354d",
+  "45/checkpoints/unsw_nb15_full_1.pkl": "b7aa82441d5e01b2c3f7ec43074ce851a9c7646631477ccdd9c4775984751102",
+  "45/checkpoints/unsw_nb15_full_2.pkl": "34b61e13cf5ad8bc63e5d20352cb34f5272b60a9b808b3205f9ad468420d75d8",
+  "45/checkpoints/unsw_nb15_full_3.pkl": "8be18611e941dd7e8b725514b9cd0f43378c6875da89afdd1c037eaa21e84b01",
+  "45/checkpoints/unsw_nb15_full_4.pkl": "64c185a6acea8b9bbfe8fd255e74a6b6f7a8ed502e3caf3454e2af9f61bd8255",
+  "clean/ton_iot_full.parquet": "a5b70ede815b1611fec04ebc6dfea43ef4f158f9ccaebcfb4d71e74e71698d19",
+  "streams/ton_iot_full.parquet": "5fc6d2c91e17a3d700f1844b993f98d8c1e8274ac9aab60c6fdf54ca5a071831",
+  "45/checkpoints/ton_iot_full_0.pkl": "85a702c9f8ee68f04131252b7fb46d4434c65fff717876d1f68845be07125de8",
+  "45/checkpoints/ton_iot_full_1.pkl": "3bf362d94b457cdd8afa4f565bae1854120f917c733690fab63dc0a518f08bd9",
+  "45/checkpoints/ton_iot_full_2.pkl": "b7eebfae3454992aca89c09005d629e2e5b85cfa65b9945b32a9ef876adddda5",
+  "45/checkpoints/ton_iot_full_3.pkl": "1126e8a9071ff526d47935645b367f1e2e106b23cb737d2c0a9526da6fa16046",
+  "45/checkpoints/ton_iot_full_4.pkl": "6801f4cb41e4b601e90c4fe9b6aa5a321e094e54465a91302cc7dbbaefa79fe8",
+  "clean/cicids2017.parquet": "8b0d3c78070346c9e6bce37b81078947b3f5bfbce8089c41d32c1869beef0e6e",
+  "streams/cicids2017.parquet": "63020a850361f64f4e1b60632bce55d5c217f134c78b3ee924bec256609c704b",
+  "45/checkpoints/cicids2017_0.pkl": "54d16180d8180bfc718e7ac6e5da24686788806e123cd2f4c906666e7a912502",
+  "45/checkpoints/cicids2017_1.pkl": "0e93439981b657b4e1e1e9e5616db0c8b9fe8cc62e41a785238142bb78b6e7b7",
+  "45/checkpoints/cicids2017_2.pkl": "0c0a3fb2fb5636e0be441a4e398af9bee2a5a8c740f6f04502b98e54577528e5",
+  "45/checkpoints/cicids2017_3.pkl": "ac085261c6d267bce0ce24c2069d787d28697eacb06f8406658a8848f7d32067",
+  "45/checkpoints/cicids2017_4.pkl": "e6abce074cd4269febefd88c00f68623e81be4e461b97e6c73d9a083019656a0",
+  "clean/cse_cic_ids2018.parquet": "c0dfb8325d69a4a87f99cb5625c129b7e46001b84977afcf96869b4939cb3a7d",
+  "streams/cse_cic_ids2018.parquet": "e1a36fd6783a0d6baa0fbb027860937fd7ad1c83d2fa303a50875fa8cf0d295f",
+  "45/checkpoints/cse_cic_ids2018_0.pkl": "5e3676273339bca3c5b3fe767afd846beecb7d89d94c5a994c2659980aafc29b",
+  "45/checkpoints/cse_cic_ids2018_1.pkl": "246fbedf1c067e7e7c6c111ad66208162814b083c73ee3b30d2cae6597b75297",
+  "45/checkpoints/cse_cic_ids2018_2.pkl": "fa13a3d714cfd99350a510d86c20a3b5657216ff917999ba6118d144b6949f93",
+  "45/checkpoints/cse_cic_ids2018_3.pkl": "3e6db1f8509cebed7d67257e9680a08a4aa96a33b7f4732046a63f3a8d8a88f7",
+  "45/checkpoints/cse_cic_ids2018_4.pkl": "55f6cf5fdd9c944535463ebd9a20de26e27c730bd3a412827d344f6e030cb67b",
+  "clean/ctu_13.parquet": "878359aef2114d722f613fc6908096f1b8f083c16bf87a87e56c088d47025037",
+  "streams/ctu_13.parquet": "f1a75d55e0bcfd5bc15b138e7e012be1f4211ef989999e3da4bb8125998caa9f",
+  "45/checkpoints/ctu_13_0.pkl": "0c50f0b4351b93275c1d492c2cee6c09b366cbc01af893cad6ff281865caeb52",
+  "45/checkpoints/ctu_13_1.pkl": "87a94696abc3a62128daff57745fe02dbe97e254c767789cdbf16e8af818de22",
+  "45/checkpoints/ctu_13_2.pkl": "dfba9f27ddf712f11388c81a1f84ef51c72039641de92cfb942ed9eea4ee76c4",
+  "45/checkpoints/ctu_13_3.pkl": "5c6883142d52ccc22b1a8958077ea0b35281b6a2f82d94e1e0a53ad20c946a8b",
+  "45/checkpoints/ctu_13_4.pkl": "d6cf0587c49b1333d09d5b45e800edd45b2e96dd40f0102f9735152742117672",
+  "clean/5g_nidd.parquet": "8ecc24aeeb17ff40473782f9412550fb047b550144cd4c400972e44adfa768b0",
+  "streams/5g_nidd.parquet": "0cd66fa5933b74c3419c03c2c9adc833bce9c12b493e9ec158568eb310e35b88",
+  "45/checkpoints/5g_nidd_0.pkl": "d5e4b664e5eccf9b9dbb9a2cadc41bde10ff8d318edc40241035a0ed320d7f45",
+  "45/checkpoints/5g_nidd_1.pkl": "e1f598c97e9547dece119d081b82f771783bfbd8f90ac5013d1e28d85c2d09a6",
+  "45/checkpoints/5g_nidd_2.pkl": "2cf4791617636fb795bf73287ef694feee22a9cd131e822cfd195a2f4175db71",
+  "45/checkpoints/5g_nidd_3.pkl": "9e2c0264cfdae53010c679cae1c123e409f795bccd1c64afcf4e8569a58c819a",
+  "45/checkpoints/5g_nidd_4.pkl": "f58129822c743cd4137daa8a7353b8b7e078bb56fe89a88de306d329289c46db",
+  "clean/kitsune.parquet": "ec369e895813d30ff04768ace553255e96b67b03bf85e52bf02272cea4399a9d",
+  "streams/kitsune.parquet": "58e41e4b634dcde770cedc2a9381a10d748cd8012590879d1aa7a461b85940bd",
+  "45/checkpoints/kitsune_0.pkl": "8407d19cdea27b78b0276d154ad94f7745872a571fa8ff42967e3c7490dd1a50",
+  "45/checkpoints/kitsune_1.pkl": "9676ef9b41e48cbb8e488cbce855a938a13ce2153813946791b2599fefbbc9e3",
+  "45/checkpoints/kitsune_2.pkl": "634e803494658d02250b830816332918c20379efddb9a1c68b4c5bf83f76c296",
+  "45/checkpoints/kitsune_3.pkl": "fec19ff5aa24fd2ebc462bafd2f87337a4dccc11beac68cd97da8f0d13990410",
+  "45/checkpoints/kitsune_4.pkl": "0a2832f82ea2fec6f44b4573f9756974fd7aaa33cbcbc876a3be72d8157da941",
+  "clean/n_baiot.parquet": "d6aec468b6336f487be801bca4cc58b086bbcfed43d0b16ac94d09bfd6582842",
+  "streams/n_baiot.parquet": "59b71a801e51466027d967868e3e182e948ff3ba22671fbf3a0d037c7c54d267",
+  "45/checkpoints/n_baiot_0.pkl": "7103459e683378468223f9b16a4ba33dc66e989e7f81eb56adb9d997c52b7af8",
+  "45/checkpoints/n_baiot_1.pkl": "38e358583124111dc18d5a1f216bdde42dec6358c91ca5034ef8624c6a616ee8",
+  "45/checkpoints/n_baiot_2.pkl": "1afbd97544ac3ac4d353a608f8f616d74de57b1681b02ba6424ad6650f535b8d",
+  "45/checkpoints/n_baiot_3.pkl": "0f874d6b7ecb834b5c244ff2ce6ff45ed04dc9f37c34ea1db5f546c145ffce1b",
+  "45/checkpoints/n_baiot_4.pkl": "218713783b473701e7f6740ecdebe8fdfc8dd0ae044737f6a0410c03cc45204e"
+ },
+ "future_streams": {
+  "purchases": [
+   "cicids2017",
+   4
+  ],
+  "none": [
+   "unsw_nb15_full",
+   0
+  ]
+ },
+ "controls_skipped": {
+  "unsw_nb15_full": {},
+  "ton_iot_full": {},
+  "cicids2017": {},
+  "cse_cic_ids2018": {},
+  "ctu_13": {},
+  "5g_nidd": {},
+  "kitsune": {},
+  "n_baiot": {}
+ },
+ "checks": {
+  "file hashes, unsw_nb15_full": true,
+  "file hashes, ton_iot_full": true,
+  "file hashes, cicids2017": true,
+  "file hashes, cse_cic_ids2018": true,
+  "file hashes, ctu_13": true,
+  "file hashes, 5g_nidd": true,
+  "file hashes, kitsune": true,
+  "file hashes, n_baiot": true,
+  "rows, unsw_nb15_full": true,
+  "rows, ton_iot_full": true,
+  "rows, cicids2017": true,
+  "rows, cse_cic_ids2018": true,
+  "rows, ctu_13": true,
+  "rows, 5g_nidd": true,
+  "rows, kitsune": true,
+  "rows, n_baiot": true,
+  "equal vectors as in notebook 42": true,
+  "missing values filled by the frozen rule only": true,
+  "no use of future data": true
+ },
+ "verdict": {
+  "stop": false,
+  "reasons": [],
+  "repeat": "exact reproduction",
+  "outcomes": {
+   "exactly equal": 840
+  },
+  "same_p_values": true
+ },
+ "cells_that_differ": 0,
+ "seconds_per_stream": {
+  "unsw_nb15_full": [
+   108.0,
+   105.8,
+   106.5,
+   110.1,
+   106.6
+  ],
+  "ton_iot_full": [
+   100.8,
+   97.1,
+   96.3,
+   94.9,
+   97.6
+  ],
+  "cicids2017": [
+   113.5,
+   146.6,
+   178.1,
+   171.6,
+   149.3
+  ],
+  "cse_cic_ids2018": [
+   126.0,
+   132.0,
+   134.0,
+   137.1,
+   141.6
+  ],
+  "ctu_13": [
+   66.3,
+   52.4,
+   49.6,
+   55.2,
+   57.4
+  ],
+  "5g_nidd": [
+   97.6,
+   92.5,
+   94.8,
+   93.1,
+   110.2
+  ],
+  "kitsune": [
+   239.8,
+   224.1,
+   167.4,
+   313.4,
+   257.1
+  ],
+  "n_baiot": [
+   158.1,
+   234.3,
+   207.1,
+   175.8,
+   197.9
+  ]
+ },
+ "status": "audit; a reproduction with the same data, streams and seeds, not new evidence",
+ "part_a": {
+  "repository_only": {
+   "pass": 35,
+   "UNAVAILABLE": 10,
+   "FAIL": 1
+  },
+  "with_drive_files": {
+   "pass": 40,
+   "FAIL": 2
+  },
+  "attention": [
+   "recheck of notebook 46",
+   "recheck of notebook 46",
+   "recheck of notebook 47"
+  ]
+ }
+}

@@ -1,0 +1,63 @@
+ok          440 runs: 8 datasets, 5 streams, 11 policies, each once
+ok          the saved rates give whole FN and FP, and 10 FN + FP is the saved total
+ok          error, recall, balanced accuracy and the 1:1 and 100:1 errors follow from the counts
+ok          purchases: 500 labels each, at most five, none after window 28; unused budget is the rest
+ok          full-label policy: retrains after windows 0 to 28 on 58,000 labels
+ok          matched schedules follow from the number of purchases; fixed schedule 4, 10, 16, 22, 28; frozen never
+ok          random-time windows: as many as T1 bought, drawn with the registered seed
+ok          replace memory buys in the same windows as T1
+ok          streams without a purchase equal the frozen model
+ok          T1 bought labels in 12 of 40 streams, 27 purchases, 337.5 labels per stream
+ok          H1 differences are the saved fractions
+ok          the seven registered tests are in the table, in order
+ok          H1 periodic(T1) - triggered(T1)  [n 8, m 6, p 0.7188, two-sided 0.6875, smallest possible 0.0156]
+ok          S1 non-inferiority BA(triggered) - BA(full) + 0.01  [n 8, m 8, p 0.9961, two-sided 0.0156, smallest possible 0.0039]
+ok          S2 fixed - triggered  [n 8, m 8, p 1.0000, two-sided 0.0078, smallest possible 0.0039]
+ok          S3 random - triggered  [n 8, m 6, p 0.5000, two-sided 1.0000, smallest possible 0.0156]
+ok          S4 replace - accumulate  [n 8, m 4, p 0.6250, two-sided 0.6250, smallest possible 0.1250]
+ok          S5 periodic(T2) - triggered(T2)  [n 8, m 5, p 0.6875, two-sided 0.8125, smallest possible 0.0312]
+ok          Robustness: periodic(T0) - triggered(T0)  [n 8, m 6, p 0.8438, two-sided 0.4375, smallest possible 0.0156]
+ok          Holm over S1 to S5: adjusted values and decisions  [1.000, 1.000, 1.000, 1.000, 1.000]
+ok          H1: median relative reduction, 10% benchmark, support and harm rule  [-0.2451%]
+ok          H1: all medians without one dataset and without one lab
+ok          H1 by dataset in the report
+ok          sensitivity: H1 on unseen  [n 8, m 6, p 0.7188, two-sided 0.6875, smallest possible 0.0156]
+ok          sensitivity: H1 on noonset  [n 8, m 6, p 0.6562, two-sided 0.8438, smallest possible 0.0156]
+ok          sensitivity: H1 on drift  [n 8, m 6, p 0.6562, two-sided 0.8438, smallest possible 0.0156]
+ok          sensitivity: H1 at lab level  [n 5, m 5, p 0.5938, two-sided 1.0000, smallest possible 0.0312]
+ok          means by policy
+
+Zero stream differences by reason. 1: no labels bought; 2: identical runs; 3: other training data, equal error. could: streams that can differ at all
+test  n  m  streams  could  zero  reason_1  reason_2  reason_3
+  H1  8  6       40     12    29        28         0         1
+  S1  8  8       40     40     0         0         0         0
+  S2  8  8       40     40     0         0         0         0
+  S3  8  6       40     12    29        28         0         1
+  S4  8  4       40      8    35        28         4         3
+  S5  8  5       40     11    29        29         0         0
+  T0  8  6       40     12    29        28         0         1
+
+Datasets with a difference of exactly 0:
+test         dataset  streams_that_differ reasons
+  H1 cse_cic_ids2018                    0       1
+  H1         n_baiot                    0    1, 3
+  S3 cse_cic_ids2018                    0       1
+  S3         5g_nidd                    0    1, 3
+  S4    ton_iot_full                    0    1, 2
+  S4 cse_cic_ids2018                    0       1
+  S4         5g_nidd                    0    1, 2
+  S4         kitsune                    0    1, 3
+  S5    ton_iot_full                    0       1
+  S5 cse_cic_ids2018                    0       1
+  S5         n_baiot                    0       1
+  T0 cse_cic_ids2018                    0       1
+  T0         n_baiot                    0    1, 3
+
+ok          every zero has a reason, and runs with the same data have the same error
+ok          relevance: descriptive tests over datasets
+ok          detected events, delays and quiet alarms by dataset  [T1 detects 16 of 80]
+ok          quiet alarms of the event rows equal those of the policy records  [T1 4 in 400 windows]
+ok          the control table repeats the real alarms
+ok          controls: pairs, rates and descriptive tests  [T1: neither 64, both 15, real only 1]
+
+34 passed, 0 failed, 0 unavailable

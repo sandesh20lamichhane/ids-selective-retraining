@@ -1,0 +1,7 @@
+trigger,measure,missing_datasets,undefined_streams,median,n,m,p_two_sided,p_floor
+T0,dataset mean Spearman vs 0,0,0,0.15420325827407705,8,8,0.0078125,0.0078125
+T1,dataset mean Spearman vs 0,0,0,0.15420325827407705,8,8,0.0078125,0.0078125
+T2,dataset mean Spearman vs 0,0,0,0.22945016355986142,8,8,0.0078125,0.0078125
+T0,dataset real - control detection rate,0,0,0.0,8,1,1.0,1.0
+T1,dataset real - control detection rate,0,0,0.0,8,1,1.0,1.0
+T2,dataset real - control detection rate,0,0,0.0,8,0,1.0,1.0

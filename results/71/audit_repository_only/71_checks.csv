@@ -1,0 +1,47 @@
+part,check,result,detail
+1,recheck of notebook 45,pass,"30 checks passed, 0 failed"
+1,"recheck of notebook 45: detected events, delays and quiet alarms  [needs 45_diag_event_rows.csv and 45_diag_control_rows.csv]",UNAVAILABLE,
+1,"recheck of notebook 45: controls: pairs, rates and tests  [needs 45_diag_event_rows.csv and 45_diag_control_rows.csv]",UNAVAILABLE,
+1,recheck of notebook 46,FAIL,24 of 24 comparisons
+1,recheck of notebook 47,pass,"19 checks passed, 0 failed"
+1,recheck of notebook 47: tables per feature,UNAVAILABLE,needs 47/checkpoints
+1,recheck of notebook 48,UNAVAILABLE,needs 48/checkpoints
+1,recheck of notebook 49,pass,"21 checks passed, 0 failed"
+1,recheck of notebook 70,pass,"27 checks passed, 0 failed"
+2,the Holm families have the sizes that were frozen,pass,"8 families, 43 tests"
+2,"Holm values recomputed inside each family, none across notebooks",pass,smallest adjusted value 0.375
+2,every table with p-values is in the ledger,pass,"87 values in 14 tables, 70 tests in the ledger"
+2,smallest possible p follows from the number of nonzero values,pass,
+2,every p is a value that its nonzero differences allow,pass,
+2,"p and the number of nonzero values follow from the saved dataset differences, ties included",pass,41 tests with saved differences; the others are recomputed in their recheck
+2,"no test uses more than eight values, and none counts streams, schedules or classifiers as datasets",pass,two robustness rows of notebook 46 use the 5 streams of one dataset and are labelled so
+2,"no planned test is below 0.05 in its planned direction, except the descriptive relevance rows of 45",pass,6 rows with a one-sided or two-sided value below 0.05
+2,"supplementary value of the harm flag (MMD with R1, gradual)",pass,"two-sided 0.03125, supplementary Holm 0.1875"
+3,"45, 48, 49, 70 (no delay): at most five purchases, 2,500 labels, last purchase in window 28",pass,"2360 runs, 2783 schedules"
+3,"every comparison called matched has equal labels, and the matched schedule follows from the number of purchases",pass,920 pairs
+3,"46: labels are purchases times the batch, at most 2,500, equal for the trigger and its matched schedule",pass,
+3,"46, triggered: retraining window = purchase window + label delay",UNAVAILABLE,needs 46/checkpoints
+3,"46, periodic: schedule built again from its formula, retraining window = purchase window + label delay",UNAVAILABLE,needs 46/checkpoints
+3,46: purchase window + label delay is at most 28,UNAVAILABLE,needs 46/checkpoints
+4,"every zero has a reason, the nonzero counts agree with the tests, and runs with the same data have the same error",pass,"51 comparisons, 1291 zero stream differences, 0 datasets by cancellation"
+4,46: reason 2 or 3 for zeros of streams with purchases,UNAVAILABLE,needs 46/checkpoints for 6 streams
+5,"45 and 49, random forest: frozen, T1, matched, fixed",pass,160 runs equal
+5,"48 and 49, random forest: six configurations and their matched schedules",pass,480 runs equal
+5,"45 and 70: every accumulating schedule of 45 that 70 ran again, S3, S5 and T0 runs included",pass,348 runs equal
+5,48 and 70: every schedule,pass,640 runs equal
+5,49 and 70: random forest counts of every window,pass,5160 windows
+5,45 and 46: 5% prevalence streams,pass,111 runs equal
+5,45 and 46: runs without a purchase under other delays and batch sizes,pass,384 runs equal
+5,47 and 70: recall of the frozen model in every window,pass,1200 windows
+5,"47 and 70B: T1 scores in the quiet windows, and thresholds",pass,largest difference 0.0e+00
+5,"48A and 70B: scores of the six configurations in the quiet windows, and thresholds",pass,"largest difference C2ST_R0 0e+00, C2ST_R1 0e+00, KS_R0 0e+00, KS_R1 0e+00, MMD_R0 0e+00, MMD_R1 0e+00"
+6,45: code commit and plan hash saved by the run,UNAVAILABLE,needs 45_meta.json
+6,45: the plan is unchanged since the approval was recorded,pass,
+6,"48: the released notebook pins the code that the run recorded, and the saved plan hash is the plan at that commit",pass,"plan: 1 file changed, 17 insertions(+), 3 deletions(-)"
+6,48: the plan is unchanged since the approval was recorded,pass,
+6,"49: the released notebook pins the code that the run recorded, and the saved plan hash is the plan at that commit",pass,"plan: 1 file changed, 1 insertion(+), 1 deletion(-)"
+6,49: the plan is unchanged since the approval was recorded,pass,
+6,"70: the released notebook pins the code that the run recorded, and the saved plan hash is the plan at that commit",pass,"plan: 1 file changed, 1 insertion(+), 1 deletion(-)"
+6,70: the plan is unchanged since the approval was recorded,pass,
+6,"runner.py, triggers.py, stats.py and main45.py are unchanged since notebook 45 ran",pass,
+7,no copy in the repository differs from its original,UNAVAILABLE,needs the result folders of Drive

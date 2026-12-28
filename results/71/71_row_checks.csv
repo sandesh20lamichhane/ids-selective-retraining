@@ -1,0 +1,65 @@
+dataset,check,ok,detail
+unsw_nb15_full,classes in the index equal the classes in the data,True,
+unsw_nb15_full,no row number twice inside a stream,True,0
+unsw_nb15_full,no row number in two streams,True,0
+unsw_nb15_full,calibration rows are in no stream,True,12000
+unsw_nb15_full,calibration rows are benign,True,
+unsw_nb15_full,"150 windows of 2,000 rows with 100 attacks",True,
+unsw_nb15_full,"warm-up of 10,000 + 1,000 rows, the known family before window 10, then one new family for each half",True,
+unsw_nb15_full,control rows are in no stream and are used once,True,"10000 rows, 5 of 5 streams"
+ton_iot_full,classes in the index equal the classes in the data,True,
+ton_iot_full,no row number twice inside a stream,True,0
+ton_iot_full,no row number in two streams,True,0
+ton_iot_full,calibration rows are in no stream,True,12000
+ton_iot_full,calibration rows are benign,True,
+ton_iot_full,"150 windows of 2,000 rows with 100 attacks",True,
+ton_iot_full,"warm-up of 10,000 + 1,000 rows, the known family before window 10, then one new family for each half",True,
+ton_iot_full,control rows are in no stream and are used once,True,"10000 rows, 5 of 5 streams"
+cicids2017,classes in the index equal the classes in the data,True,
+cicids2017,no row number twice inside a stream,True,0
+cicids2017,no row number in two streams,True,0
+cicids2017,calibration rows are in no stream,True,12000
+cicids2017,calibration rows are benign,True,
+cicids2017,"150 windows of 2,000 rows with 100 attacks",True,
+cicids2017,"warm-up of 10,000 + 1,000 rows, the known family before window 10, then one new family for each half",True,
+cicids2017,control rows are in no stream and are used once,True,"10000 rows, 5 of 5 streams"
+cse_cic_ids2018,classes in the index equal the classes in the data,True,
+cse_cic_ids2018,no row number twice inside a stream,True,0
+cse_cic_ids2018,no row number in two streams,True,0
+cse_cic_ids2018,calibration rows are in no stream,True,12000
+cse_cic_ids2018,calibration rows are benign,True,
+cse_cic_ids2018,"150 windows of 2,000 rows with 100 attacks",True,
+cse_cic_ids2018,"warm-up of 10,000 + 1,000 rows, the known family before window 10, then one new family for each half",True,
+cse_cic_ids2018,control rows are in no stream and are used once,True,"10000 rows, 5 of 5 streams"
+ctu_13,classes in the index equal the classes in the data,True,
+ctu_13,no row number twice inside a stream,True,0
+ctu_13,no row number in two streams,True,0
+ctu_13,calibration rows are in no stream,True,12000
+ctu_13,calibration rows are benign,True,
+ctu_13,"150 windows of 2,000 rows with 100 attacks",True,
+ctu_13,"warm-up of 10,000 + 1,000 rows, the known family before window 10, then one new family for each half",True,
+ctu_13,control rows are in no stream and are used once,True,"10000 rows, 5 of 5 streams"
+5g_nidd,classes in the index equal the classes in the data,True,
+5g_nidd,no row number twice inside a stream,True,0
+5g_nidd,no row number in two streams,True,0
+5g_nidd,calibration rows are in no stream,True,12000
+5g_nidd,calibration rows are benign,True,
+5g_nidd,"150 windows of 2,000 rows with 100 attacks",True,
+5g_nidd,"warm-up of 10,000 + 1,000 rows, the known family before window 10, then one new family for each half",True,
+5g_nidd,control rows are in no stream and are used once,True,"10000 rows, 5 of 5 streams"
+kitsune,classes in the index equal the classes in the data,True,
+kitsune,no row number twice inside a stream,True,0
+kitsune,no row number in two streams,True,0
+kitsune,calibration rows are in no stream,True,12000
+kitsune,calibration rows are benign,True,
+kitsune,"150 windows of 2,000 rows with 100 attacks",True,
+kitsune,"warm-up of 10,000 + 1,000 rows, the known family before window 10, then one new family for each half",True,
+kitsune,control rows are in no stream and are used once,True,"10000 rows, 5 of 5 streams"
+n_baiot,classes in the index equal the classes in the data,True,
+n_baiot,no row number twice inside a stream,True,0
+n_baiot,no row number in two streams,True,0
+n_baiot,calibration rows are in no stream,True,12000
+n_baiot,calibration rows are benign,True,
+n_baiot,"150 windows of 2,000 rows with 100 attacks",True,
+n_baiot,"warm-up of 10,000 + 1,000 rows, the known family before window 10, then one new family for each half",True,
+n_baiot,control rows are in no stream and are used once,True,"10000 rows, 5 of 5 streams"

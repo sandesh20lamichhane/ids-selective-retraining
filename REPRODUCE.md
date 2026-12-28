@@ -17,7 +17,7 @@ python audit/71_audit.py
 
 It takes less than a minute and writes its tables to `results/71/audit`. Every line says pass, FAIL or UNAVAILABLE. Unavailable means that a check needs a file which is not in the repository, and it is never counted as passed. With the result folders of the author's storage, use `python audit/71_audit.py --extra <folder>`.
 
-A complete git history is needed (`git clone`, not a ZIP download), because some checks compare plans and code at earlier commits.
+A complete git history is needed (`git clone`, not a ZIP download), because some checks compare plans and code at earlier commits. For each main notebook, the commits of the approved plan, the approval, the code, the released notebook and the results are in `results/71/audit_with_drive_files/71_provenance.csv`.
 
 Unit tests: `python -m pytest tests`. They fit many models on synthetic data and take well over ten minutes on 4 cores.
 
@@ -28,7 +28,7 @@ All notebooks run in Google Colab on a CPU and continue from the last finished p
 | Notebook | Status | Plan | Code that ran | Results | Recheck without `src/` | Time |
 |---|---|---|---|---|---|---|
 | 36 to 41 | Datasets: cleaning, eligibility, sources of label conflicts | `design/DESIGN_42.md` | in the notebook | author's storage | | |
-| 42 | Final datasets and streams | `design/DESIGN_42.md` | in the notebook | author's storage | | |
+| 42 | Final datasets and streams | `design/DESIGN_42.md` | in the notebook | `results/42` (tables), author's storage (streams) | | |
 | 43 | Pilot on CIC-IoT-2023 | `design/DESIGN_42.md` | 8690731 | `results/43` | | 144 s per stream |
 | 44 | Trigger diagnostics on CIC-IoT-2023 | `design/DIAG_44.md` | 53bae68 | `results/44` | | |
 | **45** | **Primary, pre-registered** | `preregistration/PREREG_45.md` | bd38e6d | `results/45` | `audit/45_recheck.py` | about 70 min |
@@ -38,13 +38,13 @@ All notebooks run in Google Colab on a CPU and continue from the last finished p
 | 48 | Exploratory: other detectors | `design/PLAN_48.md` | 0f79d1e | `results/48` | `audit/48_recheck.py` (needs private checkpoints) | 79 min |
 | 49 | Exploratory: second classifier | `design/PLAN_49.md` | 358a0f5 | `results/49` | `audit/49_recheck.py` | 6 min |
 | 70 | Exploratory: schedules, label budget, drift patterns, memory | `design/PLAN_70.md` | f852add | `results/70` | `audit/70_recheck.py results/70` | 127 min |
-| 71 | Final audit and full repeat of notebook 45 | `design/PLAN_71.md` | 1ecf6b9 | after the run | `audit/71_audit.py` | after the run |
+| 71 | Final audit and full repeat of notebook 45 | `design/PLAN_71.md` | 1ecf6b9 | `results/71` | `audit/71_audit.py`, `audit/71_recheck.py`, `audit/71_report_numbers.py` | 110 min |
 
 The notebooks are built by `notebooks/build_nbNN.py`. Release tests on synthetic data are described in `audit/48_RESTART_TEST.md`, `49_RESTART_TEST.md`, `70_RESTART_TEST.md` and `71_RESTART_TEST.md`.
 
 **Seeds.** Stream seed = 4500 + 10 × dataset number + stream. The random forest uses 100 trees, depth 12 and seed 42.
 
-**A small source of variation.** The forest adds the probabilities of its trees in parallel. A row whose probability is exactly 0.5 can therefore be classified differently in two runs. Notebooks 49, 70 and 71 count such rows and give the range that they allow.
+**A small source of variation.** The forest adds the probabilities of its trees in parallel. A row whose probability is exactly 0.5 can therefore be classified differently in two runs. Notebooks 49, 70 and 71 count such rows and give the range that they allow. The full repeat of notebook 45 in notebook 71 gave the same totals in every run.
 
 ## Notebook numbers of the two papers
 
@@ -63,7 +63,7 @@ Notebooks 36 to 42 were renumbered once. The old numbers are in `design/DESIGN_4
 | Files | Why | What to do |
 |---|---|---|
 | Datasets, original and cleaned | Not redistributed | Get them from the providers and run notebooks 36 to 42. The SHA-256 of the cleaned files are recorded by notebooks 45 and 71 |
-| Stream indices and labels (notebook 42) | Under review for each dataset | Notebook 42 builds them again from the cleaned files, and their hashes can be compared |
+| Stream indices and labels (notebook 42) | Under review for each dataset | Notebook 42 builds them again from the cleaned files, and their hashes can be compared. Another version of pyarrow can write the same rows with another hash |
 | Binary checkpoints per stream | Kept privately by the author | The CSV files hold what the tests need. The few checks that need checkpoints are listed as unavailable |
 
 A hash shows that a file is the same. It does not replace the file.
