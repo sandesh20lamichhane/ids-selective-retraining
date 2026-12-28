@@ -1,0 +1,6 @@
+period,datasets_recall_higher,datasets_equal,datasets_error_lower
+"A return, before new labels",8,0,8
+"B return, before new labels",7,0,7
+"A return, after new labels",6,1,6
+"B return, after new labels",5,3,6
+whole stream,8,0,8

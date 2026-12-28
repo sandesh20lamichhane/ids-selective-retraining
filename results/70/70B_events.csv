@@ -1,0 +1,1681 @@
+pattern,dataset,stream,trigger,event,threshold_1,alarm,control_alarm,pair,delay,strict_pair,border_alarm,control_border_alarm
+gradual,unsw_nb15_full,0,T1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,T1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,KS_R0,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,KS_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,KS_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,KS_R1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,0,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,T1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,T1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,T1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,T1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,0,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,T1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,T1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,KS_R0,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,KS_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,KS_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,KS_R1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,1,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,T1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,T1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,T1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,T1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,1,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,T1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,T1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,KS_R0,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,KS_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,KS_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,KS_R1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,2,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,T1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,T1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,T1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,T1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,2,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,3,T1,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,unsw_nb15_full,3,T1,B,False,28.0,28.0,both,8.0,both,False,False
+gradual,unsw_nb15_full,3,KS_R0,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,unsw_nb15_full,3,KS_R0,B,False,28.0,28.0,both,8.0,both,False,False
+gradual,unsw_nb15_full,3,KS_R1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,unsw_nb15_full,3,KS_R1,B,False,24.0,24.0,both,4.0,both,False,False
+gradual,unsw_nb15_full,3,MMD_R0,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,unsw_nb15_full,3,MMD_R0,B,False,28.0,28.0,both,8.0,both,False,False
+gradual,unsw_nb15_full,3,MMD_R1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,unsw_nb15_full,3,MMD_R1,B,False,24.0,24.0,both,4.0,both,False,False
+gradual,unsw_nb15_full,3,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,3,C2ST_R0,B,False,29.0,29.0,both,9.0,both,False,False
+gradual,unsw_nb15_full,3,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,3,C2ST_R1,B,False,29.0,29.0,both,9.0,both,False,False
+recurring,unsw_nb15_full,3,T1,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,unsw_nb15_full,3,T1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,T1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,T1,B return,False,28.0,28.0,both,3.0,both,False,False
+recurring,unsw_nb15_full,3,KS_R0,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,unsw_nb15_full,3,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,KS_R0,B return,False,28.0,28.0,both,3.0,both,False,False
+recurring,unsw_nb15_full,3,KS_R1,A first,False,11.0,14.0,both,1.0,both,False,False
+recurring,unsw_nb15_full,3,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,KS_R1,A return,False,,24.0,control only,,control only,False,False
+recurring,unsw_nb15_full,3,KS_R1,B return,False,28.0,28.0,both,3.0,both,False,False
+recurring,unsw_nb15_full,3,MMD_R0,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,unsw_nb15_full,3,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,MMD_R0,B return,False,28.0,28.0,both,3.0,both,False,False
+recurring,unsw_nb15_full,3,MMD_R1,A first,False,11.0,14.0,both,1.0,both,False,False
+recurring,unsw_nb15_full,3,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,MMD_R1,A return,False,,24.0,control only,,control only,False,False
+recurring,unsw_nb15_full,3,MMD_R1,B return,False,28.0,28.0,both,3.0,both,False,False
+recurring,unsw_nb15_full,3,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,C2ST_R0,B return,False,29.0,29.0,both,4.0,both,False,False
+recurring,unsw_nb15_full,3,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,3,C2ST_R1,B return,False,29.0,29.0,both,4.0,both,False,False
+gradual,unsw_nb15_full,4,T1,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,unsw_nb15_full,4,T1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,4,KS_R0,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,unsw_nb15_full,4,KS_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,4,KS_R1,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,unsw_nb15_full,4,KS_R1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,4,MMD_R0,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,unsw_nb15_full,4,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,4,MMD_R1,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,unsw_nb15_full,4,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,4,C2ST_R0,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,unsw_nb15_full,4,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,unsw_nb15_full,4,C2ST_R1,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,unsw_nb15_full,4,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,T1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,T1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,unsw_nb15_full,4,T1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,T1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,KS_R0,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,unsw_nb15_full,4,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,KS_R1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,unsw_nb15_full,4,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,MMD_R0,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,unsw_nb15_full,4,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,MMD_R1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,unsw_nb15_full,4,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,C2ST_R0,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,unsw_nb15_full,4,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,C2ST_R1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,unsw_nb15_full,4,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,unsw_nb15_full,4,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,T1,A,False,15.0,15.0,both,5.0,both,False,False
+gradual,ton_iot_full,0,T1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,KS_R0,A,False,15.0,15.0,both,5.0,both,False,False
+gradual,ton_iot_full,0,KS_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,KS_R1,A,False,15.0,15.0,both,5.0,both,False,False
+gradual,ton_iot_full,0,KS_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,0,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,T1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,T1,B first,False,15.0,15.0,both,0.0,neither,True,True
+recurring,ton_iot_full,0,T1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,T1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,KS_R0,B first,False,15.0,15.0,both,0.0,neither,True,True
+recurring,ton_iot_full,0,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,KS_R1,B first,False,15.0,15.0,both,0.0,neither,True,True
+recurring,ton_iot_full,0,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,0,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,T1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,T1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,KS_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,KS_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,KS_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,KS_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,1,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,T1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,T1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,T1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,T1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,1,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,T1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,T1,B,False,29.0,29.0,both,9.0,both,False,False
+gradual,ton_iot_full,2,KS_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,KS_R0,B,False,29.0,29.0,both,9.0,both,False,False
+gradual,ton_iot_full,2,KS_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,KS_R1,B,False,29.0,29.0,both,9.0,both,False,False
+gradual,ton_iot_full,2,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,2,C2ST_R1,A,False,17.0,,real only,7.0,real only,False,False
+gradual,ton_iot_full,2,C2ST_R1,B,False,,21.0,control only,,control only,False,False
+recurring,ton_iot_full,2,T1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,T1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,T1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,T1,B return,False,29.0,29.0,both,4.0,both,False,False
+recurring,ton_iot_full,2,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,KS_R0,B return,False,29.0,29.0,both,4.0,both,False,False
+recurring,ton_iot_full,2,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,KS_R1,B return,False,29.0,29.0,both,4.0,both,False,False
+recurring,ton_iot_full,2,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,2,C2ST_R1,B first,False,17.0,,real only,2.0,real only,False,False
+recurring,ton_iot_full,2,C2ST_R1,A return,False,,21.0,control only,,control only,False,False
+recurring,ton_iot_full,2,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,T1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,T1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,KS_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,KS_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,KS_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,KS_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,3,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,T1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,T1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,T1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,T1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,3,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,T1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,T1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,KS_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,KS_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,KS_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,KS_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,ton_iot_full,4,C2ST_R1,B,False,23.0,23.0,both,3.0,both,False,False
+recurring,ton_iot_full,4,T1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,T1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,T1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,T1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,ton_iot_full,4,C2ST_R1,A return,False,23.0,23.0,both,3.0,both,False,False
+recurring,ton_iot_full,4,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,cicids2017,0,T1,A,False,,,neither,,neither,False,False
+gradual,cicids2017,0,T1,B,False,,,neither,,neither,False,False
+gradual,cicids2017,0,KS_R0,A,False,,,neither,,neither,False,False
+gradual,cicids2017,0,KS_R0,B,False,,,neither,,neither,False,False
+gradual,cicids2017,0,KS_R1,A,False,,,neither,,neither,False,False
+gradual,cicids2017,0,KS_R1,B,False,,,neither,,neither,False,False
+gradual,cicids2017,0,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,cicids2017,0,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,cicids2017,0,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,cicids2017,0,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,cicids2017,0,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,cicids2017,0,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,cicids2017,0,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,cicids2017,0,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,cicids2017,0,T1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,T1,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,T1,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,T1,B return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,0,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,0,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,cicids2017,1,T1,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,cicids2017,1,T1,B,False,26.0,26.0,both,6.0,both,False,False
+gradual,cicids2017,1,KS_R0,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,cicids2017,1,KS_R0,B,False,28.0,28.0,both,8.0,both,False,False
+gradual,cicids2017,1,KS_R1,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,cicids2017,1,KS_R1,B,False,21.0,21.0,both,1.0,both,False,False
+gradual,cicids2017,1,MMD_R0,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,cicids2017,1,MMD_R0,B,False,25.0,25.0,both,5.0,both,False,False
+gradual,cicids2017,1,MMD_R1,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,cicids2017,1,MMD_R1,B,False,26.0,21.0,both,6.0,both,False,False
+gradual,cicids2017,1,C2ST_R0,A,False,17.0,17.0,both,7.0,both,False,False
+gradual,cicids2017,1,C2ST_R0,B,False,27.0,29.0,both,7.0,both,False,False
+gradual,cicids2017,1,C2ST_R1,A,False,17.0,18.0,both,7.0,both,False,False
+gradual,cicids2017,1,C2ST_R1,B,False,23.0,23.0,both,3.0,both,False,False
+recurring,cicids2017,1,T1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,1,T1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,1,T1,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,cicids2017,1,T1,B return,False,,26.0,control only,,control only,False,False
+recurring,cicids2017,1,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,1,KS_R0,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,1,KS_R0,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,cicids2017,1,KS_R0,B return,False,,28.0,control only,,control only,False,False
+recurring,cicids2017,1,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,1,KS_R1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,1,KS_R1,A return,False,21.0,21.0,both,1.0,both,False,False
+recurring,cicids2017,1,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,cicids2017,1,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,1,MMD_R0,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,1,MMD_R0,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,cicids2017,1,MMD_R0,B return,False,,25.0,control only,,neither,False,True
+recurring,cicids2017,1,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,1,MMD_R1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,1,MMD_R1,A return,False,21.0,21.0,both,1.0,both,False,False
+recurring,cicids2017,1,MMD_R1,B return,False,26.0,,real only,1.0,real only,False,False
+recurring,cicids2017,1,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,1,C2ST_R0,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,1,C2ST_R0,A return,False,20.0,,real only,0.0,neither,True,False
+recurring,cicids2017,1,C2ST_R0,B return,False,28.0,29.0,both,3.0,both,False,False
+recurring,cicids2017,1,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,1,C2ST_R1,B first,False,17.0,18.0,both,2.0,both,False,False
+recurring,cicids2017,1,C2ST_R1,A return,False,22.0,23.0,both,2.0,both,False,False
+recurring,cicids2017,1,C2ST_R1,B return,False,25.0,,real only,0.0,neither,True,False
+gradual,cicids2017,2,T1,A,False,18.0,18.0,both,8.0,both,False,False
+gradual,cicids2017,2,T1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,2,KS_R0,A,False,14.0,18.0,both,4.0,both,False,False
+gradual,cicids2017,2,KS_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,2,KS_R1,A,False,18.0,18.0,both,8.0,both,False,False
+gradual,cicids2017,2,KS_R1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,2,MMD_R0,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,cicids2017,2,MMD_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,2,MMD_R1,A,False,18.0,18.0,both,8.0,both,False,False
+gradual,cicids2017,2,MMD_R1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,2,C2ST_R0,A,False,18.0,18.0,both,8.0,both,False,False
+gradual,cicids2017,2,C2ST_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,2,C2ST_R1,A,False,18.0,18.0,both,8.0,both,False,False
+gradual,cicids2017,2,C2ST_R1,B,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,2,T1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,2,T1,B first,False,18.0,18.0,both,3.0,both,False,False
+recurring,cicids2017,2,T1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,2,T1,B return,False,26.0,,real only,1.0,real only,False,False
+recurring,cicids2017,2,KS_R0,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,cicids2017,2,KS_R0,B first,False,18.0,18.0,both,3.0,both,False,False
+recurring,cicids2017,2,KS_R0,A return,False,20.0,20.0,both,0.0,neither,True,True
+recurring,cicids2017,2,KS_R0,B return,False,26.0,26.0,both,1.0,both,False,False
+recurring,cicids2017,2,KS_R1,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,cicids2017,2,KS_R1,B first,False,16.0,18.0,both,1.0,both,False,False
+recurring,cicids2017,2,KS_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,2,KS_R1,B return,False,26.0,,real only,1.0,real only,False,False
+recurring,cicids2017,2,MMD_R0,A first,False,11.0,14.0,both,1.0,both,False,False
+recurring,cicids2017,2,MMD_R0,B first,False,18.0,18.0,both,3.0,both,False,False
+recurring,cicids2017,2,MMD_R0,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,2,MMD_R0,B return,False,26.0,,real only,1.0,real only,False,False
+recurring,cicids2017,2,MMD_R1,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,cicids2017,2,MMD_R1,B first,False,16.0,18.0,both,1.0,both,False,False
+recurring,cicids2017,2,MMD_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,2,MMD_R1,B return,False,26.0,26.0,both,1.0,both,False,False
+recurring,cicids2017,2,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,2,C2ST_R0,B first,False,18.0,18.0,both,3.0,both,False,False
+recurring,cicids2017,2,C2ST_R0,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,2,C2ST_R0,B return,False,26.0,,real only,1.0,real only,False,False
+recurring,cicids2017,2,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,2,C2ST_R1,B first,False,18.0,18.0,both,3.0,both,False,False
+recurring,cicids2017,2,C2ST_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,2,C2ST_R1,B return,False,26.0,29.0,both,1.0,both,False,False
+gradual,cicids2017,3,T1,A,False,,,neither,,neither,False,False
+gradual,cicids2017,3,T1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,3,KS_R0,A,False,,,neither,,neither,False,False
+gradual,cicids2017,3,KS_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,3,KS_R1,A,False,,,neither,,neither,False,False
+gradual,cicids2017,3,KS_R1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,3,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,cicids2017,3,MMD_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,3,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,cicids2017,3,MMD_R1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,3,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,cicids2017,3,C2ST_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,cicids2017,3,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,cicids2017,3,C2ST_R1,B,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,3,T1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,T1,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,T1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,3,T1,B return,False,29.0,,real only,4.0,real only,False,False
+recurring,cicids2017,3,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,KS_R0,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,3,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,cicids2017,3,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,KS_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,3,KS_R1,B return,False,25.0,25.0,both,0.0,control only,True,True
+recurring,cicids2017,3,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,MMD_R0,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,3,MMD_R0,B return,False,25.0,25.0,both,0.0,neither,True,True
+recurring,cicids2017,3,MMD_R1,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,cicids2017,3,MMD_R1,B first,False,18.0,,real only,3.0,real only,False,False
+recurring,cicids2017,3,MMD_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,3,MMD_R1,B return,False,26.0,,real only,1.0,real only,False,False
+recurring,cicids2017,3,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,C2ST_R0,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,3,C2ST_R0,B return,False,25.0,25.0,both,0.0,both,True,True
+recurring,cicids2017,3,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,cicids2017,3,C2ST_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,cicids2017,3,C2ST_R1,B return,False,26.0,27.0,both,1.0,both,False,False
+gradual,cicids2017,4,T1,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,cicids2017,4,T1,B,False,26.0,26.0,both,6.0,both,False,False
+gradual,cicids2017,4,KS_R0,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,cicids2017,4,KS_R0,B,False,26.0,26.0,both,6.0,both,False,False
+gradual,cicids2017,4,KS_R1,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,cicids2017,4,KS_R1,B,False,25.0,26.0,both,5.0,both,False,False
+gradual,cicids2017,4,MMD_R0,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,cicids2017,4,MMD_R0,B,False,25.0,26.0,both,5.0,both,False,False
+gradual,cicids2017,4,MMD_R1,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,cicids2017,4,MMD_R1,B,False,25.0,26.0,both,5.0,both,False,False
+gradual,cicids2017,4,C2ST_R0,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,cicids2017,4,C2ST_R0,B,False,22.0,22.0,both,2.0,both,False,False
+gradual,cicids2017,4,C2ST_R1,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,cicids2017,4,C2ST_R1,B,False,21.0,21.0,both,1.0,both,False,False
+recurring,cicids2017,4,T1,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,cicids2017,4,T1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,4,T1,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,4,T1,B return,False,25.0,26.0,both,0.0,both,True,False
+recurring,cicids2017,4,KS_R0,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,cicids2017,4,KS_R0,B first,False,16.0,17.0,both,1.0,both,False,False
+recurring,cicids2017,4,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,4,KS_R0,B return,False,26.0,26.0,both,1.0,both,False,False
+recurring,cicids2017,4,KS_R1,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,cicids2017,4,KS_R1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,4,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,cicids2017,4,KS_R1,B return,False,25.0,26.0,both,0.0,both,True,False
+recurring,cicids2017,4,MMD_R0,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,cicids2017,4,MMD_R0,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,4,MMD_R0,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,cicids2017,4,MMD_R0,B return,False,26.0,26.0,both,1.0,both,False,False
+recurring,cicids2017,4,MMD_R1,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,cicids2017,4,MMD_R1,B first,False,17.0,17.0,both,2.0,both,False,False
+recurring,cicids2017,4,MMD_R1,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,cicids2017,4,MMD_R1,B return,False,26.0,26.0,both,1.0,both,False,False
+recurring,cicids2017,4,C2ST_R0,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,cicids2017,4,C2ST_R0,B first,False,16.0,16.0,both,1.0,both,False,False
+recurring,cicids2017,4,C2ST_R0,A return,False,21.0,22.0,both,1.0,both,False,False
+recurring,cicids2017,4,C2ST_R0,B return,False,26.0,26.0,both,1.0,both,False,False
+recurring,cicids2017,4,C2ST_R1,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,cicids2017,4,C2ST_R1,B first,False,15.0,15.0,both,0.0,both,True,True
+recurring,cicids2017,4,C2ST_R1,A return,False,21.0,21.0,both,1.0,both,False,False
+recurring,cicids2017,4,C2ST_R1,B return,False,25.0,25.0,both,0.0,both,True,True
+gradual,cse_cic_ids2018,0,T1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,T1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,KS_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,KS_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,KS_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,KS_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,0,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,T1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,T1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,T1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,T1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,0,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,T1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,T1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,KS_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,KS_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,KS_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,KS_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,1,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,T1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,T1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,T1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,T1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,1,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,T1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,T1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,KS_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,KS_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,KS_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,KS_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,2,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,T1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,T1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,T1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,T1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,2,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,T1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,T1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,KS_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,KS_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,KS_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,KS_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,3,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,T1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,T1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,T1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,T1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,3,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,T1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,T1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,KS_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,KS_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,KS_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,KS_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,cse_cic_ids2018,4,C2ST_R1,A,False,19.0,,real only,9.0,real only,False,False
+gradual,cse_cic_ids2018,4,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,T1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,T1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,T1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,T1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,C2ST_R1,A first,False,14.0,,real only,4.0,real only,False,False
+recurring,cse_cic_ids2018,4,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,cse_cic_ids2018,4,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,ctu_13,0,T1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,ctu_13,0,T1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,ctu_13,0,KS_R0,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,ctu_13,0,KS_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,ctu_13,0,KS_R1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,ctu_13,0,KS_R1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,ctu_13,0,MMD_R0,A,False,,14.0,control only,,control only,False,False
+gradual,ctu_13,0,MMD_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,ctu_13,0,MMD_R1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,ctu_13,0,MMD_R1,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,ctu_13,0,C2ST_R0,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,ctu_13,0,C2ST_R0,B,False,22.0,22.0,both,2.0,both,False,False
+gradual,ctu_13,0,C2ST_R1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,ctu_13,0,C2ST_R1,B,False,22.0,22.0,both,2.0,both,False,False
+recurring,ctu_13,0,T1,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,ctu_13,0,T1,B first,False,,17.0,control only,,control only,False,False
+recurring,ctu_13,0,T1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,ctu_13,0,T1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,0,KS_R0,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,ctu_13,0,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,0,KS_R0,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,ctu_13,0,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,0,KS_R1,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,ctu_13,0,KS_R1,B first,False,,16.0,control only,,control only,False,False
+recurring,ctu_13,0,KS_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,ctu_13,0,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,0,MMD_R0,A first,False,,14.0,control only,,control only,False,False
+recurring,ctu_13,0,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,0,MMD_R0,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,ctu_13,0,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,0,MMD_R1,A first,False,,14.0,control only,,control only,False,False
+recurring,ctu_13,0,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,0,MMD_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,ctu_13,0,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,0,C2ST_R0,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,ctu_13,0,C2ST_R0,B first,False,16.0,16.0,both,1.0,both,False,False
+recurring,ctu_13,0,C2ST_R0,A return,False,22.0,22.0,both,2.0,both,False,False
+recurring,ctu_13,0,C2ST_R0,B return,False,25.0,25.0,both,0.0,neither,True,True
+recurring,ctu_13,0,C2ST_R1,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,ctu_13,0,C2ST_R1,B first,False,16.0,16.0,both,1.0,both,False,False
+recurring,ctu_13,0,C2ST_R1,A return,False,22.0,22.0,both,2.0,both,False,False
+recurring,ctu_13,0,C2ST_R1,B return,False,25.0,25.0,both,0.0,neither,True,True
+gradual,ctu_13,1,T1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,1,T1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,1,KS_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,1,KS_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,1,KS_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,1,KS_R1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,1,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,1,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,1,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,1,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,1,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,1,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,1,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,1,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,ctu_13,1,T1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,T1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,T1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,T1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,1,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,1,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,ctu_13,2,T1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,2,T1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,2,KS_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,2,KS_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,2,KS_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,2,KS_R1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,2,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,2,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,2,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,2,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,2,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,2,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,2,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,2,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,ctu_13,2,T1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,T1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,T1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,T1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,2,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,2,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,ctu_13,3,T1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,3,T1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,3,KS_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,3,KS_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,3,KS_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,3,KS_R1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,3,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,3,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,3,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,3,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,3,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,3,C2ST_R0,B,False,26.0,,real only,6.0,real only,False,False
+gradual,ctu_13,3,C2ST_R1,A,False,12.0,13.0,both,2.0,both,False,False
+gradual,ctu_13,3,C2ST_R1,B,False,24.0,26.0,both,4.0,both,False,False
+recurring,ctu_13,3,T1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,T1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,T1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,T1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,3,C2ST_R0,B first,False,16.0,,real only,1.0,real only,False,False
+recurring,ctu_13,3,C2ST_R0,A return,False,24.0,,real only,4.0,real only,False,False
+recurring,ctu_13,3,C2ST_R0,B return,False,26.0,,real only,1.0,real only,False,False
+recurring,ctu_13,3,C2ST_R1,A first,False,12.0,13.0,both,2.0,both,False,False
+recurring,ctu_13,3,C2ST_R1,B first,False,,15.0,control only,,control only,False,True
+recurring,ctu_13,3,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,3,C2ST_R1,B return,False,26.0,26.0,both,1.0,both,False,False
+gradual,ctu_13,4,T1,A,False,14.0,,real only,4.0,real only,False,False
+gradual,ctu_13,4,T1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,4,KS_R0,A,False,12.0,,real only,2.0,real only,False,False
+gradual,ctu_13,4,KS_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,4,KS_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,4,KS_R1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,4,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,4,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,ctu_13,4,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,4,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,ctu_13,4,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,ctu_13,4,C2ST_R0,B,False,24.0,24.0,both,4.0,both,False,False
+gradual,ctu_13,4,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,ctu_13,4,C2ST_R1,B,False,24.0,24.0,both,4.0,both,False,False
+recurring,ctu_13,4,T1,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,ctu_13,4,T1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,T1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,T1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,KS_R0,A first,False,10.0,,real only,0.0,neither,True,False
+recurring,ctu_13,4,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,C2ST_R0,A return,False,24.0,24.0,both,4.0,both,False,False
+recurring,ctu_13,4,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,ctu_13,4,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,ctu_13,4,C2ST_R1,A return,False,24.0,24.0,both,4.0,both,False,False
+recurring,ctu_13,4,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,T1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,T1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,KS_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,KS_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,KS_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,KS_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,C2ST_R0,A,False,12.0,12.0,both,2.0,both,False,False
+gradual,5g_nidd,0,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,0,C2ST_R1,A,False,11.0,11.0,both,1.0,both,False,False
+gradual,5g_nidd,0,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,T1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,T1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,T1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,T1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,C2ST_R0,A first,False,12.0,12.0,both,2.0,both,False,False
+recurring,5g_nidd,0,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,C2ST_R1,A first,False,11.0,11.0,both,1.0,both,False,False
+recurring,5g_nidd,0,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,0,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,T1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,T1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,KS_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,KS_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,KS_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,KS_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,1,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,T1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,T1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,T1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,T1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,1,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,T1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,T1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,KS_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,KS_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,KS_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,KS_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,2,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,T1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,T1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,T1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,T1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,2,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,T1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,T1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,KS_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,KS_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,KS_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,KS_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,3,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,5g_nidd,3,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,5g_nidd,3,C2ST_R1,A,False,16.0,,real only,6.0,real only,False,False
+gradual,5g_nidd,3,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,T1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,T1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,T1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,T1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,5g_nidd,3,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,5g_nidd,3,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,5g_nidd,3,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,5g_nidd,3,C2ST_R1,A first,False,12.0,,real only,2.0,real only,False,False
+recurring,5g_nidd,3,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,3,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,T1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,T1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,KS_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,KS_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,KS_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,KS_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,5g_nidd,4,C2ST_R0,A,False,16.0,16.0,both,6.0,both,False,False
+gradual,5g_nidd,4,C2ST_R0,B,False,20.0,20.0,both,0.0,both,True,True
+gradual,5g_nidd,4,C2ST_R1,A,False,16.0,16.0,both,6.0,both,False,False
+gradual,5g_nidd,4,C2ST_R1,B,False,20.0,20.0,both,0.0,both,True,True
+recurring,5g_nidd,4,T1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,T1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,T1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,T1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,C2ST_R0,B first,False,16.0,16.0,both,1.0,both,False,False
+recurring,5g_nidd,4,C2ST_R0,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,5g_nidd,4,C2ST_R0,B return,False,27.0,27.0,both,2.0,both,False,False
+recurring,5g_nidd,4,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,5g_nidd,4,C2ST_R1,B first,False,16.0,16.0,both,1.0,both,False,False
+recurring,5g_nidd,4,C2ST_R1,A return,False,20.0,20.0,both,0.0,both,True,True
+recurring,5g_nidd,4,C2ST_R1,B return,False,27.0,27.0,both,2.0,both,False,False
+gradual,kitsune,0,T1,A,False,,,neither,,neither,False,False
+gradual,kitsune,0,T1,B,False,,,neither,,neither,False,False
+gradual,kitsune,0,KS_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,0,KS_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,0,KS_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,0,KS_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,0,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,0,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,0,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,0,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,0,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,kitsune,0,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,kitsune,0,C2ST_R1,A,False,13.0,,real only,3.0,real only,False,False
+gradual,kitsune,0,C2ST_R1,B,False,23.0,,real only,3.0,real only,False,False
+recurring,kitsune,0,T1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,0,T1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,0,T1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,0,T1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,0,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,0,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,0,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,0,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,0,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,0,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,0,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,0,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,0,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,0,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,0,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,0,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,0,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,0,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,0,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,0,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,0,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,kitsune,0,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,kitsune,0,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,kitsune,0,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,kitsune,0,C2ST_R1,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,kitsune,0,C2ST_R1,B first,False,16.0,,real only,1.0,real only,False,False
+recurring,kitsune,0,C2ST_R1,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,kitsune,0,C2ST_R1,B return,False,26.0,,real only,1.0,real only,False,False
+gradual,kitsune,1,T1,A,False,,,neither,,neither,False,False
+gradual,kitsune,1,T1,B,False,,,neither,,neither,False,False
+gradual,kitsune,1,KS_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,1,KS_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,1,KS_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,1,KS_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,1,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,1,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,1,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,1,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,1,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,kitsune,1,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,kitsune,1,C2ST_R1,A,False,13.0,,real only,3.0,real only,False,False
+gradual,kitsune,1,C2ST_R1,B,False,24.0,,real only,4.0,real only,False,False
+recurring,kitsune,1,T1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,1,T1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,1,T1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,1,T1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,1,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,1,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,1,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,1,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,1,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,1,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,1,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,1,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,1,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,1,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,1,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,1,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,1,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,1,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,1,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,1,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,1,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,kitsune,1,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,kitsune,1,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,kitsune,1,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,kitsune,1,C2ST_R1,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,kitsune,1,C2ST_R1,B first,False,16.0,,real only,1.0,real only,False,False
+recurring,kitsune,1,C2ST_R1,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,kitsune,1,C2ST_R1,B return,False,26.0,,real only,1.0,real only,False,False
+gradual,kitsune,2,T1,A,False,,,neither,,neither,False,False
+gradual,kitsune,2,T1,B,False,,,neither,,neither,False,False
+gradual,kitsune,2,KS_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,2,KS_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,2,KS_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,2,KS_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,2,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,2,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,2,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,2,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,2,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,kitsune,2,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,kitsune,2,C2ST_R1,A,False,13.0,,real only,3.0,real only,False,False
+gradual,kitsune,2,C2ST_R1,B,False,22.0,,real only,2.0,real only,False,False
+recurring,kitsune,2,T1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,2,T1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,2,T1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,2,T1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,2,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,2,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,2,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,2,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,2,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,2,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,2,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,2,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,2,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,2,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,2,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,2,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,2,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,2,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,2,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,2,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,2,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,kitsune,2,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,kitsune,2,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,kitsune,2,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,kitsune,2,C2ST_R1,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,kitsune,2,C2ST_R1,B first,False,16.0,,real only,1.0,real only,False,False
+recurring,kitsune,2,C2ST_R1,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,kitsune,2,C2ST_R1,B return,False,26.0,,real only,1.0,real only,False,False
+gradual,kitsune,3,T1,A,False,,,neither,,neither,False,False
+gradual,kitsune,3,T1,B,False,,,neither,,neither,False,False
+gradual,kitsune,3,KS_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,3,KS_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,3,KS_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,3,KS_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,3,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,3,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,3,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,3,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,3,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,kitsune,3,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,kitsune,3,C2ST_R1,A,False,13.0,,real only,3.0,real only,False,False
+gradual,kitsune,3,C2ST_R1,B,False,23.0,,real only,3.0,real only,False,False
+recurring,kitsune,3,T1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,3,T1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,3,T1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,3,T1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,3,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,3,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,3,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,3,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,3,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,3,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,3,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,3,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,3,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,3,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,3,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,3,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,3,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,3,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,3,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,3,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,3,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,kitsune,3,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,kitsune,3,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,kitsune,3,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,kitsune,3,C2ST_R1,A first,False,13.0,,real only,3.0,real only,False,False
+recurring,kitsune,3,C2ST_R1,B first,False,16.0,,real only,1.0,real only,False,False
+recurring,kitsune,3,C2ST_R1,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,kitsune,3,C2ST_R1,B return,False,26.0,,real only,1.0,real only,False,False
+gradual,kitsune,4,T1,A,False,,,neither,,neither,False,False
+gradual,kitsune,4,T1,B,False,,,neither,,neither,False,False
+gradual,kitsune,4,KS_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,4,KS_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,4,KS_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,4,KS_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,4,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,kitsune,4,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,kitsune,4,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,kitsune,4,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,kitsune,4,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,kitsune,4,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,kitsune,4,C2ST_R1,A,False,13.0,,real only,3.0,real only,False,False
+gradual,kitsune,4,C2ST_R1,B,False,21.0,,real only,1.0,real only,False,False
+recurring,kitsune,4,T1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,4,T1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,4,T1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,4,T1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,4,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,4,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,4,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,4,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,4,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,4,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,4,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,4,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,4,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,kitsune,4,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,kitsune,4,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,kitsune,4,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,kitsune,4,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,kitsune,4,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,kitsune,4,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,kitsune,4,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,kitsune,4,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,kitsune,4,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,kitsune,4,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,kitsune,4,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,kitsune,4,C2ST_R1,A first,False,11.0,,real only,1.0,real only,False,False
+recurring,kitsune,4,C2ST_R1,B first,False,16.0,,real only,1.0,real only,False,False
+recurring,kitsune,4,C2ST_R1,A return,False,21.0,,real only,1.0,real only,False,False
+recurring,kitsune,4,C2ST_R1,B return,False,26.0,,real only,1.0,real only,False,False
+gradual,n_baiot,0,T1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,n_baiot,0,T1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,0,KS_R0,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,n_baiot,0,KS_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,0,KS_R1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,n_baiot,0,KS_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,0,MMD_R0,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,n_baiot,0,MMD_R0,B,False,23.0,23.0,both,3.0,both,False,False
+gradual,n_baiot,0,MMD_R1,A,False,14.0,14.0,both,4.0,both,False,False
+gradual,n_baiot,0,MMD_R1,B,False,23.0,23.0,both,3.0,both,False,False
+gradual,n_baiot,0,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,0,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,0,C2ST_R1,A,False,14.0,,real only,4.0,real only,False,False
+gradual,n_baiot,0,C2ST_R1,B,False,21.0,,real only,1.0,real only,False,False
+recurring,n_baiot,0,T1,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,n_baiot,0,T1,B first,False,19.0,19.0,both,4.0,both,False,False
+recurring,n_baiot,0,T1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,T1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,KS_R0,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,n_baiot,0,KS_R0,B first,False,19.0,19.0,both,4.0,both,False,False
+recurring,n_baiot,0,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,KS_R1,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,n_baiot,0,KS_R1,B first,False,19.0,19.0,both,4.0,both,False,False
+recurring,n_baiot,0,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,MMD_R0,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,n_baiot,0,MMD_R0,B first,False,19.0,19.0,both,4.0,both,False,False
+recurring,n_baiot,0,MMD_R0,A return,False,23.0,23.0,both,3.0,both,False,False
+recurring,n_baiot,0,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,MMD_R1,A first,False,14.0,14.0,both,4.0,both,False,False
+recurring,n_baiot,0,MMD_R1,B first,False,19.0,19.0,both,4.0,both,False,False
+recurring,n_baiot,0,MMD_R1,A return,False,23.0,23.0,both,3.0,both,False,False
+recurring,n_baiot,0,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,0,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,0,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,C2ST_R1,A first,False,14.0,,real only,4.0,real only,False,False
+recurring,n_baiot,0,C2ST_R1,B first,False,19.0,,real only,4.0,real only,False,False
+recurring,n_baiot,0,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,0,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,n_baiot,1,T1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,1,T1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,1,KS_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,1,KS_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,1,KS_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,1,KS_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,1,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,1,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,1,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,1,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,1,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,n_baiot,1,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,n_baiot,1,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,1,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,n_baiot,1,T1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,T1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,T1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,T1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,n_baiot,1,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,n_baiot,1,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,n_baiot,1,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,n_baiot,1,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,1,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,1,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,n_baiot,2,T1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,2,T1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,2,KS_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,2,KS_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,2,KS_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,2,KS_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,2,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,2,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,2,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,2,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,2,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,n_baiot,2,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,n_baiot,2,C2ST_R1,A,False,19.0,,real only,9.0,real only,False,False
+gradual,n_baiot,2,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,n_baiot,2,T1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,T1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,T1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,T1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,n_baiot,2,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,n_baiot,2,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,n_baiot,2,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,n_baiot,2,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,2,C2ST_R1,B first,False,19.0,,real only,4.0,real only,False,False
+recurring,n_baiot,2,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,2,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,n_baiot,3,T1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,3,T1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,3,KS_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,3,KS_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,3,KS_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,3,KS_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,3,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,3,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,3,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,3,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,3,C2ST_R0,A,True,,,neither,,neither,False,False
+gradual,n_baiot,3,C2ST_R0,B,True,,,neither,,neither,False,False
+gradual,n_baiot,3,C2ST_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,3,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,n_baiot,3,T1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,T1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,T1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,T1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,C2ST_R0,A first,True,,,neither,,neither,False,False
+recurring,n_baiot,3,C2ST_R0,B first,True,,,neither,,neither,False,False
+recurring,n_baiot,3,C2ST_R0,A return,True,,,neither,,neither,False,False
+recurring,n_baiot,3,C2ST_R0,B return,True,,,neither,,neither,False,False
+recurring,n_baiot,3,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,C2ST_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,3,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,3,C2ST_R1,B return,False,,,neither,,neither,False,False
+gradual,n_baiot,4,T1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,4,T1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,4,KS_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,4,KS_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,4,KS_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,4,KS_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,4,MMD_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,4,MMD_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,4,MMD_R1,A,False,,,neither,,neither,False,False
+gradual,n_baiot,4,MMD_R1,B,False,,,neither,,neither,False,False
+gradual,n_baiot,4,C2ST_R0,A,False,,,neither,,neither,False,False
+gradual,n_baiot,4,C2ST_R0,B,False,,,neither,,neither,False,False
+gradual,n_baiot,4,C2ST_R1,A,False,18.0,,real only,8.0,real only,False,False
+gradual,n_baiot,4,C2ST_R1,B,False,,,neither,,neither,False,False
+recurring,n_baiot,4,T1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,T1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,T1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,T1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,KS_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,KS_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,KS_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,KS_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,KS_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,KS_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,KS_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,KS_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,MMD_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,MMD_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,MMD_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,MMD_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,MMD_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,MMD_R1,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,MMD_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,MMD_R1,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,C2ST_R0,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,C2ST_R0,B first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,C2ST_R0,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,C2ST_R0,B return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,C2ST_R1,A first,False,,,neither,,neither,False,False
+recurring,n_baiot,4,C2ST_R1,B first,False,18.0,,real only,3.0,real only,False,False
+recurring,n_baiot,4,C2ST_R1,A return,False,,,neither,,neither,False,False
+recurring,n_baiot,4,C2ST_R1,B return,False,,,neither,,neither,False,False

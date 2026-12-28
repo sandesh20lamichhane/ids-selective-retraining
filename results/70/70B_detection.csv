@@ -1,0 +1,43 @@
+pattern,trigger,event,events,both,real only,control only,neither,median_delay,strict: both,strict: real only,strict: control only,strict: neither,border_alarms,control_border_alarms,datasets_with_positive_lead,datasets_with_positive_lead_strict,events_with_threshold_1
+gradual,T1,A,40,8,1,0,31,4.0,8,1,0,31,0,0,1,1,0
+gradual,T1,B,40,7,0,0,33,6.0,7,0,0,33,3,3,0,0,0
+gradual,KS_R0,A,40,8,1,0,31,4.0,8,1,0,31,0,0,1,1,0
+gradual,KS_R0,B,40,7,0,0,33,6.0,7,0,0,33,3,3,0,0,0
+gradual,KS_R1,A,40,8,0,0,32,4.5,8,0,0,32,0,0,0,0,0
+gradual,KS_R1,B,40,7,0,0,33,1.0,7,0,0,33,3,3,0,0,0
+gradual,MMD_R0,A,40,6,0,1,33,4.0,6,0,1,33,0,0,0,0,0
+gradual,MMD_R0,B,40,7,0,0,33,3.0,7,0,0,33,3,3,0,0,0
+gradual,MMD_R1,A,40,7,0,0,33,4.0,7,0,0,33,0,0,0,0,0
+gradual,MMD_R1,B,40,7,0,0,33,3.0,7,0,0,33,3,3,0,0,0
+gradual,C2ST_R0,A,40,7,0,0,33,6.0,7,0,0,33,0,0,0,0,11
+gradual,C2ST_R0,B,40,8,1,0,31,2.0,8,1,0,31,3,3,1,1,11
+gradual,C2ST_R1,A,40,8,11,0,21,4.0,8,11,0,21,0,0,5,5,0
+gradual,C2ST_R1,B,40,10,6,1,23,2.5,10,6,1,23,3,3,2,2,0
+recurring,T1,A first,40,4,1,0,35,1.0,4,1,0,35,0,0,1,1,0
+recurring,T1,B first,40,6,0,1,33,2.0,5,0,1,34,1,1,0,0,0
+recurring,T1,A return,40,3,1,0,36,0.0,3,1,0,36,3,3,1,1,0
+recurring,T1,B return,40,3,2,1,34,3.0,3,2,1,34,1,0,1,1,0
+recurring,KS_R0,A first,40,4,2,0,34,1.0,4,1,0,35,1,0,2,1,0
+recurring,KS_R0,B first,40,6,0,0,34,2.0,5,0,0,35,1,1,0,0,0
+recurring,KS_R0,A return,40,3,1,0,36,0.0,2,1,0,37,3,3,1,1,0
+recurring,KS_R0,B return,40,4,0,1,35,2.0,4,0,1,35,0,0,0,0,0
+recurring,KS_R1,A first,40,4,1,0,35,1.0,4,1,0,35,0,0,1,1,0
+recurring,KS_R1,B first,40,6,0,1,33,2.0,5,0,1,34,1,1,0,0,0
+recurring,KS_R1,A return,40,4,0,1,35,0.0,4,0,1,35,3,3,0,0,0
+recurring,KS_R1,B return,40,4,1,0,35,1.0,3,1,1,35,2,1,1,0,0
+recurring,MMD_R0,A first,40,4,0,1,35,1.0,4,0,1,35,0,0,0,0,0
+recurring,MMD_R0,B first,40,5,0,0,35,2.0,5,0,0,35,0,0,0,0,0
+recurring,MMD_R0,A return,40,4,2,0,34,0.5,4,2,0,34,3,3,1,1,0
+recurring,MMD_R0,B return,40,3,1,1,35,1.0,2,1,0,37,1,2,0,1,0
+recurring,MMD_R1,A first,40,3,2,1,34,1.0,3,2,1,34,0,0,1,1,0
+recurring,MMD_R1,B first,40,5,1,0,34,2.0,5,1,0,34,0,0,1,1,0
+recurring,MMD_R1,A return,40,5,1,1,33,0.5,5,1,1,33,3,3,1,1,0
+recurring,MMD_R1,B return,40,3,2,0,35,1.0,3,2,0,35,0,0,1,1,0
+recurring,C2ST_R0,A first,40,3,0,0,37,2.0,3,0,0,37,0,0,0,0,11
+recurring,C2ST_R0,B first,40,6,1,0,33,1.0,6,1,0,33,0,0,1,1,11
+recurring,C2ST_R0,A return,40,6,2,0,32,0.5,6,1,0,33,4,3,2,1,11
+recurring,C2ST_R0,B return,40,6,2,0,32,1.0,5,2,0,33,2,2,2,2,11
+recurring,C2ST_R1,A first,40,4,8,0,28,1.5,4,8,0,28,0,0,4,4,0
+recurring,C2ST_R1,B first,40,6,9,1,24,1.0,6,9,1,24,1,2,3,3,0
+recurring,C2ST_R1,A return,40,8,5,1,26,1.0,8,5,1,26,3,3,1,1,0
+recurring,C2ST_R1,B return,40,7,6,0,27,1.0,6,5,0,29,3,2,2,1,0
