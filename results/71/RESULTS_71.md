@@ -1,6 +1,6 @@
 # Notebook 71: final audit, results
 
-**Run by Sandesh on 2026-12-28, 16:23 to 18:12 UTC, in one session on 8 cores. Reviewed and closed by Sandesh on 2026-12-28, with the two wording corrections listed in section 8.** Code commit 1ecf6b9, plan `design/PLAN_71.md` frozen at fe3c609. An audit of notebooks 42 to 49 and 70. It adds no experiment, dataset, detector or test, and the repeat is not new evidence: same data, same streams, same seeds. Notebook 45 stays the primary analysis with its original result files.
+**Run by Sandesh on 2026-12-28, 16:23 to 18:12 UTC, in one session on 8 cores. Reviewed and closed by Sandesh on 2026-12-28, with the wording corrections listed in section 8.** Code commit 1ecf6b9, plan `design/PLAN_71.md` frozen at fe3c609. An audit of notebooks 42 to 49 and 70. It adds no experiment, dataset, detector or test, and the repeat is not new evidence: same data, same streams, same seeds. Notebook 45 stays the primary analysis with its original result files.
 
 ## 1. Main results
 
