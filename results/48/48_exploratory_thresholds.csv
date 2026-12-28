@@ -1,0 +1,3 @@
+config,streams,tau_at_least_099,tau_exactly_1,tau_median,tau_max,highest_score,exceedances_where_tau_is_1,datasets_where_tau_is_1,datasets_where_tau_at_least_099
+C2ST_R0,40,21,11,0.999151,1.0,1.0,0,"{'5g_nidd': 1, 'kitsune': 5, 'n_baiot': 3, 'unsw_nb15_full': 2}","{'5g_nidd': 3, 'cicids2017': 0, 'cse_cic_ids2018': 0, 'ctu_13': 0, 'kitsune': 5, 'n_baiot': 5, 'ton_iot_full': 5, 'unsw_nb15_full': 3}"
+C2ST_R1,40,21,0,0.9969865,0.9990495325,1.0,0,{},"{'5g_nidd': 3, 'cicids2017': 0, 'cse_cic_ids2018': 0, 'ctu_13': 0, 'kitsune': 5, 'n_baiot': 5, 'ton_iot_full': 5, 'unsw_nb15_full': 3}"
