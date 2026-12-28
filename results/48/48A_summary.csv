@@ -1,0 +1,8 @@
+config,undefined_events,events,both,real only,control only,neither,median_delay,mean_delay_missed_10,degraded_events,degraded_detected,first_alarm_while_degraded,real_above_control,tied
+T1,0,80,15,1,0,64,4.0,8.7625,52,15,15,,
+KS_R0,0,80,15,1,0,64,4.0,8.7125,52,15,15,0.465,0.0125
+KS_R1,0,80,15,0,0,65,1.0,8.7375,52,14,14,0.7,0.0125
+MMD_R0,0,80,13,0,1,66,1.0,8.8375,52,11,11,0.525,0.0125
+MMD_R1,0,80,13,1,1,65,1.0,8.7,52,12,12,0.6950000000000001,0.0125
+C2ST_R0,0,80,15,1,0,64,3.0,8.7125,52,15,15,0.48,0.0625
+C2ST_R1,0,80,18,17,1,44,2.0,6.9875,52,26,26,1.0,0.0

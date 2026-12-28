@@ -1,0 +1,5 @@
+config,events,below the gap,equal to the gap,inconclusive,control over the threshold,events_10_of_10,events_9_of_10,median_necessary_share
+KS_R0,80,641.0,0.0,44.0,115.0,55,3,0.279395290198529
+KS_R1,80,647.0,0.0,37.0,116.0,56,2,0.27671739693517283
+MMD_R0,80,649.0,0.0,46.0,105.0,58,3,0.2607583329326395
+MMD_R1,80,651.0,0.0,49.0,100.0,58,3,0.24185367994815626

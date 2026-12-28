@@ -1,0 +1,406 @@
+{
+ "code_commit": "0f79d1e166b92047f80a52bf94b38f49d318e91f",
+ "design_commit": "4a35298d6b412f3447c27addaff6ea00125d46a0",
+ "approval_commit": "0f79d1e166b92047f80a52bf94b38f49d318e91f",
+ "plan": "design/PLAN_48.md",
+ "plan_sha256": "f6bb957183669f738d9a64155798680eb9f388a317442a9ac2dfac1e3ec0a8b9",
+ "prereg_commit": "d4d05f2d37a949fb6007e3377489e407a69835e6",
+ "status": "exploratory, designed after notebooks 45, 46 and 47",
+ "seeds": {
+  "base": 4500,
+  "rule": "base + 10 * dataset number + stream"
+ },
+ "undefined": {
+  "unsw_nb15_full": [],
+  "ton_iot_full": [],
+  "cicids2017": [],
+  "cse_cic_ids2018": [],
+  "ctu_13": [],
+  "5g_nidd": [],
+  "kitsune": [],
+  "n_baiot": []
+ },
+ "calibration": {
+  "unsw_nb15_full": [
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 55
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 55
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 54
+   }
+  ],
+  "ton_iot_full": [
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 56
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 55
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 54
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 54
+   }
+  ],
+  "cicids2017": [
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 52
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 54
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 52
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   }
+  ],
+  "cse_cic_ids2018": [
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 56
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 54
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   }
+  ],
+  "ctu_13": [
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 56
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 51
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 58
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 52
+   }
+  ],
+  "5g_nidd": [
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 56
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 54
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 56
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 52
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 52
+   }
+  ],
+  "kitsune": [
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 56
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 54
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 52
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   }
+  ],
+  "n_baiot": [
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 52
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 54
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 53
+   },
+   {
+    "disjoint": 6,
+    "random": 200,
+    "distinct_known_rows": 900,
+    "most_uses_of_one_row": 57
+   }
+  ]
+ },
+ "seconds_a": {
+  "unsw_nb15_full": [
+   93,
+   89,
+   87,
+   98,
+   103
+  ],
+  "ton_iot_full": [
+   106,
+   101,
+   97,
+   97,
+   105
+  ],
+  "cicids2017": [
+   110,
+   132,
+   130,
+   119,
+   130
+  ],
+  "cse_cic_ids2018": [
+   110,
+   103,
+   100,
+   99,
+   102
+  ],
+  "ctu_13": [
+   56,
+   54,
+   52,
+   57,
+   55
+  ],
+  "5g_nidd": [
+   118,
+   99,
+   97,
+   100,
+   110
+  ],
+  "kitsune": [
+   145,
+   144,
+   147,
+   148,
+   143
+  ],
+  "n_baiot": [
+   136,
+   142,
+   142,
+   143,
+   142
+  ]
+ },
+ "seconds_b": {
+  "unsw_nb15_full": [
+   2,
+   2,
+   2,
+   9,
+   5
+  ],
+  "ton_iot_full": [
+   8,
+   2,
+   5,
+   2,
+   6
+  ],
+  "cicids2017": [
+   2,
+   27,
+   26,
+   23,
+   26
+  ],
+  "cse_cic_ids2018": [
+   6,
+   2,
+   2,
+   2,
+   4
+  ],
+  "ctu_13": [
+   31,
+   2,
+   2,
+   14,
+   13
+  ],
+  "5g_nidd": [
+   15,
+   2,
+   2,
+   5,
+   7
+  ],
+  "kitsune": [
+   8,
+   15,
+   6,
+   9,
+   7
+  ],
+  "n_baiot": [
+   19,
+   2,
+   7,
+   2,
+   6
+  ]
+ },
+ "processes": 8,
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "sklearn": "1.6.1",
+  "scipy": "1.16.3",
+  "joblib": "1.6.0"
+ }
+}
