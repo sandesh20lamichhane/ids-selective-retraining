@@ -3,8 +3,14 @@
 Checks the revised design: R0 and R1 have the same size and differ only in their last 5% of rows (benign or known
 attacks); both use the same calibration windows; no known-attack row is in both a reference and a calibration window.
 Compares reference sizes 2,000 and 8,000 for KS and MMD, and what happens to a threshold once an alarm has replaced the
-reference by one 2,000-row window. The oracle follows the definition in the plan.
-Run: python design/limits_48b.py -> design/limits_48b.csv, design/limits_48b_update.csv
+reference by one 2,000-row window. The replacement is forced (first quiet window), not caused by an alarm, so
+limits_48b_update.csv holds single-window threshold exceedances and not operational false-alarm rates.
+The oracle follows PLAN_48 section 5: one threshold per model, computed from that model's scores of the full calibration
+set (corrected 2026-12-28; the first version alternated the two models over the calibration windows and used one shared
+threshold), and benign negatives outside every reference. Smaller than the planned experiment: 60 random calibration
+windows and 600 known calibration rows, against 200 and 900.
+Run: python design/limits_48b.py [--oracle] -> design/limits_48b.csv, design/limits_48b_update.csv
+(--oracle recomputes only the oracle rows of limits_48b.csv, on the same synthetic streams)
 """
 import os
 os.environ.setdefault('OMP_NUM_THREADS', '1')
@@ -53,7 +59,7 @@ def pair2(v, tau):
 
 
 def one(args):
-    variation, s = args
+    variation, s, oracle_only = args
     rng = np.random.default_rng([4801, int(100 * variation), s])
     warm = np.vstack([benign(rng, 2_000, variation) for _ in range(5)])
     pool = np.vstack([benign(rng, 2_000, variation) for _ in range(6)])
@@ -69,7 +75,7 @@ def one(args):
     real = {k: [np.vstack([b, n]) for b, n in zip(B, nov[k])] for k in FAMILIES}
     folds = np.random.default_rng(1).permutation(np.arange(WIN) % 2)
     mm, rows, upd = MMD(warm), [], []
-    for size in (2_000, 8_000):
+    for size in () if oracle_only else (2_000, 8_000):
         n_known = size // 20; common = warm[order[:size - n_known]]
         refs = {'R0': np.vstack([common, warm[order[size - n_known:size]]]), 'R1': np.vstack([common, known[:n_known]])}
         for rname, ref in refs.items():
@@ -84,7 +90,7 @@ def one(args):
                     r = [fn(w) for w in real[k]]
                     rows.append(dict(variation=variation, stream=s, size=size, reference=rname, detector=d, family=k,
                                      real=pair2(r, tau), control=pair2(c, tau), quiet_exceed=np.mean(np.array(q) > tau),
-                                     control_exceed=np.mean(np.array(c) > tau), paired_higher=np.mean(np.array(r) > np.array(c)),
+                                     control_exceed=np.mean(np.array(c) > tau), paired_higher=np.mean((np.array(r) > np.array(c)) + 0.5 * (np.array(r) == np.array(c))),
                                      rise=np.median(np.array(r) - c), gap=np.median(tau - np.array(c))))
                 if d != 'c2st':                                      # after an alarm the reference is one 2,000-row window
                     if d == 'ks':
@@ -94,26 +100,35 @@ def one(args):
                     upd.append(dict(variation=variation, stream=s, size=size, reference=rname, detector=d,
                                     before=np.mean(np.array(q[1:]) > tau), after=np.mean(np.array(after) > tau),
                                     score_before=np.median(q[1:]), score_after=np.median(after), tau=tau))
-    base = np.vstack([warm[:4_000], family(rng, 500, 'seen')])        # known rows used nowhere else
+    free = order[2_000:]                                              # benign rows outside the 2,000-row references
+    base = np.vstack([warm[free[:4_000]], family(rng, 500, 'seen')])  # known rows used nowhere else
     for k in FAMILIES:
-        m = {f: hgb(np.vstack([base] + [nov[k][t] for t in range(10) if t % 2 != f]),
-                    np.r_[np.zeros(4_500), np.ones(500)], None) for f in (0, 1)}
-        flag = lambda L: np.array([(m[t % 2].predict_proba(w)[:, 1] >= 0.5).mean() for t, w in enumerate(L)])
-        tau = max(0.005, flag(cal).max(), np.quantile(flag(rnd), 0.999)); r, c, q = flag(real[k]), flag(ctrl), flag(quiet)
+        fl = {}
+        for f in (0, 1):                                              # model f scores windows of parity f only
+            m = hgb(np.vstack([base] + [nov[k][t] for t in range(10) if t % 2 != f]), np.r_[np.zeros(4_500), np.ones(500)], None)
+            share = lambda L: np.array([(m.predict_proba(w)[:, 1] >= 0.5).mean() for w in L])
+            fl[f] = {n: share(L) for n, L in dict(cal=cal, rnd=rnd, real=real[k], ctrl=ctrl, quiet=quiet).items()}
+        taus = np.array([max(0.005, fl[f]['cal'].max(), np.quantile(fl[f]['rnd'], 0.999)) for f in (0, 1)])
+        par = np.arange(10) % 2; pick = lambda n: np.where(par == 0, fl[0][n], fl[1][n]); tau = taus[par]
+        r, c, q = pick('real'), pick('ctrl'), pick('quiet')
         rows.append(dict(variation=variation, stream=s, size=0, reference='-', detector='oracle', family=k, real=pair2(r, tau),
                          control=pair2(c, tau), quiet_exceed=(q > tau).mean(), control_exceed=(c > tau).mean(),
-                         paired_higher=(r > c).mean(), rise=np.median(r - c), gap=np.median(tau - c)))
+                         paired_higher=((r > c) + 0.5 * (r == c)).mean(), rise=np.median(r - c), gap=np.median(tau - c)))
     return rows, upd
 
 
 if __name__ == '__main__':
     with Pool(4) as p:
-        res = p.map(one, [(v, s) for s in range(STREAMS) for v in (0.0, 0.15)], chunksize=1)
+        res = p.map(one, [(v, s, '--oracle' in sys.argv) for s in range(STREAMS) for v in (0.0, 0.15)], chunksize=1)
     D = pd.DataFrame([r for a, _ in res for r in a]); U = pd.DataFrame([r for _, b in res for r in b])
     G = D.groupby(['variation', 'detector', 'size', 'reference', 'family'], sort=False).agg(
         events=('real', 'size'), real=('real', 'sum'), control=('control', 'sum'), quiet_exceed=('quiet_exceed', 'mean'),
         control_exceed=('control_exceed', 'mean'), paired_higher=('paired_higher', 'mean'), rise=('rise', 'median'),
         gap=('gap', 'median')).reset_index()
+    if '--oracle' in sys.argv:
+        old = pd.read_csv('design/limits_48b.csv'); G = pd.concat([old[old.detector != 'oracle'], G])
+        G.sort_values('variation', kind='stable').to_csv('design/limits_48b.csv', index=False, float_format='%.5f')
+        print(G[G.detector == 'oracle'].to_string()); sys.exit()
     H = U.groupby(['variation', 'detector', 'size', 'reference'], sort=False)[['before', 'after', 'score_before', 'score_after', 'tau']].mean().reset_index()
     G.to_csv('design/limits_48b.csv', index=False, float_format='%.5f'); H.to_csv('design/limits_48b_update.csv', index=False, float_format='%.5f')
     print(G.to_string()); print(H.to_string())

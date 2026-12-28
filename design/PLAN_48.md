@@ -1,26 +1,38 @@
 # Notebook 48: independent drift detectors, their limits, and their retraining performance
 
-**Revision 1, 2026-12-28, for Sandesh's approval.** The first draft is commit 896de97. Sandesh chose to revise it and keep both
-references. **Nothing has been built for or run on real data.** Only synthetic data was used (`design/limits_48.py`,
-`design/limits_48b.py`). The commit that records the approval becomes the plan of record; later changes are dated revisions.
+**Revision 2, 2026-12-28, for Sandesh's approval.** The first draft is commit 896de97 and revision 1 is e3ac653. Sandesh kept the
+2,000-row references, R0 and R1, all six configurations and both parts, and asked for the corrections below. **Nothing has been run on
+real data.** The notebook was built and tested on synthetic data only. The commit that records the approval becomes the plan of record; later
+changes are dated revisions.
 
-## 0. What changed in revision 1
+## 0. What changed
 
-| Issue in the review | Change |
+**Revision 2.** No experiment was added and no setting of a detector changed.
+
+| Point in the review of revision 1 | Correction |
 |---|---|
-| R1 leaves 474 known-attack rows for 600 calibration places | Correct. References now have 2,000 rows, so R1 needs only 100 known rows. The other 900 serve calibration, and the six disjoint windows (600 rows) reuse none. |
-| R0 and R1 differ in reference and calibration | R0 and R1 now have the same size, share 1,900 rows, differ only in the last 100, and use identical calibration windows. T1 stays separate, as published. |
-| C2ST goes from 4,000 to 2,000 reference rows after an alarm | Always 2,000 reference rows, before and after an update. The same now holds for KS and MMD (reason in section 2). |
-| The same calibration procedure does not give the same false-alarm rate | The claim is removed. Achieved rates are reported per detector, on quiet windows and matched controls. A common target rate cannot be calibrated here (section 3). |
-| Unadjusted p-values in the decision rule | Removed. One Holm family of six per part, fixed now. Detectors and references are compared directly, by paired effects. |
-| Oracle undefined | Cutoff, training rows, calibration and reading fixed in section 5. |
-| Bound and event wording | 10 of 10 and 9 of 10 windows counted separately; "inconclusive" when the bound does not settle it; special cases named; the general expression is replaced by the review's version for 100 replaced rows. |
+| Ties in the threshold-free measure | 1 for real above control, 0.5 for a tie, 0 for real below. Scores within 1e-9 are tied. The share of ties is reported, and identical windows give exactly 0.5 (section 3). |
+| Holm floor | Revision 1 said that no configuration could reach 0.05 with six or fewer nonzero datasets. That holds only for the first step. Section 8 now gives the attainable value at every step. |
+| Forced reference replacement described as false alarms | Reworded. The simulation replaced the reference on purpose, without an alarm, and counted single windows. These are threshold exceedances and not operational false-alarm rates (below and section 12). In the experiment, exceedances, alarms and reference updates are counted separately. |
+| Oracle threshold in the simulation | The script alternated two models over the calibration windows and used one shared threshold. It now computes one threshold per model from the full calibration set, as section 5 says. The results were computed again (below). |
+| Oracle overlaps and readings | Overlap is defined per fitted model. Its benign rows are outside R0, R1 and calibration. "Could not reach" is said only of the fixed reference. |
+| Undefined MMD bandwidth | The configuration is excluded for that stream and counted. It is no longer scored as 0, which would have looked like a silent detector. |
+| Equality with the bound | Its own status, counted separately. So are windows whose control is already over the threshold. |
+| Grouped C2ST folds | Every fold needs at least 100 rows of each class, so both classes occur in training and evaluation. An infeasible window is reported, and the main comparison keeps it. |
+| Calibration windows | Only the six disjoint windows share no rows. Rows recur across the 200 random ones. |
 
-**One departure from the review.** It suggested 10,000 or 8,000 rows for KS and MMD and 2,000 for C2ST. All three use 2,000.
-On synthetic data with stable traffic, a threshold calibrated with 8,000 reference rows was exceeded in 63% (KS) and 42% (MMD)
-of quiet windows once an alarm had replaced the R1 reference by one 2,000-row window, only because the reference had become smaller.
-With 2,000 rows throughout it was 0%. The price is some sensitivity: for the hardest visible family, KS detected 2 instead of 4
-and MMD 3 instead of 5 of 8 synthetic events.
+**Synthetic results computed again** (`design/limits_48b.py`, same synthetic streams). No conclusion moves. The oracle still detects 8 of 8 events
+of every synthetic family in both traffic settings. Its single control detection, among 48 pairs, moved from varying to stable traffic, in the
+family hardest to see. The tie rule changed one of the 60 detector rows (a paired share from 0.688 to 0.694). The replacement results are identical.
+The simulation is smaller than the experiment: 60 random calibration windows and 600 known calibration rows, against 200 and 900.
+
+**Why 2,000 rows everywhere** (revision 1). With stable synthetic traffic and R1, the first quiet window was made the reference and the other nine windows of
+8 streams were scored. A threshold calibrated with 8,000 reference rows was then exceeded in 45 of 72 windows for KS and 30 of 72 for MMD, only because the
+reference had become smaller. With 2,000 rows it was 0 of 72 for both. When traffic varies, 2,000 rows do not solve it: 41 and 42 of 72.
+The price is some sensitivity: for the hardest visible family, KS detected 2 instead of 4 and MMD 3 instead of 5 of 8 synthetic events.
+
+**Revision 1** gave R0 and R1 the same size (sharing 1,900 rows) and the same calibration windows, removed the claim of equal false-alarm rates and all unadjusted
+p-values, defined the oracle, and separated 10 of 10 from 9 of 10 windows in the bound counts.
 
 ## 1. Status and what is the same for every detector
 
@@ -48,16 +60,18 @@ their roles. One notebook, two parts with separate checkpoints: **48A** (do othe
 | Detector | Score | Fixed settings |
 |---|---|---|
 | KS | mean per-feature KS | as T1 |
-| MMD | square root of the biased (V-statistic) MMD² | features mapped to ranks against the 10,000 warm-up benign rows; mean of 3 Gaussian kernels at 0.5, 1 and 2 times the median positive distance among 2,000 warm-up benign rows |
+| MMD | square root of the biased (V-statistic) MMD² | features mapped to ranks against the 10,000 warm-up benign rows; mean of 3 Gaussian kernels at 0.5, 1 and 2 times the median positive distance between two halves of 2,000 other warm-up benign rows |
 | C2ST | held-out AUC, mean of 2 folds | HistGradientBoosting, 50 iterations, 15 leaves, at least 20 rows per leaf, no early stopping, fixed seed; 2,000 reference against 2,000 current rows, no class weights needed |
 
-* **MMD special cases:** no positive distance gives a score of 0 for the stream, reported as undefined. A feature that is constant in the
+* **MMD special cases:** without a positive distance the bandwidth is undefined. That configuration is then excluded for the stream, in 48A and 48B, and counted. It is
+  never treated as a detector that stayed silent. A feature that is constant in the
   warm-up maps to 0.5 when unchanged and to 0 or 1 otherwise. Mapping and bandwidths never change after the warm-up.
-* **C2ST folds:** a fixed random half of positions (1,000 reference and 1,000 current rows per fold), the same for real and control. Every
+* **C2ST folds:** one thread per fit, so results do not depend on the machine's cores. A fixed random half of positions (1,000 reference and 1,000 current rows per fold), the same for real and control. Every
   row is scored by the model that did not train on it. Held-out balanced accuracy at 0.5 is reported beside the AUC.
 * **Duplicates:** identical vectors can fall in both folds. The share of held-out rows with an identical training row is reported. A
   sensitivity analysis with the fixed reference keeps identical vectors in one fold and weights folds by size. This breaks the pairing of folds for
-  replaced rows, which is why it is not the main version. A fold with under 5% of the current rows is reported as infeasible.
+  replaced rows, which is why it is not the main version. Every fold needs at least 100 reference and 100 current rows (5%), so both classes are present in
+  training and evaluation; otherwise the window is reported as infeasible for this analysis only. It has no threshold of its own and gives only the threshold-free measure.
 
 **Why R1 is worth testing.** With R0, known attacks already count as drift, so swapping them for a new family changes little. On synthetic
 data (8 streams, easily separable new family; detected in real / in control):
@@ -74,26 +88,27 @@ The simulation has 40 features and 60 random calibration windows. It guided the 
 ## 3. Calibration and achieved false alarms
 
 * **The same calibration windows for all six configurations:** 6 disjoint windows (1,900 benign pool rows + 100 known rows each, no row
-  reused) and 200 random ones (drawn from the pool and the 900 known rows, no repeat within a window; repeats across windows reported). No
+  reused) and 200 random ones (drawn from the same pool and the same 900 known rows; no repeat within a window, but rows recur across windows, and this is reported). No
   known row is in both a reference and a calibration window. No evaluation or control row is used.
 * Threshold = max(highest disjoint window, 0.999 quantile of the random ones), as T1.
 * **This fixes the procedure, not the rate.** Interpolation, ties, repeated rows, persistence and resets can all make achieved rates
-  differ. For every configuration: number of calibration windows, quiet alarms and exceedances per 100 windows, and alarms in the matched controls,
-  always beside the detection counts. If they differ, the comparison is labelled as one at unequal false-alarm rates.
+  differ. For every configuration, three things are counted separately, in quiet windows and in the matched controls: single-window
+  exceedances (fixed reference and in operation), two-window alarms, and windows scored after a reference update. They stand beside the detection counts. If they differ, the comparison is labelled as one at unequal false-alarm rates.
 * **No common target rate.** The calibration pool holds 12,000 benign rows, six independent windows. A rate near 1 alarm per 100
   windows, with persistence and resets, cannot be estimated from that. Rates are not matched on evaluation windows or controls.
-* **A threshold-free measure is added:** the share of an event's 10 window pairs in which the real score is above the control score (fixed
-  reference; 0.5 = no difference). It does not depend on any threshold or false-alarm rate.
+* **Threshold-free measure**, with the fixed reference: each of an event's 10 window pairs gives 1 if the real score is above the control score, 0.5 if they are tied
+  (within 1e-9) and 0 if it is below; the event's value is their mean. The share of ties is reported. It depends on no threshold. A value of 0.5 means no net
+  direction in these comparisons. It does not mean equal distributions.
 
 ## 4. Mathematical limits at 5%
 
 R is one fixed reference; W and its control C differ only in a share p = 0.05 of rows (A_new instead of A_known).
 
 1. **KS and MMD:** |D(R,W) − D(R,C)| ≤ p · D(A_new, A_known), by the reverse triangle inequality. For MMD: the biased estimate, on the MMD
-   scale, with one fixed kernel, bandwidth and feature mapping. The unbiased estimate can break it (`design/limits_48_unbiased.py`). For KS it
+   scale, with the same fixed kernel, bandwidth and feature mapping on both sides. The unbiased estimate can break it (`design/limits_48_unbiased.py`). For KS it
    is applied per feature and averaged, as in notebook 47.
 2. **Each window gets one status:** *control already over the threshold*; *below the gap* (bound < threshold − control score: the swap could not
-   reach the threshold); or *inconclusive* (a bound above the gap proves nothing). Events: windows below the gap, with 10 of 10 and 9 of 10 counted separately.
+   reach the threshold); *equal to the gap* (within 1e-9; an alarm needs a score above the threshold, so this cannot exceed it either, but it is kept apart); or *inconclusive* (a bound above the gap proves nothing). Events: windows below the gap, with 10 of 10 and 9 of 10 counted separately.
 3. **Necessary share** = gap / D(A_new, A_known), with everything else frozen. Below it the threshold cannot be reached; above it nothing is
    guaranteed. Undefined if the distance is 0.
 4. **C2ST:** for a *fixed* classifier and fixed reference scores, the swap changes held-out AUC by at most the replaced fraction (5% over the
@@ -112,17 +127,19 @@ It uses labels of the new family, including from later windows. It is not a dete
 
 * **Model:** HistGradientBoosting with the C2ST settings, no class weights. One model scores the event's even windows and is trained on the
   new-family rows of its odd windows, and the reverse (500 rows each).
-* **Negatives:** 4,000 warm-up benign rows and 500 known-family rows that no stream, control or calibration window uses. After the controls,
-  every known family has at least 14,000 unused rows. So no training row is in a calibration or scored window.
-* **Score:** share of rows with predicted probability ≥ 0.5. **Threshold:** the section 3 rule on the same calibration windows, separately for
-  each of the two models, and never below 0.005 (10 rows).
+* **Negatives:** 4,000 warm-up benign rows outside R0 and R1, and 500 known-family rows that no stream, control or calibration window uses. After the controls,
+  every known family has at least 14,000 unused rows.
+* **No overlap, per fitted model:** none of a model's training rows is in a calibration window or in a window that this model scores. The new-family rows of the
+  other half are its training rows on purpose.
+* **Score:** share of rows with predicted probability ≥ 0.5. **Threshold:** the section 3 rule applied to each model's own scores of the full calibration set (206 windows), and never below
+  0.005 (10 rows). A model's threshold is used only for the windows that this model scores, in the real stream and in the control.
 * **Detected:** two windows in a row above their thresholds. Both, real only, control only and neither are recorded. The share of scored
   new-family rows identical to a training row is reported.
 
 | Oracle | Configuration | Reading |
 |---|---|---|
 | Real only | Real only | A new-family arrival visible to both in this pair |
-| Real only | Silent, windows below the gap (KS, MMD) | Recognisable with labels; this score could not reach its threshold through the swap |
+| Real only | Silent, all 10 windows below the gap (KS, MMD) | Recognisable with labels; with the fixed reference this score could not reach its threshold through the swap. In operation the reference may have moved |
 | Real only | Silent, otherwise | Recognisable with labels; not detected |
 | Any | Both | Alarm also without a new family |
 | Not real only | Any | Not shown to be recognisable with these features. This does not prove that no detector could see it. The observed pair is still reported. |
@@ -138,14 +155,14 @@ is not by itself a fault of the detector. Differences between KS and MMD or C2ST
   eight values only, no test. Two different test verdicts are never used as evidence that two methods differ.
 * First-alarm delay (misses shown, and counted as 10 windows in one version), share of degraded events detected, first alarms while frozen
   recall is below 0.8, quiet alarms, and score against frozen error (Spearman and AUROC as in PREREG_45 5a, undefined cases counted).
-* Seconds per window, calibration seconds and peak extra memory per detector.
+* Seconds per window (one thread), calibration time and peak extra memory per detector.
 
 ## 7. 48B: retraining
 
 * All six configurations with notebook 45's unchanged `runner.py`, random forest, cumulative memory, seeds and weighted error
   (10 FN + FP) / 60,000: triggered, and its own periodic schedule with the same number of purchases (chosen with hindsight, as in 45).
-* Frozen, fixed periodic (windows 4, 10, 16, 22, 28) and T1 come from notebook 45. One stream per dataset is repeated to confirm the match, one
-  where T1 bought labels wherever there is one (CSE-CIC-IDS2018 has none).
+* Frozen, fixed periodic (windows 4, 10, 16, 22, 28) and T1 come from notebook 45. The frozen run is repeated in every stream. The others are repeated in one stream
+  per dataset, the first where T1 bought labels (CSE-CIC-IDS2018 has none, so its first stream). All must match.
 * **Lead measure:** periodic minus triggered error at equal purchases, stream means within each dataset, ties from zero purchases included. All eight
   values, median relative change, whether the 10% practical benchmark is met, leave-one-lab-out, harm check as in PREREG_45.
 * **Also shown, with labels beside every number:** against frozen, fixed periodic and T1. A gain over T1 without a gain over the matched
@@ -158,8 +175,20 @@ is not by itself a fault of the detector. Differences between KS and MMD or C2ST
   in PREREG_45 3a, two-sided p also shown.
 * **Two families, one per part, each with the six configurations; Holm within each.** Only adjusted p-values are used for wording: below 0.05
   is "evidence in this exploratory study"; anything else is "no evidence shown", never "equal" or "no effect".
-* **Attainable values, stated now:** the smallest adjusted p at the first Holm step is 0.023 with 8 nonzero datasets, 0.047 with 7, and 0.094 with 6. With six or fewer
-  nonzero datasets no configuration can reach 0.05. Effects and the eight values therefore carry the report.
+* **Attainable values, stated now.** With m nonzero dataset differences the smallest one-sided p of a test is 1/2^m. Holm multiplies it by 6 at the first step, 5 at
+  the second, down to 1 at the last. Smallest adjusted p at each step:
+
+  | Nonzero datasets | p itself | step 1 (×6) | step 2 (×5) | step 3 (×4) | step 4 (×3) | step 5 (×2) | step 6 (×1) |
+  |---|---|---|---|---|---|---|---|
+  | 8 | 0.0039 | 0.023 | 0.020 | 0.016 | 0.012 | 0.008 | 0.004 |
+  | 7 | 0.0078 | 0.047 | 0.039 | 0.031 | 0.023 | 0.016 | 0.008 |
+  | 6 | 0.0156 | 0.094 | 0.078 | 0.063 | **0.047** | 0.031 | 0.016 |
+  | 5 | 0.0313 | 0.188 | 0.156 | 0.125 | 0.094 | 0.063 | **0.031** |
+
+  An adjusted p is never below that of an earlier step, so a later step passes only if all earlier ones do. If every test has at most six nonzero datasets, the first step
+  cannot pass and so none can. A single configuration with six can still pass from step 4, and one with five at step 6, behind configurations with
+  more nonzero datasets. Example: 1/256, 1/256, 1/256, 1/64, 0.5 and 1 give 3/64 = 0.047 at step 4. With four or fewer nonzero datasets 0.05 is out of reach.
+  Each test is saved with its m, own floor, rank, multiplier and adjusted p. The first-step value is not used to call a single result impossible.
 * The 80 event pairs are counts, not independent observations.
 
 ## 9. Possible outcomes and their readings (fixed now)
@@ -183,19 +212,22 @@ is not by itself a fault of the detector. Differences between KS and MMD or C2ST
 ## 11. Checks, outputs and run time
 
 * **Tests on synthetic data before hand-over:** identical real and control inputs give identical results; a known injected shift is detected; constant
-  columns; forbidden row overlaps stop the run; restart from a checkpoint gives identical results; each check is made to fail once.
+  columns; an undefined bandwidth; ties; forbidden row overlaps stop the run; restart from a checkpoint gives identical results; each check is made to fail once (`tests/test_main48.py`).
 * **During the run:** T1 reproduced; KS and MMD bounds hold in every window; the C2ST family part is within its limit; no overlap between references,
   calibration, oracle training and evaluation rows. A failed stream stops the run and is reported, never dropped.
 * One checkpoint per stream and part. Saved in `results/48/`: all streams, seeds, code and plan hashes, environment and times. An independent
   recheck follows.
-* **Run time:** the earlier 3-4 hours was a guess. A complete calibration, monitoring and reset cycle will be timed on synthetic data with the real feature
-  counts, and the estimate given with the notebook.
+* **Run time:** timed on synthetic data with 4 processor cores, for one complete stream with calibration, monitoring, two alarms
+  and resets, and the oracle: 85 seconds with 19 features, 204 with 78 and 310 with 145. One retraining run with five purchases took 8, 15 and 23 seconds, and a
+  stream needs at most 12 different runs. For 40 streams this gives about 2.5 hours for 48A and at most 2 hours for 48B on 4 cores. A standard Colab machine has 2 cores,
+  so 5 to 9 hours in total is a rough estimate. Every finished stream is kept if Colab disconnects.
 
 ## 12. Limits stated in advance
 
 One setting per detector, one window size, one attack share, sudden arrivals, testbed data replayed under control, eight datasets already examined in earlier
 notebooks. A 2,000-row reference is less sensitive than T1's 10,000. After an alarm the reference is one window, which represents benign traffic
-poorly when it varies: in the simulation, threshold exceedances in quiet windows then rose from 17-21% to 53-63% across the KS and MMD versions.
+poorly when it varies: in the simulation with varying traffic, single-window threshold exceedances in quiet windows rose from 17-21% to 53-63%
+across the KS and MMD versions after a forced replacement. These are repeated windows of 8 streams and are not operational false-alarm rates.
 T1 has the same reset rule and also moves from 10,000 to 2,000 rows; this is disclosed, and T1 is not changed.
 
 ## References
