@@ -149,4 +149,5 @@ A share near 1 means that benign traffic change, not the new family, moved the s
 * `results/47/`: `47_inactive_streams.csv`, `47_events.csv`, `47_windows.csv`, `47_prevalence.csv`,
   `47_persistence_threshold.csv`, `47_episodes.csv`, `47_dilution.csv`, `47_active_streams.csv`, `47_meta.json`; one checkpoint per stream, so the notebook
   resumes.
-* No model training. Run time is estimated at hand-over from tests on synthetic data.
+* No model training. On synthetic data (10-17 features) the 40 streams and 74 prevalence replays took 9 minutes. The cost
+  grows with the number of features (19-145 in the real data), so about 1 to 1.5 hours is expected.
