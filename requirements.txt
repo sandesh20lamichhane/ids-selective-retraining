@@ -1,0 +1,10 @@
+# Versions recorded by the runs of notebooks 48, 49 and 70 (Python 3.13.18). Notebook 45 did not record its versions.
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+joblib==1.6.0
+# Needed as well. The runs did not record these versions.
+pyarrow
+threadpoolctl
+pytest

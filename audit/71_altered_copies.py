@@ -55,6 +55,7 @@ def new_table(r, x): pd.DataFrame([dict(test='new', p=.03125, p_two_sided=.04687
 def meta(r, x): f = r / 'results/70/70_meta.json'; m = json.loads(f.read_text()); m['plan_sha256'] = m['plan_sha256'][::-1]; f.write_text(json.dumps(m))
 def swap_p(T): i, j = T.index[T.test == 'KS_R0'][0], T.index[T.test == 'C2ST_R1'][0]; T.loc[[i, j], 'p'] = T.loc[[j, i], 'p'].to_numpy()
 
+EXPECTED = ['originals of all copies', 'recheck of notebook 47: tables per feature']  # in the unchanged copy: files that this test does not provide
 CASES = {  # name: (change, text that must be in a failed check)
     'nothing changed': (lambda r, x: None, None),
     'one more miss in a run of 45, in all its fields': (one_more_miss, 'notebook 45'), 'the same miss is noticed against 49': (one_more_miss, '45 and 49'),
@@ -75,12 +76,12 @@ def run(item):
     k, (name, (change, want)) = item; r, x = WORK / f'{k:02d}' / 'repo', WORK / f'{k:02d}' / 'extra'; shutil.rmtree(r.parent, ignore_errors=True); shutil.copytree(ROOT, r, ignore=shutil.ignore_patterns('__pycache__')); x.mkdir()
     shutil.copytree(EXTRA / '45', x / '45'); (x / '48').mkdir(); os.symlink((EXTRA / '48' / 'checkpoints').resolve(), x / '48' / 'checkpoints'); make46(r, x); change(r, x)
     p = subprocess.run([sys.executable, '-I', '-W', 'ignore', str(r / 'audit' / '71_audit.py'), '--extra', str(x), '--out', str(r.parent / 'out')], capture_output=True, text=True); out = p.stdout.splitlines(); fails = [l for l in out if l.startswith('FAIL')]
-    good = (p.returncode == 0 and not fails and sum(l.startswith('UNAVAILABLE') for l in out) == 1) if want is None else p.returncode != 0 and (any(want in l for l in fails)); shutil.rmtree(r.parent)
+    good = (p.returncode == 0 and not fails and sorted(l[12:].split('  [')[0] for l in out if l.startswith('UNAVAILABLE')) == EXPECTED) if want is None else p.returncode != 0 and (any(want in l for l in fails)); shutil.rmtree(r.parent)
     return good, name, [l[12:90] for l in fails] or p.stderr[-300:]
 
 
 if __name__ == '__main__':
     WORK.mkdir(parents=True, exist_ok=True)
-    with ThreadPoolExecutor(4) as pool: res = list(pool.map(run, enumerate(CASES.items())))
+    with ThreadPoolExecutor(4) as pool: res = list(pool.map(run, ((k, c) for k, c in enumerate(CASES.items()) if len(sys.argv) < 4 or sys.argv[3] in c[0])))
     for good, name, d in res: print('caught  ' if good and d else 'ok      ' if good else 'MISSED  ', name, '|', d)
     bad = sum(not g for g, *_ in res); print(f'{len(res) - bad} of {len(res)} cases as expected'); sys.exit(bad > 0)

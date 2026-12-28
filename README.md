@@ -12,32 +12,32 @@ This repository grew out of the adaptation notebooks (16-22, 26, 27) of
 - `src/` is copied from ids-drift-localization at commit `74391afaac1959d8e84b05931d89861df5521a5f` (files: `src/adaptation`, `src/streaming`, `src/monitoring`, `src/utils/seeding.py`), unchanged.
 - `legacy_results/` holds the saved results of notebooks 16-22, 26 and 27 from the same commit, and the planning notes (addenda A3-A6) written for notebooks 26 and 27. Those notes have no recorded date or commit, so they are kept as planning records, not as verifiable pre-registrations.
 
+## Status
+
+The main experiment (notebook 45) was pre-registered and is the primary analysis. Notebook 46 holds its robustness checks. Notebooks 47, 48, 49 and 70 are exploratory: they were designed after earlier results had been read. Notebook 71 is the final audit and adds no experiment.
+
+**Main result.** On eight datasets there was no evidence that retraining at drift alarms gives a lower cost-weighted error than retraining on a budget-matched periodic schedule (one-sided p = 0.719, median relative reduction -0.25%). This is not evidence that the two are equal. Details are in `results/45/RESULTS_45.md`.
+
 ## Contents
 
 | Path | What it is |
 | --- | --- |
-| `audit/35a_static_audit.py` | Recomputes every number of the earlier draft from `legacy_results/` |
-| `audit/35a_claims_audit.csv` | Its output: one row per claim, with the saved value and a verdict |
-| `notebooks/35_adaptation_audit.ipynb` | Re-runs notebook 27's design with per-window instrumentation (false positives, label costs, onset window, stream independence) |
-| `notebooks/build_nb35.py` | Generates notebook 35 |
-| `notebooks/36_*.ipynb` to `42_*.ipynb` | Dataset checks, cleaning, label-conflict audit and stream design (each built by `build_nbNN.py`) |
-| `design/DESIGN_42.md`, `design/DIAG_44.md` | Design and trigger-diagnostic protocol; the main experiment follows `preregistration/PREREG_45.md` |
-| `src/` | Detector, KS monitor, hardened trigger and policy runners |
+| [`REPRODUCE.md`](REPRODUCE.md) | How to check and repeat the results, with every notebook, its plan, code commit, results and recheck |
+| [`DEVIATIONS.md`](DEVIATIONS.md) | Changes against the plans, later additions and corrections |
+| `preregistration/` | Pre-registration of notebook 45 (frozen) and its reporting addendum |
+| `design/` | Dataset and stream design, trigger diagnostics, power simulations, and the plans of notebooks 46 to 49, 70 and 71 |
+| `notebooks/` | Notebooks 35 to 49, 70 and 71, each with the script that builds it |
+| `src/paper2/` | Triggers, detectors, policies, tests and the code of each notebook |
+| `results/` | Result tables and one report per notebook (`RESULTS_NN.md`) |
+| `audit/` | Rechecks that do not use `src/`, the final audit, and release tests on synthetic data |
+| `tests/` | Unit tests |
+| `legacy_results/`, `audit/35*` | Results of the earlier draft and their audit. They are not evidence for the new study |
 
-Run the static audit with `python audit/35a_static_audit.py legacy_results audit/35a_claims_audit.csv`.
-Notebook 35 runs in Google Colab from the author's Drive copy of the code and data (UNSW-NB15), and writes to `phd_thesis/paper2_retraining/results/35/`.
-
-## Pre-registration
-
-New experiments (notebook 45 onward; notebooks 36-44 are data, design, feasibility and trigger checks) are pre-registered in `preregistration/` and committed before they run; each notebook records the commit hash of its pre-registration.
-
-## Notebook numbering
-
-Notebooks were renumbered on 2026-12-27 to follow the order they run (old 36B-36D became 37-39, old 37B and 37C became 40 and 41, old 37 became 42). The full table is in `design/DESIGN_42.md`, section 10.
+To check the saved results: `pip install -r requirements.txt`, then `python audit/71_audit.py`.
 
 ## Data
 
-CICIDS2017 and UNSW-NB15 are public datasets and are not redistributed here. See the companion repository for the corrected versions used.
+The datasets are not redistributed here. The eight primary datasets are UNSW-NB15, TON_IoT, CICIDS2017 and CSE-CIC-IDS2018 (corrected versions), CTU-13, 5G-NIDD, Kitsune and N-BaIoT. CIC-IoT-2023 is used for the pilot, the trigger diagnostics and one robustness check. Sources, exclusions and the rule for label conflicts are in `design/DESIGN_42.md` and in notebooks 36 to 42.
 
 ## License
 
