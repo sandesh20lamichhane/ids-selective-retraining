@@ -63,3 +63,14 @@ The plan was followed. The full repeat of notebook 45 was exact and the stop rul
 | Three statements of the report corrected at closure: the number of ledger rows, the unit of the tests, and the smallest adjusted value | Yes | Wording, listed in section 8 of the report |
 | `audit/71_recheck.py` and `audit/71_report_numbers.py` were written after the run | Yes | Additional checks, all passed |
 | Small tables and the meta file of notebooks 42 and 45 added to `results/42` and `results/45` | Yes | Copies of the original files, for checks that were unavailable before |
+
+### A labelling choice that was not stated before
+
+Found on 2026-12-28, after notebook 71 was closed, while the providers' pages were read for licence terms.
+
+The corrected releases of CICIDS2017 and CSE-CIC-IDS2018 mark flows of an attack that show no malicious behaviour as "Attempted". Their [authors](https://intrusion-detection.distrinet-research.be/CNS2022/Dataset_Download.html) leave the treatment to the user and recommend the label benign when in doubt. This project counts these flows as attacks of the same family. That was decided in June 2026, before any experiment of this study, but no plan or report of this repository says so.
+
+* CICIDS2017: 11,979 of 517,410 attack rows before duplicates were removed. In the project's record of the source file for Wednesday they are 3,368 rows of slowhttptest and 1,847 of slowloris, against 5,108 and 5,706 rows of these families in the converted data. Both families occur as new attacks (streams 3 and 2).
+* CSE-CIC-IDS2018: about 3.3% of the converted rows of 14 February, 1.4% of 16 February and 0.1% of 15 February 2018. The number per family in the streams was not recorded.
+* The number of these rows inside the streams is not known, because the cleaned files do not keep the mark. No experiment was repeated with the other label, so the effect is unknown.
+* H1 without both datasets (the saved leave-one-laboratory-out result): median difference -0.0082, still no significant advantage of the trigger (one-sided p 0.094, calculated for this note).
