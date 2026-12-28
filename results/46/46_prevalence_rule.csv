@@ -1,0 +1,361 @@
+dataset,level,stream,family,windows,rows_needed,rows_available,fits
+unsw_nb15_full,0.02,0,fuzzers,10,400,16400,True
+unsw_nb15_full,0.02,0,generic,10,400,119650,True
+unsw_nb15_full,0.02,0,exploits,10,400,23693,True
+unsw_nb15_full,0.02,1,generic,10,400,119650,True
+unsw_nb15_full,0.02,1,fuzzers,10,400,16400,True
+unsw_nb15_full,0.02,1,dos,10,400,15753,True
+unsw_nb15_full,0.02,2,generic,10,400,119650,True
+unsw_nb15_full,0.02,2,reconnaissance,10,400,13387,True
+unsw_nb15_full,0.02,2,analysis,10,400,2077,True
+unsw_nb15_full,0.02,3,generic,10,400,119650,True
+unsw_nb15_full,0.02,3,backdoor,10,400,1729,True
+unsw_nb15_full,0.02,3,shellcode,10,400,911,True
+unsw_nb15_full,0.02,4,exploits,10,400,23693,True
+unsw_nb15_full,0.02,4,generic,10,400,119650,True
+unsw_nb15_full,0.02,4,fuzzers,10,400,16400,True
+unsw_nb15_full,0.05,0,fuzzers,10,1000,17000,True
+unsw_nb15_full,0.05,0,generic,10,1000,120250,True
+unsw_nb15_full,0.05,0,exploits,10,1000,24293,True
+unsw_nb15_full,0.05,1,generic,10,1000,120250,True
+unsw_nb15_full,0.05,1,fuzzers,10,1000,17000,True
+unsw_nb15_full,0.05,1,dos,10,1000,16353,True
+unsw_nb15_full,0.05,2,generic,10,1000,120250,True
+unsw_nb15_full,0.05,2,reconnaissance,10,1000,13987,True
+unsw_nb15_full,0.05,2,analysis,10,1000,2677,True
+unsw_nb15_full,0.05,3,generic,10,1000,120250,True
+unsw_nb15_full,0.05,3,backdoor,10,1000,2329,True
+unsw_nb15_full,0.05,3,shellcode,10,1000,1511,True
+unsw_nb15_full,0.05,4,exploits,10,1000,24293,True
+unsw_nb15_full,0.05,4,generic,10,1000,120250,True
+unsw_nb15_full,0.05,4,fuzzers,10,1000,17000,True
+unsw_nb15_full,0.1,0,fuzzers,10,2000,17000,True
+unsw_nb15_full,0.1,0,generic,10,2000,120250,True
+unsw_nb15_full,0.1,0,exploits,10,2000,24293,True
+unsw_nb15_full,0.1,1,generic,10,2000,119250,True
+unsw_nb15_full,0.1,1,fuzzers,10,2000,16000,True
+unsw_nb15_full,0.1,1,dos,10,2000,16353,True
+unsw_nb15_full,0.1,2,generic,10,2000,118250,True
+unsw_nb15_full,0.1,2,reconnaissance,10,2000,13987,True
+unsw_nb15_full,0.1,2,analysis,10,2000,2677,True
+unsw_nb15_full,0.1,3,generic,10,2000,117250,True
+unsw_nb15_full,0.1,3,backdoor,10,2000,2329,True
+unsw_nb15_full,0.1,3,shellcode,10,2000,1511,False
+unsw_nb15_full,0.1,4,exploits,10,2000,23293,True
+unsw_nb15_full,0.1,4,generic,10,2000,117250,True
+unsw_nb15_full,0.1,4,fuzzers,10,2000,15000,True
+ton_iot_full,0.02,0,password,10,400,107214,True
+ton_iot_full,0.02,0,ddos,10,400,250968,True
+ton_iot_full,0.02,0,dos,10,400,144153,True
+ton_iot_full,0.02,1,ddos,10,400,250968,True
+ton_iot_full,0.02,1,password,10,400,107214,True
+ton_iot_full,0.02,1,xss,10,400,110214,True
+ton_iot_full,0.02,2,ddos,10,400,250968,True
+ton_iot_full,0.02,2,backdoor,10,400,73276,True
+ton_iot_full,0.02,2,injection,10,400,73276,True
+ton_iot_full,0.02,3,dos,10,400,144153,True
+ton_iot_full,0.02,3,ddos,10,400,250968,True
+ton_iot_full,0.02,3,mitm,10,400,452,True
+ton_iot_full,0.02,4,ddos,10,400,250968,True
+ton_iot_full,0.02,4,dos,10,400,144153,True
+ton_iot_full,0.02,4,password,10,400,107214,True
+ton_iot_full,0.05,0,password,10,1000,107814,True
+ton_iot_full,0.05,0,ddos,10,1000,251568,True
+ton_iot_full,0.05,0,dos,10,1000,144753,True
+ton_iot_full,0.05,1,ddos,10,1000,251568,True
+ton_iot_full,0.05,1,password,10,1000,107814,True
+ton_iot_full,0.05,1,xss,10,1000,110814,True
+ton_iot_full,0.05,2,ddos,10,1000,251568,True
+ton_iot_full,0.05,2,backdoor,10,1000,73876,True
+ton_iot_full,0.05,2,injection,10,1000,73876,True
+ton_iot_full,0.05,3,dos,10,1000,144753,True
+ton_iot_full,0.05,3,ddos,10,1000,251568,True
+ton_iot_full,0.05,3,mitm,10,1000,1052,True
+ton_iot_full,0.05,4,ddos,10,1000,251568,True
+ton_iot_full,0.05,4,dos,10,1000,144753,True
+ton_iot_full,0.05,4,password,10,1000,107814,True
+ton_iot_full,0.1,0,password,10,2000,107814,True
+ton_iot_full,0.1,0,ddos,10,2000,251568,True
+ton_iot_full,0.1,0,dos,10,2000,144753,True
+ton_iot_full,0.1,1,ddos,10,2000,250568,True
+ton_iot_full,0.1,1,password,10,2000,106814,True
+ton_iot_full,0.1,1,xss,10,2000,110814,True
+ton_iot_full,0.1,2,ddos,10,2000,249568,True
+ton_iot_full,0.1,2,backdoor,10,2000,73876,True
+ton_iot_full,0.1,2,injection,10,2000,73876,True
+ton_iot_full,0.1,3,dos,10,2000,143753,True
+ton_iot_full,0.1,3,ddos,10,2000,248568,True
+ton_iot_full,0.1,3,mitm,10,2000,1052,False
+ton_iot_full,0.1,4,ddos,10,2000,248568,True
+ton_iot_full,0.1,4,dos,10,2000,143753,True
+ton_iot_full,0.1,4,password,10,2000,105814,True
+cicids2017,0.02,0,ddos,10,400,65360,True
+cicids2017,0.02,0,portscan,10,400,109020,True
+cicids2017,0.02,0,dos hulk,10,400,109007,True
+cicids2017,0.02,1,portscan,10,400,109020,True
+cicids2017,0.02,1,ddos,10,400,65360,True
+cicids2017,0.02,1,infiltration - portscan,10,400,50662,True
+cicids2017,0.02,2,dos hulk,10,400,109007,True
+cicids2017,0.02,2,dos goldeneye,10,400,7047,True
+cicids2017,0.02,2,dos slowloris,10,400,5106,True
+cicids2017,0.02,3,portscan,10,400,109020,True
+cicids2017,0.02,3,dos slowhttptest,10,400,4508,True
+cicids2017,0.02,3,botnet,10,400,4203,True
+cicids2017,0.02,4,dos hulk,10,400,109007,True
+cicids2017,0.02,4,ftp-patator,10,400,3384,True
+cicids2017,0.02,4,ssh-patator,10,400,2388,True
+cicids2017,0.05,0,ddos,10,1000,65960,True
+cicids2017,0.05,0,portscan,10,1000,109620,True
+cicids2017,0.05,0,dos hulk,10,1000,109607,True
+cicids2017,0.05,1,portscan,10,1000,109620,True
+cicids2017,0.05,1,ddos,10,1000,65960,True
+cicids2017,0.05,1,infiltration - portscan,10,1000,51262,True
+cicids2017,0.05,2,dos hulk,10,1000,109607,True
+cicids2017,0.05,2,dos goldeneye,10,1000,7647,True
+cicids2017,0.05,2,dos slowloris,10,1000,5706,True
+cicids2017,0.05,3,portscan,10,1000,109620,True
+cicids2017,0.05,3,dos slowhttptest,10,1000,5108,True
+cicids2017,0.05,3,botnet,10,1000,4803,True
+cicids2017,0.05,4,dos hulk,10,1000,109607,True
+cicids2017,0.05,4,ftp-patator,10,1000,3984,True
+cicids2017,0.05,4,ssh-patator,10,1000,2988,True
+cicids2017,0.1,0,ddos,10,2000,65960,True
+cicids2017,0.1,0,portscan,10,2000,109620,True
+cicids2017,0.1,0,dos hulk,10,2000,109607,True
+cicids2017,0.1,1,portscan,10,2000,108620,True
+cicids2017,0.1,1,ddos,10,2000,64960,True
+cicids2017,0.1,1,infiltration - portscan,10,2000,51262,True
+cicids2017,0.1,2,dos hulk,10,2000,108607,True
+cicids2017,0.1,2,dos goldeneye,10,2000,7647,True
+cicids2017,0.1,2,dos slowloris,10,2000,5706,True
+cicids2017,0.1,3,portscan,10,2000,107620,True
+cicids2017,0.1,3,dos slowhttptest,10,2000,5108,True
+cicids2017,0.1,3,botnet,10,2000,4803,True
+cicids2017,0.1,4,dos hulk,10,2000,107607,True
+cicids2017,0.1,4,ftp-patator,10,2000,3984,True
+cicids2017,0.1,4,ssh-patator,10,2000,2988,True
+cse_cic_ids2018,0.02,0,bot,10,400,21526,True
+cse_cic_ids2018,0.02,0,ddos,10,400,157239,True
+cse_cic_ids2018,0.02,0,dos,10,400,112857,True
+cse_cic_ids2018,0.02,1,ddos,10,400,157239,True
+cse_cic_ids2018,0.02,1,bot,10,400,21526,True
+cse_cic_ids2018,0.02,1,infiltration,10,400,17400,True
+cse_cic_ids2018,0.02,2,dos,10,400,112857,True
+cse_cic_ids2018,0.02,2,ddos,10,400,157239,True
+cse_cic_ids2018,0.02,2,bot,10,400,21526,True
+cse_cic_ids2018,0.02,3,ddos,10,400,157239,True
+cse_cic_ids2018,0.02,3,dos,10,400,112857,True
+cse_cic_ids2018,0.02,3,infiltration,10,400,17400,True
+cse_cic_ids2018,0.02,4,dos,10,400,112857,True
+cse_cic_ids2018,0.02,4,ddos,10,400,157239,True
+cse_cic_ids2018,0.02,4,infiltration,10,400,17400,True
+cse_cic_ids2018,0.05,0,bot,10,1000,22126,True
+cse_cic_ids2018,0.05,0,ddos,10,1000,157839,True
+cse_cic_ids2018,0.05,0,dos,10,1000,113457,True
+cse_cic_ids2018,0.05,1,ddos,10,1000,157839,True
+cse_cic_ids2018,0.05,1,bot,10,1000,22126,True
+cse_cic_ids2018,0.05,1,infiltration,10,1000,18000,True
+cse_cic_ids2018,0.05,2,dos,10,1000,113457,True
+cse_cic_ids2018,0.05,2,ddos,10,1000,157839,True
+cse_cic_ids2018,0.05,2,bot,10,1000,22126,True
+cse_cic_ids2018,0.05,3,ddos,10,1000,157839,True
+cse_cic_ids2018,0.05,3,dos,10,1000,113457,True
+cse_cic_ids2018,0.05,3,infiltration,10,1000,18000,True
+cse_cic_ids2018,0.05,4,dos,10,1000,113457,True
+cse_cic_ids2018,0.05,4,ddos,10,1000,157839,True
+cse_cic_ids2018,0.05,4,infiltration,10,1000,18000,True
+cse_cic_ids2018,0.1,0,bot,10,2000,22126,True
+cse_cic_ids2018,0.1,0,ddos,10,2000,157839,True
+cse_cic_ids2018,0.1,0,dos,10,2000,113457,True
+cse_cic_ids2018,0.1,1,ddos,10,2000,156839,True
+cse_cic_ids2018,0.1,1,bot,10,2000,21126,True
+cse_cic_ids2018,0.1,1,infiltration,10,2000,18000,True
+cse_cic_ids2018,0.1,2,dos,10,2000,112457,True
+cse_cic_ids2018,0.1,2,ddos,10,2000,155839,True
+cse_cic_ids2018,0.1,2,bot,10,2000,20126,True
+cse_cic_ids2018,0.1,3,ddos,10,2000,154839,True
+cse_cic_ids2018,0.1,3,dos,10,2000,111457,True
+cse_cic_ids2018,0.1,3,infiltration,10,2000,17000,True
+cse_cic_ids2018,0.1,4,dos,10,2000,110457,True
+cse_cic_ids2018,0.1,4,ddos,10,2000,153839,True
+cse_cic_ids2018,0.1,4,infiltration,10,2000,16000,True
+ctu_13,0.02,0,virut,10,400,37304,True
+ctu_13,0.02,0,neris,10,400,239289,True
+ctu_13,0.02,0,rbot,10,400,140318,True
+ctu_13,0.02,1,neris,10,400,239289,True
+ctu_13,0.02,1,virut,10,400,37304,True
+ctu_13,0.02,1,murlo,10,400,4527,True
+ctu_13,0.02,2,neris,10,400,239289,True
+ctu_13,0.02,2,menti,10,400,4030,True
+ctu_13,0.02,2,nsis.ay,10,400,1568,True
+ctu_13,0.02,3,rbot,10,400,140318,True
+ctu_13,0.02,3,neris,10,400,239289,True
+ctu_13,0.02,3,virut,10,400,37304,True
+ctu_13,0.02,4,neris,10,400,239289,True
+ctu_13,0.02,4,rbot,10,400,140318,True
+ctu_13,0.02,4,murlo,10,400,4527,True
+ctu_13,0.05,0,virut,10,1000,37904,True
+ctu_13,0.05,0,neris,10,1000,239889,True
+ctu_13,0.05,0,rbot,10,1000,140918,True
+ctu_13,0.05,1,neris,10,1000,239889,True
+ctu_13,0.05,1,virut,10,1000,37904,True
+ctu_13,0.05,1,murlo,10,1000,5127,True
+ctu_13,0.05,2,neris,10,1000,239889,True
+ctu_13,0.05,2,menti,10,1000,4630,True
+ctu_13,0.05,2,nsis.ay,10,1000,2168,True
+ctu_13,0.05,3,rbot,10,1000,140918,True
+ctu_13,0.05,3,neris,10,1000,239889,True
+ctu_13,0.05,3,virut,10,1000,37904,True
+ctu_13,0.05,4,neris,10,1000,239889,True
+ctu_13,0.05,4,rbot,10,1000,140918,True
+ctu_13,0.05,4,murlo,10,1000,5127,True
+ctu_13,0.1,0,virut,10,2000,37904,True
+ctu_13,0.1,0,neris,10,2000,239889,True
+ctu_13,0.1,0,rbot,10,2000,140918,True
+ctu_13,0.1,1,neris,10,2000,238889,True
+ctu_13,0.1,1,virut,10,2000,36904,True
+ctu_13,0.1,1,murlo,10,2000,5127,True
+ctu_13,0.1,2,neris,10,2000,237889,True
+ctu_13,0.1,2,menti,10,2000,4630,True
+ctu_13,0.1,2,nsis.ay,10,2000,2168,True
+ctu_13,0.1,3,rbot,10,2000,139918,True
+ctu_13,0.1,3,neris,10,2000,236889,True
+ctu_13,0.1,3,virut,10,2000,35904,True
+ctu_13,0.1,4,neris,10,2000,235889,True
+ctu_13,0.1,4,rbot,10,2000,138918,True
+ctu_13,0.1,4,murlo,10,2000,4127,True
+5g_nidd,0.02,0,tcpconnectscan,10,400,16452,True
+5g_nidd,0.02,0,httpflood,10,400,133212,True
+5g_nidd,0.02,0,slowratedos,10,400,69524,True
+5g_nidd,0.02,1,httpflood,10,400,133212,True
+5g_nidd,0.02,1,tcpconnectscan,10,400,16452,True
+5g_nidd,0.02,1,synscan,10,400,19443,True
+5g_nidd,0.02,2,httpflood,10,400,133212,True
+5g_nidd,0.02,2,udpscan,10,400,15306,True
+5g_nidd,0.02,2,synflood,10,400,9121,True
+5g_nidd,0.02,3,slowratedos,10,400,69524,True
+5g_nidd,0.02,3,httpflood,10,400,133212,True
+5g_nidd,0.02,3,icmpflood,10,400,555,True
+5g_nidd,0.02,4,httpflood,10,400,133212,True
+5g_nidd,0.02,4,slowratedos,10,400,69524,True
+5g_nidd,0.02,4,tcpconnectscan,10,400,16452,True
+5g_nidd,0.05,0,tcpconnectscan,10,1000,17052,True
+5g_nidd,0.05,0,httpflood,10,1000,133812,True
+5g_nidd,0.05,0,slowratedos,10,1000,70124,True
+5g_nidd,0.05,1,httpflood,10,1000,133812,True
+5g_nidd,0.05,1,tcpconnectscan,10,1000,17052,True
+5g_nidd,0.05,1,synscan,10,1000,20043,True
+5g_nidd,0.05,2,httpflood,10,1000,133812,True
+5g_nidd,0.05,2,udpscan,10,1000,15906,True
+5g_nidd,0.05,2,synflood,10,1000,9721,True
+5g_nidd,0.05,3,slowratedos,10,1000,70124,True
+5g_nidd,0.05,3,httpflood,10,1000,133812,True
+5g_nidd,0.05,3,icmpflood,10,1000,1155,True
+5g_nidd,0.05,4,httpflood,10,1000,133812,True
+5g_nidd,0.05,4,slowratedos,10,1000,70124,True
+5g_nidd,0.05,4,tcpconnectscan,10,1000,17052,True
+5g_nidd,0.1,0,tcpconnectscan,10,2000,17052,True
+5g_nidd,0.1,0,httpflood,10,2000,133812,True
+5g_nidd,0.1,0,slowratedos,10,2000,70124,True
+5g_nidd,0.1,1,httpflood,10,2000,132812,True
+5g_nidd,0.1,1,tcpconnectscan,10,2000,16052,True
+5g_nidd,0.1,1,synscan,10,2000,20043,True
+5g_nidd,0.1,2,httpflood,10,2000,131812,True
+5g_nidd,0.1,2,udpscan,10,2000,15906,True
+5g_nidd,0.1,2,synflood,10,2000,9721,True
+5g_nidd,0.1,3,slowratedos,10,2000,69124,True
+5g_nidd,0.1,3,httpflood,10,2000,130812,True
+5g_nidd,0.1,3,icmpflood,10,2000,1155,False
+5g_nidd,0.1,4,httpflood,10,2000,130812,True
+5g_nidd,0.1,4,slowratedos,10,2000,69124,True
+5g_nidd,0.1,4,tcpconnectscan,10,2000,15052,True
+kitsune,0.02,0,fuzzing,10,400,93573,True
+kitsune,0.02,0,active wiretap,10,400,92573,True
+kitsune,0.02,0,arp mitm,10,400,93573,True
+kitsune,0.02,1,ssdp flood,10,400,93573,True
+kitsune,0.02,1,fuzzing,10,400,93573,True
+kitsune,0.02,1,mirai,10,400,93573,True
+kitsune,0.02,2,active wiretap,10,400,92573,True
+kitsune,0.02,2,ssdp flood,10,400,93573,True
+kitsune,0.02,2,video injection,10,400,65118,True
+kitsune,0.02,3,arp mitm,10,400,93573,True
+kitsune,0.02,3,ssl renegotiation,10,400,58804,True
+kitsune,0.02,3,os scan,10,400,41524,True
+kitsune,0.02,4,mirai,10,400,93573,True
+kitsune,0.02,4,active wiretap,10,400,92573,True
+kitsune,0.02,4,syn dos,10,400,6438,True
+kitsune,0.05,0,fuzzing,10,1000,94173,True
+kitsune,0.05,0,active wiretap,10,1000,93173,True
+kitsune,0.05,0,arp mitm,10,1000,94173,True
+kitsune,0.05,1,ssdp flood,10,1000,94173,True
+kitsune,0.05,1,fuzzing,10,1000,94173,True
+kitsune,0.05,1,mirai,10,1000,94173,True
+kitsune,0.05,2,active wiretap,10,1000,93173,True
+kitsune,0.05,2,ssdp flood,10,1000,94173,True
+kitsune,0.05,2,video injection,10,1000,65718,True
+kitsune,0.05,3,arp mitm,10,1000,94173,True
+kitsune,0.05,3,ssl renegotiation,10,1000,59404,True
+kitsune,0.05,3,os scan,10,1000,42124,True
+kitsune,0.05,4,mirai,10,1000,94173,True
+kitsune,0.05,4,active wiretap,10,1000,93173,True
+kitsune,0.05,4,syn dos,10,1000,7038,True
+kitsune,0.1,0,fuzzing,10,2000,94173,True
+kitsune,0.1,0,active wiretap,10,2000,93173,True
+kitsune,0.1,0,arp mitm,10,2000,94173,True
+kitsune,0.1,1,ssdp flood,10,2000,94173,True
+kitsune,0.1,1,fuzzing,10,2000,93173,True
+kitsune,0.1,1,mirai,10,2000,94173,True
+kitsune,0.1,2,active wiretap,10,2000,92173,True
+kitsune,0.1,2,ssdp flood,10,2000,93173,True
+kitsune,0.1,2,video injection,10,2000,65718,True
+kitsune,0.1,3,arp mitm,10,2000,93173,True
+kitsune,0.1,3,ssl renegotiation,10,2000,59404,True
+kitsune,0.1,3,os scan,10,2000,42124,True
+kitsune,0.1,4,mirai,10,2000,93173,True
+kitsune,0.1,4,active wiretap,10,2000,91173,True
+kitsune,0.1,4,syn dos,10,2000,7038,True
+n_baiot,0.02,0,gafgyt_scan,10,400,122635,True
+n_baiot,0.02,0,gafgyt_combo,10,400,122635,True
+n_baiot,0.02,0,gafgyt_junk,10,400,122635,True
+n_baiot,0.02,1,gafgyt_udp,10,400,122635,True
+n_baiot,0.02,1,gafgyt_scan,10,400,122635,True
+n_baiot,0.02,1,gafgyt_tcp,10,400,122635,True
+n_baiot,0.02,2,gafgyt_combo,10,400,122635,True
+n_baiot,0.02,2,gafgyt_udp,10,400,122635,True
+n_baiot,0.02,2,mirai_ack,10,400,96805,True
+n_baiot,0.02,3,gafgyt_junk,10,400,122635,True
+n_baiot,0.02,3,mirai_scan,10,400,96805,True
+n_baiot,0.02,3,mirai_syn,10,400,96805,True
+n_baiot,0.02,4,gafgyt_tcp,10,400,122635,True
+n_baiot,0.02,4,mirai_udp,10,400,96805,True
+n_baiot,0.02,4,mirai_udpplain,10,400,96805,True
+n_baiot,0.05,0,gafgyt_scan,10,1000,123235,True
+n_baiot,0.05,0,gafgyt_combo,10,1000,123235,True
+n_baiot,0.05,0,gafgyt_junk,10,1000,123235,True
+n_baiot,0.05,1,gafgyt_udp,10,1000,123235,True
+n_baiot,0.05,1,gafgyt_scan,10,1000,123235,True
+n_baiot,0.05,1,gafgyt_tcp,10,1000,123235,True
+n_baiot,0.05,2,gafgyt_combo,10,1000,123235,True
+n_baiot,0.05,2,gafgyt_udp,10,1000,123235,True
+n_baiot,0.05,2,mirai_ack,10,1000,97405,True
+n_baiot,0.05,3,gafgyt_junk,10,1000,123235,True
+n_baiot,0.05,3,mirai_scan,10,1000,97405,True
+n_baiot,0.05,3,mirai_syn,10,1000,97405,True
+n_baiot,0.05,4,gafgyt_tcp,10,1000,123235,True
+n_baiot,0.05,4,mirai_udp,10,1000,97405,True
+n_baiot,0.05,4,mirai_udpplain,10,1000,97405,True
+n_baiot,0.1,0,gafgyt_scan,10,2000,123235,True
+n_baiot,0.1,0,gafgyt_combo,10,2000,123235,True
+n_baiot,0.1,0,gafgyt_junk,10,2000,123235,True
+n_baiot,0.1,1,gafgyt_udp,10,2000,123235,True
+n_baiot,0.1,1,gafgyt_scan,10,2000,122235,True
+n_baiot,0.1,1,gafgyt_tcp,10,2000,123235,True
+n_baiot,0.1,2,gafgyt_combo,10,2000,122235,True
+n_baiot,0.1,2,gafgyt_udp,10,2000,122235,True
+n_baiot,0.1,2,mirai_ack,10,2000,97405,True
+n_baiot,0.1,3,gafgyt_junk,10,2000,122235,True
+n_baiot,0.1,3,mirai_scan,10,2000,97405,True
+n_baiot,0.1,3,mirai_syn,10,2000,97405,True
+n_baiot,0.1,4,gafgyt_tcp,10,2000,122235,True
+n_baiot,0.1,4,mirai_udp,10,2000,97405,True
+n_baiot,0.1,4,mirai_udpplain,10,2000,97405,True

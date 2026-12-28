@@ -1,0 +1,171 @@
+{
+ "code_commit": "f961fca5d3e2c5a299d6a2d963f2c7d2127a6109",
+ "prereg_commit": "d4d05f2d37a949fb6007e3377489e407a69835e6",
+ "nb45_code": "bd38e6d18089a5778fe470d83dd2418744413220",
+ "seed_base": 4500,
+ "kept_streams": {
+  "unsw_nb15_full": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "ton_iot_full": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "cicids2017": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "cse_cic_ids2018": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "ctu_13": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "5g_nidd": [
+   0,
+   1,
+   2,
+   4
+  ],
+  "kitsune": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "n_baiot": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "dropped": [
+  [
+   "5g_nidd",
+   3
+  ],
+  [
+   "ton_iot_full",
+   3
+  ],
+  [
+   "unsw_nb15_full",
+   3
+  ]
+ ],
+ "seconds_this_session": {
+  "count": {
+   "R3_delay1": 40.0,
+   "R4_delay3": 40.0,
+   "R5_labels250": 40.0,
+   "R6_labels1000": 40.0,
+   "R7_prev02": 37.0,
+   "R7_prev10": 37.0,
+   "R8_unsw_ttl": 5.0,
+   "R9_cic_iot": 5.0
+  },
+  "mean": {
+   "R3_delay1": 15.1,
+   "R4_delay3": 15.0,
+   "R5_labels250": 15.1,
+   "R6_labels1000": 15.0,
+   "R7_prev02": 15.3,
+   "R7_prev10": 15.5,
+   "R8_unsw_ttl": 13.9,
+   "R9_cic_iot": 12.0
+  },
+  "std": {
+   "R3_delay1": 4.6,
+   "R4_delay3": 4.4,
+   "R5_labels250": 4.6,
+   "R6_labels1000": 4.6,
+   "R7_prev02": 4.9,
+   "R7_prev10": 4.9,
+   "R8_unsw_ttl": 0.9,
+   "R9_cic_iot": 1.4
+  },
+  "min": {
+   "R3_delay1": 6.2,
+   "R4_delay3": 6.4,
+   "R5_labels250": 6.4,
+   "R6_labels1000": 6.3,
+   "R7_prev02": 6.1,
+   "R7_prev10": 6.3,
+   "R8_unsw_ttl": 13.2,
+   "R9_cic_iot": 9.7
+  },
+  "25%": {
+   "R3_delay1": 12.1,
+   "R4_delay3": 12.3,
+   "R5_labels250": 12.3,
+   "R6_labels1000": 12.2,
+   "R7_prev02": 12.1,
+   "R7_prev10": 12.1,
+   "R8_unsw_ttl": 13.3,
+   "R9_cic_iot": 12.0
+  },
+  "50%": {
+   "R3_delay1": 14.7,
+   "R4_delay3": 14.6,
+   "R5_labels250": 14.6,
+   "R6_labels1000": 14.8,
+   "R7_prev02": 14.9,
+   "R7_prev10": 15.3,
+   "R8_unsw_ttl": 13.4,
+   "R9_cic_iot": 12.7
+  },
+  "75%": {
+   "R3_delay1": 19.8,
+   "R4_delay3": 19.1,
+   "R5_labels250": 19.3,
+   "R6_labels1000": 17.8,
+   "R7_prev02": 19.6,
+   "R7_prev10": 20.0,
+   "R8_unsw_ttl": 14.6,
+   "R9_cic_iot": 12.9
+  },
+  "max": {
+   "R3_delay1": 22.5,
+   "R4_delay3": 22.0,
+   "R5_labels250": 23.4,
+   "R6_labels1000": 23.4,
+   "R7_prev02": 23.8,
+   "R7_prev10": 24.8,
+   "R8_unsw_ttl": 15.2,
+   "R9_cic_iot": 13.0
+  }
+ },
+ "readings": {
+  "R1 cost ratio 1:1": "consistent with notebook 45",
+  "R2 cost ratio 100:1": "consistent with notebook 45",
+  "R3_delay1": "consistent with notebook 45",
+  "R4_delay3": "consistent with notebook 45",
+  "R5_labels250": "consistent with notebook 45",
+  "R6_labels1000": "consistent with notebook 45",
+  "R7 prevalence 2%": "consistent with notebook 45",
+  "R7 prevalence 5%": "consistent with notebook 45",
+  "R7 prevalence 10%": "consistent with notebook 45",
+  "R8 UNSW with TTL (8 datasets)": "consistent with notebook 45",
+  "R8 UNSW with TTL, streams": "consistent with notebook 45",
+  "R9 CIC-IoT-2023 flood, streams": "consistent with notebook 45"
+ }
+}
