@@ -1,6 +1,6 @@
 # Plan 71: final statistical and reproducibility audit
 
-**Status: REVISION 1, for Sandesh's final approval, 2026-12-28. Not frozen, and nothing has been run.** Notebook 70 was closed by Sandesh on 2026-12-28. This revision contains the changes from Sandesh's review of the draft (commit 4a0b65c). Section 10 lists them.
+**Status: FROZEN on 2026-12-28. Nothing has been run on real data before this commit.** Sandesh reviewed revision 1 (commit bdbc30e) at 15:01 UTC, approved the complete scope, asked for three technical clarifications, and asked that the plan be frozen after them ("After these corrections, freeze it and finish the paper"). This version contains the three clarifications and no other change of content. Section 10 lists the changes of both reviews.
 
 **What 71 is.** A check of notebooks 42 to 49 and 70. It adds no dataset, detector, classifier, schedule, hypothesis or test. It can confirm a reported number, correct it, or mark it as not checkable. It cannot produce a new finding. Notebook 45 stays the primary analysis. After 71 the scope closes.
 
@@ -40,7 +40,7 @@ One command, `python audit/71_audit.py`, runs the existing rechecks and the new 
 4. **Multiplicity ledger (`71_tests.csv`).** Every p-value in 45 to 49 and 70 with its family, its place in Holm, its raw and adjusted value, and its status: primary, secondary, robustness, exploratory, descriptive or supplementary. The families stay as they were frozen. **No new correction is applied across notebooks.** Adjustments that were not planned, such as the two-sided Holm value of 0.1875 for the harm flag of MMD with R1 in 70B, are marked as supplementary and kept apart from the planned one-sided tests.
 5. **Labels and purchase deadline.** Purchases, labels and unused budget for every run. Equal labels inside every comparison that is called matched. No more than 2,500 labels, except the full-label policy of S1.
    * **Rule for every run: purchase window + label delay is at most 28.** Without a delay the last purchase is in window 28, with a delay of 1 in window 27, and with a delay of 3 in window 25.
-   * Notebook 46 already used this rule (`last_purchase_window` in `src/paper2/runner.py`, and `PLAN_46.md`). The audit confirms it from the saved runs of R3 and R4. Their records store the window of the retraining, which is the purchase window plus the delay, so the purchase window is computed back before it is checked.
+   * Notebook 46 already used this rule (`last_purchase_window` in `src/paper2/runner.py`, and `PLAN_46.md`). The audit confirms it from the saved runs of R3 and R4 in two independent ways. *Triggered runs:* the checkpoints store the purchase windows (`trig['purchases']`) and, separately, the windows of the retraining. The two must satisfy **retraining window = purchase window + label delay** for every purchase. *Periodic runs:* the purchase windows are built again from the frozen schedule formula and the number of purchases, and must satisfy the same equation against the recorded retraining windows.
 6. **Agreement between notebooks.** Two values must be equal only when the rows, classifier, preprocessing, policy, detector, reference and drift pattern are the same. The table of comparisons is written before the check runs. Planned differences are listed as such and not compared: gradient boosting in 49, the other references in 48, the altered patterns in 70B, the memory arms in 70C.
 7. **Units.** Every test uses at most 8 dataset values. Streams, schedules, patterns and classifiers are never counted as datasets. The lab-level rows of 45 stay direction checks.
 8. **Rounded numbers** in reports and in the manuscript are compared at the precision that is printed.
@@ -59,12 +59,12 @@ Run by Sandesh in one notebook, `71_final_audit.ipynb`, with a checkpoint per st
    * every cell that was filled with 0, with which of the two reasons.
 
    The counts are reported even when they are zero. The check fails only if a cell was filled with anything else than this rule gives.
-5. **No use of future data.** On two real streams, one with several T1 purchases and one without, all rows after a window t are replaced by other rows. Scores, alarms, purchases and errors up to t must stay identical, for t = 9, 14 and 24. The matched schedule is retrospective by design and is left out. The audit confirms that the paper says so.
+5. **No use of future data.** On two real streams, one with several T1 purchases and one without, all rows after a window t are replaced by other rows. Scores, alarms, purchases and errors up to t must stay identical, for t = 9, 14 and 24. **Two comparators are retrospective by design and are left out: the matched periodic schedule, and the random-time schedule of S3.** Both take their number of purchases from the whole run of the trigger, so changed future rows may rightly change their earlier purchases. This also holds for the matched schedules of T2 and T0. The audit confirms that the paper says so for both.
 6. **Full repeat of notebook 45 (decided by Sandesh).**
    * *What runs:* all 40 streams, all 11 policy runs per stream (T1 with its seven policies, T2 and T0 with triggered and matched) and the matched controls, with the original seeds and the frozen code of commit bd38e6d. The four files that decide the result (`runner.py`, `triggers.py`, `stats.py`, `main45.py`) are unchanged since then, and the notebook checks their hashes.
    * *Where:* `results/71/repeat45/`. The files of notebook 45 are only read.
    * *What is saved in addition:* FN, FP, TP and TN for every window, purchase windows, thresholds, scores, package versions and the hashes of all inputs. The frozen code returns only totals, so the notebook keeps a copy of the counts as they pass through. No frozen file is edited.
-   * *Comparison:* every total, alarm, purchase and threshold. The result is one of three and is stated per run: **exactly equal; not equal but inside the range that borderline rows of the forest allow** (the rule of notebook 49); **outside the range**.
+   * *Comparison:* every total, alarm, purchase and threshold. The result is one of three and is stated per run: **exactly equal; not equal but inside the range that borderline rows of the forest allow** (the rule of notebook 49); **outside the range**. The predictions of single rows were not saved in notebook 45, so the number of changed predictions cannot be recovered from the totals and is not claimed. Reported instead, for every run: FN and FP of the original and of the repeat, their absolute differences, the number of borderline rows, the feasible ranges, and whether a statistical conclusion changed.
    * *Inference:* H1 and S1-S5 are computed from the repeat only to compare them with the original. If any p-value, Holm decision, harm flag or 10% benchmark leads to another conclusion, the stop rule of section 6 applies, **even when every count is inside its range**.
    * This is a reproduction with the same data, streams and seeds. It is not new evidence. The original results stay the primary analysis and are never replaced. The versions of the original run stay unknown, and the repeat documents only its own.
 
@@ -108,7 +108,7 @@ This part starts when the text is complete, and it covers both files after the s
 | A number in a report or in the manuscript is wrong, and the reading stays the same | Corrected with a dated note that shows the old and the new value |
 | A result of H1 or S1-S5 changes, or any reading changes | **The audit stops and Sandesh is told first.** Nothing is corrected before Sandesh has decided |
 | The repeat of 45 is outside the borderline range, or its inference differs | Same as above. The original result stays the reported one until the cause is known, and both are disclosed |
-| The repeat is inside the range but not equal, with the same inference | Reported as such, with the number of differing rows. Not called an exact reproduction |
+| The repeat is inside the range but not equal, with the same inference | Reported as such, with the FN and FP totals of both runs, their absolute differences, the number of borderline rows, the feasible ranges and the unchanged conclusions. No number of changed predictions is claimed. Not called an exact reproduction |
 | Something cannot be checked | "Unavailable", with the reason. Never counted as passed |
 | A check fails because the audit code is wrong | Fixed, and the failure is listed in the report |
 
@@ -123,7 +123,7 @@ Frozen files (`PREREG_45.md` and the approved plans) are never edited. No result
 
 ## 8. Order and time
 
-1. Sandesh approves this revision, and it is frozen.
+1. The plan is frozen with this commit.
 2. The code of parts A and B is released after tests on synthetic streams, a stop-and-resume test and the test with altered copies.
 3. Sandesh runs the notebook. The first run of 45 took about 70 minutes, so the repeat should take about as long on a similar machine. The other checks of part B are not measured yet. The notebook continues from the last finished stream after a stop.
 4. Part D, then part C when the manuscript text is complete. The report is `results/71/RESULTS_71.md`.
@@ -151,3 +151,6 @@ Frozen files (`PREREG_45.md` and the approved plans) are never edited. No result
 | Equality only under equal conditions, row identity apart from equal vectors | Section 2, point 6, and section 3, points 2 and 3 |
 | Differences before p-values, S1 margin, own denominators, printed precision | Section 2, points 1, 3 and 8 |
 | Unavailable checks, clean start with and without extra inputs | Section 2, and section 5, point 8 |
+| **Second review (revision 1).** Random-time comparator is retrospective too and is left out of the future-data test | Section 3, point 5 |
+| **Second review.** No claim about the number of changed predictions; totals, differences, borderline rows and ranges instead | Section 3, point 6, and section 6 |
+| **Second review.** Notebook 46: saved purchase windows against retraining windows, periodic schedule built again | Section 2, point 5 |
