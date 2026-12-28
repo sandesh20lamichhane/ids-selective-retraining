@@ -54,3 +54,11 @@ confirmations.
 * On CIC-IoT-2023 flood T1 was active (4 of 5 streams, 1,800 labels per stream on average) and still did not beat
   periodic in most streams. One dataset; no conclusion follows.
 * Scope: T1 only, a KS-based trigger. Nothing here concerns other kinds of drift detector.
+
+## Exploratory addition (2026-12-28, after the results were read)
+
+Found by Sandesh, checked against `46_operational.csv`. **Exploratory: not planned in PLAN_46.** Of the 37 matched
+streams, T1 bought no labels in 27 at 2%, 26 at 5% and 25 at 10% prevalence. The same 25 streams (67.6%) bought none at
+all three levels, and they cover all 8 datasets (UNSW-NB15 3, TON_IoT 2, CICIDS2017 1, CSE-CIC-IDS2018 5, CTU-13 3,
+5G-NIDD 3, Kitsune 4, N-BaIoT 4). Going from 2% to 10%, only CTU-13 stream 4 and TON_IoT stream 2 began to buy.
+Low prevalence alone, within 2-10%, does not explain the inactivity. Notebook 47 examines why.
