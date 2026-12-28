@@ -504,23 +504,46 @@ def lead(E):
 
 
 def holm_table(rows):
-    """Holm over the given tests, with what each could have reached. `p_floor` = 2^-m of the test itself."""
+    """Holm over the given tests. `p_holm` is the final adjusted p-value and the only one to interpret. The two lower bounds are
+    2^-m of the test times the multiplier of a step, before the running maximum: the final value can never be below the
+    bound of its own step, but it can be higher because of earlier steps, so a bound is never itself an adjusted p-value."""
     T = pd.DataFrame(rows).copy(); k = len(T); p = T.p.fillna(1.0).to_numpy(float)
     order = np.argsort(p, kind='stable'); run = 0.0
     for rank, j in enumerate(order):
         run = max(run, min(1.0, (k - rank) * p[j])); i = T.index[j]
         T.loc[i, 'holm_rank'], T.loc[i, 'multiplier'], T.loc[i, 'p_holm'] = rank + 1, k - rank, run
-        T.loc[i, 'smallest_at_first_step'] = min(1.0, k * T.p_floor.iloc[j]) if T.p_floor.iloc[j] is not None else 1.0
-        T.loc[i, 'smallest_at_this_step'] = min(1.0, (k - rank) * T.p_floor.iloc[j]) if T.p_floor.iloc[j] is not None else 1.0
-    T['wording'] = np.where(T.p_holm < 0.05, 'evidence in this exploratory study', 'no evidence shown')
+        T.loc[i, 'lower_bound_first_step'] = min(1.0, k * T.p_floor.iloc[j]) if T.p_floor.iloc[j] is not None else 1.0
+        T.loc[i, 'lower_bound_this_step'] = min(1.0, (k - rank) * T.p_floor.iloc[j]) if T.p_floor.iloc[j] is not None else 1.0
+    none = T.p.isna()                                                # no defined dataset: ranked last, reported as missing
+    T['wording'] = np.where(none, 'not available', np.where(T.p_holm < 0.05, 'evidence in this exploratory study', 'no evidence shown'))
+    T.loc[none, 'p_holm'] = np.nan
     return T
 
 
 def leave_out(d, labs):
     f = {k: float(v) for k, v in d.items()}
-    lolo = {L: float(np.median([v for k, v in f.items() if labs[k] != L])) for L in sorted(set(labs[k] for k in f))}
-    lodo = {o: float(np.median([v for k, v in f.items() if k != o])) for o in f}
+    med = lambda v: float(np.median(v)) if v else np.nan              # nothing left: missing, not 0
+    lolo = {L: med([v for k, v in f.items() if labs[k] != L]) for L in sorted(set(labs[k] for k in f))}
+    lodo = {o: med([v for k, v in f.items() if k != o]) for o in f}
     return dict(leave_one_lab_out=lolo, leave_one_dataset_out=lodo)
+
+
+def threshold_free_table(E, labs):
+    """Threshold-free measure by dataset: one row per configuration and dataset, and one summary row per configuration.
+    Undefined events are left out and counted; a dataset without defined events stays missing and is never set to 0."""
+    rows, summ = [], []
+    for c in CONFIGS:
+        X = E[E.config == c]; v = {}
+        for ds in labs:
+            g = X[X.dataset == ds]; d = g[g.defined]; v[ds] = float(d.higher.mean()) if len(d) else np.nan
+            rows.append(dict(config=c, dataset=ds, lab=labs[ds], events=len(d), undefined_events=len(g) - len(d), window_pairs=10 * len(d),
+                             real_above_control=v[ds], tied_share=float(d.tied.mean()) if len(d) else np.nan))
+        ok = {k: x for k, x in v.items() if np.isfinite(x)}; d = X[X.defined]
+        summ.append(dict(config=c, **v, datasets=len(ok), mean=float(np.mean(list(ok.values()))) if ok else np.nan,
+                         median=float(np.median(list(ok.values()))) if ok else np.nan, tied_share=float(d.tied.mean()) if len(d) else np.nan,
+                         undefined_events=len(X) - len(d),
+                         **{f'median without {L}': x for L, x in (leave_out(ok, labs)['leave_one_lab_out'] if ok else {}).items()}))
+    return pd.DataFrame(rows), pd.DataFrame(summ)
 
 
 def lead_tests(L, labs):
@@ -675,8 +698,9 @@ def against_table(B):
             out.append(dict(config=c, against=b, median_reduction=float(np.median([float(x) for x in d.values()])) if d else np.nan,
                             median_relative_reduction=float(np.median(list(rel.values()))) if rel else np.nan,
                             datasets_lower=sum(x > 0 for x in d.values()), datasets_equal=sum(x == 0 for x in d.values()),
-                            datasets_higher=sum(x < 0 for x in d.values()), labels_mean=float(np.mean([p[a]['labels'] for p in use])),
-                            labels_mean_other=float(np.mean([p[b]['labels'] for p in use]))))
+                            datasets_higher=sum(x < 0 for x in d.values()), streams=len(use),
+                            labels_mean=float(np.mean([p[a]['labels'] for p in use])) if use else np.nan,
+                            labels_mean_other=float(np.mean([p[b]['labels'] for p in use])) if use else np.nan))
     return pd.DataFrame(out)
 
 

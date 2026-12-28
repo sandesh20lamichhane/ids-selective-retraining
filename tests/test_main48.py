@@ -1,6 +1,6 @@
 """Tests for src/paper2/main48.py (notebook 48), on synthetic data only. Run: python tests/test_main48.py
 Every check that can stop a run is made to fail once here."""
-import copy, sys
+import copy, sys, warnings
 from fractions import Fraction
 from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parents[1]), str(Path(__file__).resolve().parent)]
@@ -81,8 +81,12 @@ def test_window_status():
 def test_holm():
     p = [1 / 256, 1 / 256, 1 / 256, 1 / 64, .5, 1]; T = Q.holm_table([dict(test=str(i), p=x, p_floor=1 / 64 if i == 3 else 1 / 256) for i, x in enumerate(p)])
     assert np.allclose(T.p_holm, M.holm(np.array(p))) and T.p_holm[3] == 3 / 64 and T.wording[3].startswith('evidence')
-    assert T.smallest_at_first_step[3] == 6 / 64 and T.smallest_at_this_step[3] == 3 / 64 and T.holm_rank[3] == 4
+    assert T.lower_bound_first_step[3] == 6 / 64 and T.lower_bound_this_step[3] == 3 / 64 and T.holm_rank[3] == 4
     U = Q.holm_table([dict(test=str(i), p=1 / 64, p_floor=1 / 64) for i in range(6)]); assert (U.p_holm == 6 / 64).all()
+    V = Q.holm_table([dict(test=str(i), p=1 / 256, p_floor=1 / 256) for i in range(6)])      # a step's bound is not the adjusted p-value
+    assert (V.p_holm == 6 / 256).all() and V.lower_bound_this_step.min() == 1 / 256 and (V.p_holm >= V.lower_bound_this_step).all()
+    N = Q.holm_table([dict(test='a', p=1 / 256, p_floor=1 / 256), dict(test='b', p=None, p_floor=None)])
+    assert N.p_holm[0] == 2 / 256 and np.isnan(N.p_holm[1]) and N.wording[1] == 'not available'
 
 
 def test_disjoint():
@@ -153,6 +157,19 @@ def test_whole_stream():
     a = Q.alarm_table({'d': [R], 'e': [N]}); assert (a.windows == np.tile([20, 40], 6)).all()
     b = Q.bound_table(E); assert (b[[f for f in Q.STATUS]].sum(axis=1) == 40).all()
     assert len(Q.contrasts(L)) == 7 and len(Q.relevance_table({'d': [R]})) == 6 and len(Q.oracle_reading(E)) == 24 and len(Q.cost_table({'d': [R]})) == 3
+    F, G = Q.threshold_free_table(E, labs); G = G.set_index('config'); h = E[(E.config == 'KS_R0') & (E.dataset == 'd')].higher.mean()
+    assert len(F) == 12 and G.d['KS_R0'] == h and G.e['KS_R0'] == .5 and abs(G['mean']['KS_R0'] - (h + .5) / 2) < 1e-12 and G['median without x']['KS_R0'] == .5
+    assert (F[F.dataset == 'e'].tied_share == 1).all() and (F.window_pairs == 20).all()
+    F, G = Q.threshold_free_table(Q.event_table({'d': [U], 'e': [N]}), labs); m = F[(F.config == 'MMD_R0') & (F.dataset == 'd')].iloc[0]
+    assert np.isnan(m.real_above_control) and (m.events, m.undefined_events) == (0, 2) and G.set_index('config').datasets['MMD_R0'] == 1
+    # nothing left to summarise: missing values, no warnings and no zeros
+    with warnings.catch_warnings():
+        warnings.simplefilter('error'); EU = Q.event_table({'d': [U]}); LU = Q.lead(EU); one = dict(d='x'); BO = {'d': [BU]}
+        a, r = Q.lead_tests(LU, one).set_index('test'), Q.retraining_tests(BO, one).set_index('test'); g = Q.against_table(BO)
+        assert a.wording['MMD_R0'] == r.wording['MMD_R1'] == 'not available' and np.isnan(a.p_holm['MMD_R0']) and np.isnan(a['mean']['MMD_R0'])
+        assert np.isnan(a.leave_one_lab_out['KS_R0']['x']) and g[g.config == 'MMD_R0'].labels_mean.isna().all() and (g[g.config == 'MMD_R0'].streams == 0).all()
+        for f in (Q.summary_a, Q.bound_table, Q.oracle_reading): f(EU)
+        Q.contrasts(LU); Q.alarm_table({'d': [U]}); Q.relevance_table({'d': [U]}); Q.cost_table({'d': [U]}); Q.threshold_free_table(EU, one)
     BB = {'d': [BR], 'e': [BU]}; V = Q.retraining_tests(BB, labs); assert len(V) == 6 and np.isnan(V.set_index('test').e['MMD_R0'])
     assert len(Q.against_table(BB)) == 24 and len(Q.policy_rows(BB)) == 28
 

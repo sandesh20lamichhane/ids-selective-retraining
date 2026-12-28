@@ -1,8 +1,11 @@
 # Notebook 48: independent drift detectors, their limits, and their retraining performance
 
-**Revision 2, 2026-12-28, for Sandesh's approval.** The first draft is commit 896de97 and revision 1 is e3ac653. Sandesh kept the
+**Revision 2, approved by Sandesh on 2026-12-28 at commit 4a35298. The design is frozen.** Two reporting notes from the approval review were
+added with the approval (section 13). They change no detector, reference, threshold, test or outcome.
+
+Revision history: the first draft is commit 896de97 and revision 1 is e3ac653. Sandesh kept the
 2,000-row references, R0 and R1, all six configurations and both parts, and asked for the corrections below. **Nothing has been run on
-real data.** The notebook was built and tested on synthetic data only. The commit that records the approval becomes the plan of record; later
+real data.** The notebook was built and tested on synthetic data only. The commit that records the approval is the plan of record; later
 changes are dated revisions.
 
 ## 0. What changed
@@ -176,7 +179,8 @@ is not by itself a fault of the detector. Differences between KS and MMD or C2ST
 * **Two families, one per part, each with the six configurations; Holm within each.** Only adjusted p-values are used for wording: below 0.05
   is "evidence in this exploratory study"; anything else is "no evidence shown", never "equal" or "no effect".
 * **Attainable values, stated now.** With m nonzero dataset differences the smallest one-sided p of a test is 1/2^m. Holm multiplies it by 6 at the first step, 5 at
-  the second, down to 1 at the last. Smallest adjusted p at each step:
+  the second, down to 1 at the last. Step-specific lower bounds before the running maximum (not final adjusted
+  p-values, see section 13):
 
   | Nonzero datasets | p itself | step 1 (×6) | step 2 (×5) | step 3 (×4) | step 4 (×3) | step 5 (×2) | step 6 (×1) |
   |---|---|---|---|---|---|---|---|
@@ -229,6 +233,16 @@ notebooks. A 2,000-row reference is less sensitive than T1's 10,000. After an al
 poorly when it varies: in the simulation with varying traffic, single-window threshold exceedances in quiet windows rose from 17-21% to 53-63%
 across the KS and MMD versions after a forced replacement. These are repeated windows of 8 streams and are not operational false-alarm rates.
 T1 has the same reset rule and also moves from 10,000 to 2,000 rows; this is disclosed, and T1 is not changed.
+
+## 13. Reporting notes added with the approval (2026-12-28)
+
+1. **Holm (section 8).** Every column of the table in section 8 is a *step-specific lower bound before the running maximum*. It is not a final adjusted p-value and may be
+   unattainable once the earlier steps are counted. Example: six raw values of 1/256 give 6/256 at every step, although the bound of the last step is 1/256. Only the final
+   adjusted p-value (`p_holm`) is interpreted. The bounds are printed in a separate table.
+2. **Threshold-free measure (sections 3 and 6).** It is exported by dataset: for each configuration all eight dataset values, their equal-weight mean, their median, the median
+   without each lab, the share of ties and the number of events behind each value. Undefined events are left out and counted.
+3. **Missing values.** A summary with nothing to summarise is reported as missing, never as 0. A test without a defined dataset is "not available" and
+   still counts among the six in Holm. In the first test runs, empty-mean warnings came from leaving out the only lab of a configuration that had been made undefined on purpose.
 
 ## References
 

@@ -7,9 +7,10 @@ import json, sys
 CODE_COMMIT = sys.argv[2]
 APPROVAL_COMMIT = sys.argv[3] if len(sys.argv) > 3 else ''
 assert len(CODE_COMMIT) == 40 and len(APPROVAL_COMMIT) in (0, 40)
+DESIGN_COMMIT = '4a35298d6b412f3447c27addaff6ea00125d46a0'      # revision 2, the design Sandesh reviewed and approved
 PREREG_COMMIT = 'd4d05f2d37a949fb6007e3377489e407a69835e6'
 NB45_CODE = 'bd38e6d18089a5778fe470d83dd2418744413220'
-STATUS = f'approved in commit `{APPROVAL_COMMIT[:7]}`' if APPROVAL_COMMIT else '**not approved yet: this notebook stops in its first cell**'
+STATUS = f'revision 2 (`{DESIGN_COMMIT[:7]}`), approval recorded in commit `{APPROVAL_COMMIT[:7]}`' if APPROVAL_COMMIT else '**not approved yet: this notebook stops in its first cell**'
 
 cells = []
 md = lambda s: cells.append(dict(cell_type='markdown', metadata={}, source=s.strip('\n')))
@@ -26,7 +27,8 @@ Code: commit `''' + CODE_COMMIT[:7] + r'''`. Notebook 45 and its trigger T1 are 
 | 48A | Do KS, MMD and a classifier two-sample test (C2ST), each with a benign-only (R0) and a mixed (R1) reference, raise alarms for a new attack family that their matched controls do not? |
 | 48B | Do the alarms of all six configurations time retraining better than a periodic schedule with the same number of purchases? |
 
-**Resumable.** Every finished stream is saved in `results/48/checkpoints/` (48A and 48B separately). After a disconnect, choose Run all again.
+**Resumable.** You can stop at any time. Every finished stream is saved in `results/48/checkpoints/` (48A and 48B separately). To continue, after a
+stop or a disconnect, choose Runtime, Run all: finished streams are loaded and only the stream that was in progress starts again.
 CPU runtime, High-RAM recommended. More CPU cores make it faster. Output: `paper2_selective_retraining/results/48/`.
 ''')
 
@@ -36,6 +38,7 @@ from pathlib import Path
 import numpy as np, pandas as pd
 CODE_COMMIT = "''' + CODE_COMMIT + r'''"
 APPROVAL_COMMIT = "''' + APPROVAL_COMMIT + r'''"
+DESIGN_COMMIT = "''' + DESIGN_COMMIT + r'''"
 assert APPROVAL_COMMIT, 'PLAN_48.md is not approved yet. Do not run this notebook on real data.'
 try:
     from google.colab import drive
@@ -78,7 +81,10 @@ print('code at', CODE_COMMIT[:7], '| plan and frozen code unchanged | tests pass
 SEED_BASE = 4500                      # stream seeds of notebook 45
 pd.set_option('display.width', 250); pd.set_option('display.max_columns', 40); pd.set_option('display.max_colwidth', 90)
 def save(name, r):
-    f = CK / name; tmp = f.with_suffix('.tmp'); tmp.write_bytes(pickle.dumps(dict(code=CODE_COMMIT, plan=PLAN_SHA, record=r))); tmp.replace(f)
+    f = CK / name; tmp = f.with_suffix('.tmp')
+    with open(tmp, 'wb') as h:                 # complete on disk first, then renamed: a stop never leaves half a checkpoint
+        h.write(pickle.dumps(dict(code=CODE_COMMIT, plan=PLAN_SHA, record=r))); h.flush(); os.fsync(h.fileno())
+    tmp.replace(f)
 def load(name):
     f = CK / name
     if not f.exists():
@@ -137,7 +143,12 @@ Read the achieved alarm rates beside every detection count. The configurations s
 code(r'''
 E = Q.event_table(R); L = Q.lead(E); E.to_csv(OUT / '48A_events.csv', index=False)
 SA = Q.summary_a(E); SA.to_csv(OUT / '48A_summary.csv', index=False); print(SA.round(3).to_string(index=False))
-print('real_above_control: 0.5 means no net direction in these comparisons, not equal distributions. tied: share of the window pairs.')
+TF, TS = Q.threshold_free_table(E, LABS); TF.to_csv(OUT / '48A_threshold_free_by_dataset.csv', index=False); TS.to_csv(OUT / '48A_threshold_free.csv', index=False)
+print('\nThreshold-free measure by dataset: share of window pairs with the real score above the control score, a tie counting 0.5 (fixed reference).')
+print('0.5 means no net direction in these comparisons, not equal distributions. Empty cells are missing values, not zeros.')
+print(TS.round(3).T.to_string(header=False)); print('\nShare of tied pairs by dataset:')
+print(TF.pivot(index='config', columns='dataset', values='tied_share').loc[Q.CONFIGS, list(LABS)].round(3).to_string())
+print('Events used:', int(TF.events.sum()), '| undefined events left out:', int(TF.undefined_events.sum()))
 AL = Q.alarm_table(R); AL.to_csv(OUT / '48A_alarm_rates.csv', index=False)
 print('\nThreshold exceedances (single windows), two-window alarms (each alarm updates the reference) and updated references:')
 print(AL.round(2).to_string(index=False))
@@ -147,8 +158,10 @@ code(r'''
 TA = Q.lead_tests(L, LABS); TA.to_csv(OUT / '48A_lead_tests.csv', index=False)
 print('Lead measure: (real only - control only) / events, per dataset'); print(TA[['test', *LABS, 'median', 'mean']].round(3).to_string(index=False))
 print('\nExact one-sided signed-rank tests, Holm over the six:')
-HOLM = ['test', 'n', 'm', 'p', 'p_two_sided', 'p_floor', 'holm_rank', 'multiplier', 'smallest_at_first_step', 'smallest_at_this_step', 'p_holm', 'wording']
-print(TA[HOLM].round(4).to_string(index=False))
+HOLM = ['test', 'n', 'm', 'p', 'p_two_sided', 'p_floor', 'holm_rank', 'multiplier', 'p_holm', 'wording']
+BOUNDS = ['test', 'm', 'p_floor', 'holm_rank', 'lower_bound_first_step', 'lower_bound_this_step']
+print(TA[HOLM].round(4).to_string(index=False)); print('p_holm is the final adjusted p-value and the only one to interpret.')
+print('\nLower bounds per step, before the running maximum. They are limits of the design and never adjusted p-values:'); print(TA[BOUNDS].round(4).to_string(index=False))
 print('\nMedians with one lab left out:'); print(pd.DataFrame(TA.leave_one_lab_out.tolist(), index=TA.test).round(3).to_string())
 CO = Q.contrasts(L); CO.to_csv(OUT / '48A_contrasts.csv', index=False)
 print('\nDirect paired contrasts (effects only, no test):'); print(CO.round(3).to_string(index=False))
@@ -200,7 +213,8 @@ code(r'''
 TB = Q.retraining_tests(B, LABS); TB.to_csv(OUT / '48B_lead_tests.csv', index=False)
 print('Lead measure: weighted error of the periodic schedule with the same number of purchases, minus the triggered error (above 0: triggered better)')
 print(TB[['test', *LABS, 'median', 'median_relative_reduction', 'meets_10_percent', 'harm', 'streams', 'streams_without_purchase']].round(4).to_string(index=False))
-print('\nExact one-sided signed-rank tests, Holm over the six:'); print(TB[HOLM].round(4).to_string(index=False))
+print('\nExact one-sided signed-rank tests, Holm over the six (p_holm is the final adjusted p-value):'); print(TB[HOLM].round(4).to_string(index=False))
+print('\nLower bounds per step, before the running maximum (never adjusted p-values):'); print(TB[BOUNDS].round(4).to_string(index=False))
 print('\nMedians with one lab left out:'); print(pd.DataFrame(TB.leave_one_lab_out.tolist(), index=TB.test).round(4).to_string())
 AG = Q.against_table(B); AG.to_csv(OUT / '48B_against.csv', index=False)
 print('\nAgainst other policies, with the labels of both sides (a gain with more labels does not show better timing):'); print(AG.round(4).to_string(index=False))
@@ -219,7 +233,7 @@ raw = [dict(dataset=ds, stream=r['stream'], config=c, window=t, tau=f['tau'], fi
 pd.DataFrame(raw).to_csv(OUT / '48A_window_scores.csv', index=False)
 pd.DataFrame([dict(dataset=ds, stream=r['stream'], event=e, window=w, real=o['real'][k], control=o['ctrl'][k], threshold=o['thresholds'][k], duplicate_share=o['duplicate_share'])
               for ds, v in R.items() for r in v for e, o in r['oracle'].items() for k, w in enumerate(Q.EVENTS[e])]).to_csv(OUT / '48A_oracle_scores.csv', index=False)
-meta = dict(code_commit=CODE_COMMIT, approval_commit=APPROVAL_COMMIT, plan='design/PLAN_48.md', plan_sha256=PLAN_SHA, prereg_commit=PREREG_COMMIT,
+meta = dict(code_commit=CODE_COMMIT, design_commit=DESIGN_COMMIT, approval_commit=APPROVAL_COMMIT, plan='design/PLAN_48.md', plan_sha256=PLAN_SHA, prereg_commit=PREREG_COMMIT,
             status='exploratory, designed after notebooks 45, 46 and 47', seeds=dict(base=SEED_BASE, rule='base + 10 * dataset number + stream'),
             undefined={ds: [c for r in v for c, f in r['configs'].items() if not f['defined']] for ds, v in R.items()},
             calibration={ds: [r['calibration'] for r in v] for ds, v in R.items()}, seconds_a={ds: [round(r['seconds']) for r in v] for ds, v in R.items()},
