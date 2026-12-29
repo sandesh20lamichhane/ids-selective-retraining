@@ -1,0 +1,12 @@
+activity,rows,vectors,benign_twin,first,last,after_first_third
+Maintain Access,27128,27128,0.0,2021-06-21 23:36:00,2021-07-03 00:16:00,1.0
+Encrypted Channel: Symmetric Cryptography,27111,27089,0.0079,2021-06-22 06:58:00,2021-07-03 00:16:00,1.0
+Bruteforce: Password Guessing,22654,11116,0.1798,2021-06-29 05:57:00,2021-06-29 06:13:00,1.0
+Active Scanning: Scanning IP Blocks,11450,9764,0.0001,2021-06-27 22:57:00,2021-07-01 01:19:00,1.0
+Data Transfer Size Limits,6988,5021,0.0001,2021-06-25 23:56:00,2021-07-06 06:33:00,1.0
+Remote System Discovery,1002,563,0.1437,2021-05-26 19:25:00,2021-07-03 00:36:00,0.3463
+Exfiltration over C2 channel,446,443,0.0112,2021-06-21 23:36:00,2021-06-22 06:57:00,1.0
+Remove Traces,362,359,0.0691,2021-07-02 20:47:00,2021-07-02 22:29:00,1.0
+Unsecured Credentials,88,78,0.4773,2021-06-30 19:51:00,2021-07-02 22:50:00,1.0
+Hijack Execution Flow: Path Interception by PATH Environment Variable,7,6,0.0,2021-06-25 18:57:00,2021-06-29 21:00:00,1.0
+Active Scanning: Vulnerability Scanning,5,4,0.8,2021-06-27 23:00:00,2021-06-30 04:53:00,1.0
