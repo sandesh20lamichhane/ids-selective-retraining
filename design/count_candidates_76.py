@@ -1,11 +1,13 @@
-"""Counts for the eligibility rules of notebook 76: IoT-SFC, UWF-ZeekData (six collections) and UGR'16. Labels and records only, no model.
+"""Counts for the eligibility rules of notebook 76: IoT-SFC, UWF-ZeekData (six collections), UGR'16, Appraise H2020 and
+OD-IDS2022. Labels and records only, no model.
 
 IoT-SFC: Zenodo 23371775, iot_dataset_v7.zip, connection records only (log_type conn). UWF: datasets.uwf.edu/data, parquet folders, all
 conn records. UGR'16: nesg.ugr.es, extracted attack files May to August 2016 and the first 300 MB of the week of 1 August as a SAMPLE of
 background (20.4 million of 17 billion flows), so its twin rates are lower bounds. Feature vector = flow fields with destination port,
 without addresses, source port and time. "Twin" = the same vector also occurs with a benign label. Cut = first third of the time span.
+Appraise and OD-IDS2022: Kaggle, ittibydgoszcz/appraise-h2020-real-labelled-netflow-dataset and nd50095800/od-ids2022.
 Files are expected in the folder given (names as downloaded); see the plan for the reading of the results.
-Usage: python count_candidates_76.py iot|uwf|ugr folder out.csv
+Usage: python count_candidates_76.py iot|uwf|ugr|kaggle folder out.csv
 """
 import collections, csv, glob, hashlib, io, os, subprocess, sys, zipfile
 import numpy as np, pandas as pd
@@ -65,6 +67,16 @@ def ugr(folder):
                  twin_of_types_up_to_20pct=sum(m[t] for t in keep) / sum(n[t] for t in keep))]
     return rows + [dict(collection="UGR'16", type=t, rows=n[t], first=first[t][:16], last=last[t][:16], twin=m[t] / n[t], after_cut=late[t] / n[t]) for t in sorted(n)]
 
+def kaggle(folder):
+    d = pd.read_csv(folder + '/APPRAISE_NETFLOW.csv', low_memory=False); n = len(d); d = d.drop_duplicates().reset_index(drop=True)
+    F = ['IN_PKTS', 'IN_BYTES', 'OUT_PKTS', 'OUT_BYTES', 'L4_DST_PORT', 'TCP_FLAGS', 'PROTOCOL', 'L7_PROTO', 'dur']; d['dur'] = d.LAST_SWITCHED - d.FIRST_SWITCHED
+    e = pd.DataFrame(dict(ts=d.FIRST_SWITCHED, vec=pd.util.hash_pandas_object(d[F], index=False), attack=d.ANOMALY == 1, type=d.ANOMALY_CATEGORY))
+    r = summary('Appraise H2020', e); r[0]['repeated_records_removed'] = n - len(d); A, B = d[d.ANOMALY == 1], d[d.ANOMALY == 0]
+    r[0]['attacks_from_sources_with_benign'] = A.IPV4_SRC_ADDR.isin(set(B.IPV4_SRC_ADDR)).mean()
+    r[0]['attacks_on_targets_with_benign'] = A.IPV4_DST_ADDR.isin(set(B.IPV4_SRC_ADDR) | set(B.IPV4_DST_ADDR)).mean()
+    o = pd.read_csv(folder + '/OD-IDS2022-Dataset.csv', usecols=['Label']).Label                                # no time column in the file
+    return r + [dict(collection='OD-IDS2022', type='ALL', rows=int((o != 'BENIGN').sum()), benign=int((o == 'BENIGN').sum()))]
+
 if __name__ == '__main__':
-    D = pd.DataFrame(dict(iot=iot, uwf=uwf, ugr=ugr)[sys.argv[1]](sys.argv[2])); D.round(4).to_csv(sys.argv[3], index=False)
+    D = pd.DataFrame(dict(iot=iot, uwf=uwf, ugr=ugr, kaggle=kaggle)[sys.argv[1]](sys.argv[2])); D.round(4).to_csv(sys.argv[3], index=False)
     print(D.round(3).to_string())
