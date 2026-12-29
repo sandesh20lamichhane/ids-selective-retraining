@@ -1,6 +1,6 @@
 # Notebook 72: "Attempted" flows as benign in the two CIC datasets
 
-**Status: first version, waiting for Sandesh's review. Post hoc sensitivity analysis.** Requested after all other results were known. Notebook 45 stays the primary analysis; nothing in it or in notebook 71 was changed.
+**Status: closed by Sandesh on 2026-12-29, without changes to the results or the text below. Post hoc sensitivity analysis.** Requested after all other results were known. Notebook 45 stays the primary analysis; nothing in it or in notebook 71 was changed.
 
 Plan `design/PLAN_72.md`, frozen at 07dfc29. Code 4751058. Run by Sandesh in Colab on 2026-12-28, about 8 minutes after the start-up tests. All 8 checks of the notebook passed. `audit/72_recheck.py` recomputed everything with separate code, also from the single predictions: 19 of 19 checks passed.
 
